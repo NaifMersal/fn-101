@@ -1,20 +1,22 @@
-"""One regression test per defect: it fails on the defect and passes on your fix.
+"""A small regression test checks an example that used to fail.
 
-    uv run pytest test_regression.py
-
-A regression test uses the smallest input that shows the problem, the one you found in the
-"shrink" step. For a test that needs a file there is data/tiny.csv: two good rows of meter
-M-0001. A test is a function whose name starts with test_ and that asserts what must hold.
+    python -m unittest test_regression.py
 """
 
+import unittest
 from pathlib import Path
 
-from miqyas.anomalies import median  # noqa: F401
-from miqyas.readings import load_readings  # noqa: F401
+from miqyas.anomalies import median
+from miqyas.readings import load_readings
 
 TINY = Path("data/tiny.csv")
 
-# def test_defect_a_...():
 
+class RegressionTests(unittest.TestCase):
+    def test_first_report(self):
+        # Run a small example that reproduces the first report.
+        self.fail("add the first regression check")
 
-# def test_defect_b_...():
+    def test_second_report(self):
+        # Run a small example that reproduces the second report.
+        self.fail("add the second regression check")

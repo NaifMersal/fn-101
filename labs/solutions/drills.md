@@ -2,29 +2,27 @@
 
 For the trainer. Every output below was produced by running the snippet.
 
-## Drill 1: predict the output
+## Drill 1: predict the meter calculation
 
-**1.** `[1, 2] [1, 2, 3]`. Line 3 builds a new list and rebinds b. The list that a names is untouched.
+**1.** `7`. Subtract the starting reading from the ending reading.
 
-**2.** `meter METER`. Strings cannot change: upper() returns a new string, and only t is rebound.
+**2.** `7`. Each name points to a number used in the subtraction.
 
-**3.** `[0] [99, 2, 3]`. Line 3 mutates the shared list; line 4 rebinds x only, so y keeps the mutated list.
+**3.** `16
+36`. Parentheses make the sum happen first in the second expression.
 
-**4.** `[5]`. Inside reset the parameter is rebound to a new list. The caller's list is never touched, and the returned list is thrown away.
+**4.** `7
+9`. Each print uses the value that litres names on that line.
 
-**5.** `[]`. clear() mutates the one list that both data and values name.
+## Drill 2: trace numbers and text
 
-## Drill 2: lists and dictionaries that share
+**1.** `19`. Convert the strings before adding.
 
-**1.** `2`. One dictionary, two names.
+**2.** `14
+7 L`. The multiplication prints its result. The f-string uses the original value of n.
 
-**2.** `[{'m': 7}, {'m': 7}]`. The list holds the same dictionary twice: multiplying a list repeats references, it does not copy.
-
-**3.** `{'a': 2, 'b': 1}`. get(word, 0) answers 0 for a key that is not there yet. Keys keep the order in which they were first added.
-
-**4.** `[3, 2, 1] [1, 2, 3]`. sorted() returns a new list; sort() changes the list in place and returns None.
-
-**5.** `(1, [2, 3])`. The tuple cannot be given other items, but the list inside it can still change.
+**3.** `7
+4`. Rebinding start changes the second difference.
 
 ## Drill 3: read a traceback
 

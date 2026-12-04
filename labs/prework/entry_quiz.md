@@ -1,8 +1,8 @@
 # Entry quiz
 
-Ten questions, fifteen minutes, without running anything and without an assistant. Eight right
-answers mean you are ready for Day 1. With fewer, do the sheet of the questions you missed again,
-and tell your trainer before the course starts: nobody is turned away for the result.
+Ten questions, fifteen minutes, without running anything and without an assistant.
+Use your answers to pick a practice sheet. Conditions and loops are taught in class.
+The installation readiness check is separate from this quiz.
 
 **1.** What does `print(7 // 2, 7 % 2)` print?
 

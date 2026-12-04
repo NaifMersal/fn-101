@@ -32,6 +32,33 @@
 
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
+<section class="slide" id="dependency-follows-the-job" data-lo="LO2 LO6">
+  <h2>A new task can need a package the script never used</h2>
+  <ul class="bullets"><li>The CSV report uses the standard library.</li><li>The notebook needs a kernel and JupyterLab.</li><li>The tests run with a test runner.</li></ul>
+  <aside class="notes"><p>Show that the Day 3 script starts with Python alone. Then explain what has to be added to open a notebook.</p></aside>
+</section>
+
+<section class="slide" id="environment-project-boundary" data-lo="LO2 LO6">
+  <h2>An environment gives a project its own installed packages</h2>
+  <table class="t"><thead><tr><th>Part</th><th>What it does</th></tr></thead><tbody><tr><td>Python</td><td>Runs the code</td></tr><tr><td>.venv</td><td>Holds this project's environment</td></tr><tr><td>pyproject.toml</td><td>Declares the project's requirements</td></tr><tr><td>uv.lock</td><td>Records versions for a repeatable install</td></tr></tbody></table>
+  <aside class="notes"><p>Show the supplied project file and lock. Ask how two projects could use different package versions.</p></aside>
+</section>
+
+<section class="slide" id="uv-commands-in-context" data-lo="LO2 LO6">
+  <h2>uv makes and runs the course environment</h2>
+  <pre class="code"><code class="language-bash">uv sync --locked
+uv run python --version
+uv run jupyter lab</code></pre>
+  <p class="lead">Try additional commands in the <a href="../labs/reference/README.md#environment-walkthrough">environment walkthrough</a>.</p>
+  <aside class="notes"><p>Run these in the workspace. Learners who started in the fallback environment can run the last two commands there. See the setup guide for optional shell activation.</p></aside>
+</section>
+
+<section class="slide" id="same-job-in-a-notebook" data-lo="LO2 LO6">
+  <h2>A notebook lets you run the analysis one cell at a time</h2>
+  <p class="lead">Run the setup cell, then the data-loading cell, then the summary cell. Read the number beside each cell.</p>
+  <aside class="notes"><p>Show the familiar CSV load and summary from Day 3 in a notebook cell, then open the supplied analysis notebook. Sources: JupyterLab.</p></aside>
+</section>
+
 <section class="slide" id="page-and-kernel" data-lo="LO2" data-label="Two things">
   <div class="kicker">Notebooks</div>
   <h2>A notebook is two things: a page that is saved and a memory that is not</h2>
@@ -79,25 +106,6 @@
     <li>The file she sent does not contain the code that produced its own outputs</li>
   </ul>
   <aside class="notes"><p>The sentence "it works on my machine" has a precise meaning here: it works in my kernel. Deleting a cell removes text from the page; it does not undo what the cell did.</p></aside>
-</section>
-
-<section class="slide" id="stale-output" data-lo="LO2" data-label="Stale">
-  <div class="kicker">Hidden state, second form</div>
-  <h2>An output can be older, or newer, than the code printed above it</h2>
-  <div class="cols cols-2">
-    <div class="stack">
-      <pre class="code s" data-file="cell [4]"><code class="language-python">factor = 3.0</code></pre>
-      <pre class="code s" data-file="cell [8], with its saved output"><code class="language-python">anomalies = [...]   # above factor * median
-print(len(anomalies), "anomalies")
-# 27 anomalies</code></pre>
-    </div>
-    <div class="stack">
-      <div class="stat center"><div class="big">27</div><div class="lbl">on the page, under "factor = 3.0"</div></div>
-      <div class="stat center"><div class="big">18</div><div class="lbl">on a clean run from top to bottom</div></div>
-    </div>
-  </div>
-  <div class="callout warn mt"><b>What happened.</b> A cell further down set <code>factor = 2.0</code>, and the anomaly cell was run again afterwards. The 27 is true of a factor nobody can see beside it.</div>
-  <aside class="notes"><p>Both numbers are from the lab's notebook: 27 anomalies at factor 2.0, 18 at 3.0. Nine extra visits by a maintenance crew, from a number that looked reproducible. Nobody did anything unreasonable: trying a what-if and scrolling back up is how notebooks are used.</p></aside>
 </section>
 
 <section class="slide" id="restart-run-all" data-lo="LO2" data-label="Restart">
@@ -159,7 +167,7 @@ print(len(anomalies), "anomalies")
 </section>
 
 <section class="slide lab" id="lab-4-1" data-auto="lab" data-lab="4.1">
-  <aside class="notes"><p>The notebook opens with "uv run --with jupyterlab jupyter lab analysis.ipynb" in the lab folder, or in an editor with the workspace's environment as kernel. Do not say what is hidden. The first restart stops with a NameError on known; after the repair the count is 18, not 27. The check runs the notebook in a fresh kernel and compares saved outputs with fresh ones, so people must restart, run all and save. The four homes: notebook, script, module, notebook; three of four is the outcome's evidence. Typical problems: saving without a restart; setting factor in two cells.</p></aside>
+  <aside class="notes"><p>The notebook opens with "uv run jupyter lab analysis.ipynb" in the lab folder, or in an editor with the workspace's environment as kernel. Do not say what is hidden. The first restart stops with a NameError on known; after the repair the count is 18, not 27. The check runs the notebook in a fresh kernel and compares saved outputs with fresh ones, so people must restart, run all and save. The four homes: notebook, script, module, notebook; three of four is the outcome's evidence. Typical problems: saving without a restart; setting factor in two cells.</p></aside>
 </section>
 
 <!-- Session 2 -->
@@ -298,6 +306,35 @@ python -m miqyas report ... --out b.md
   <aside class="notes"><p>This is the evidence of the sixth course outcome: one command, two runs, the same report. Defect A of yesterday broke exactly this, through a default argument that remembered the first run.</p></aside>
 </section>
 
+<section class="slide" id="hints-are-promises" data-lo="LO3" data-label="Hints">
+  <div class="kicker">Type hints</div>
+  <h2>A type hint is a promise about a value, written where a tool can check it</h2>
+  <div class="cols cols-2">
+    <pre class="code" data-file="parser.py"><code class="language-python">def parse_value(text: str) -> float | None:
+    if text == "":
+        return None
+    return float(text)</code></pre>
+    <ul class="bullets">
+      <li><code>text: str</code>: callers promise to pass text</li>
+      <li><code>-> float | None</code>: the function promises a number, or <code>None</code></li>
+      <li>Python itself <b>ignores</b> hints when it runs the code</li>
+      <li>A <b>type checker</b> reads them and finds every line that breaks a promise</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The contract of session 2, made precise enough for a machine. Stress the third bullet: <code>parse_value(3)</code> still runs and still crashes; hints are for the checker and for the reader.</p></aside>
+</section>
+
+<section class="slide" id="hints-do-not-validate-data" data-lo="LO3 LO4" data-label="Limits">
+  <div class="kicker">What hints cannot do</div>
+  <h2>A checker verifies your code, not the file someone sends you</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>The checker catches</h4><p class="small mb0">Text added to a number, a forgotten <code>None</code>, a wrong return, a misspelt field of a record: mistakes in the <b>program</b>.</p></div>
+    <div class="card c-coral"><h4>The checker cannot see</h4><p class="small mb0">A cell that holds <code>N/A</code>, a reading of 9,000 cubic metres, a meter that is not in the registry: mistakes in the <b>data</b>.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Both are needed.</b> Hints keep the code honest. Validation at the door, with a reason for every rejected row, keeps the data honest. That is Day 3.</div>
+  <aside class="notes"><p>A checker reviews how variables and functions are used. The file loader still needs to check each actual field.</p></aside>
+</section>
+
 <section class="slide" id="check-entry-point" data-lo="LO6" data-label="Checkpoint">
   <div class="kicker">Checkpoint</div>
   <h2>The test run prints a report. Why?</h2>
@@ -336,7 +373,7 @@ True</code></pre>
     <li>A test keeps the example and the expected answer, so a machine can judge it again</li>
     <li><code>uv run pytest</code> finds the functions named <code>test_</code>, runs each, and reports the ones whose <code>assert</code> was false</li>
   </ul>
-  <aside class="notes"><p>The supplied tests of every lab since Day 1 were this. Today the participants write them. Nothing new in the language: a function and an assert.</p></aside>
+  <aside class="notes"><p>Earlier lab checks compared actual and expected output. Today learners write those examples for pytest. Point out how this resembles their Day 3 unittest checks.</p></aside>
 </section>
 
 <section class="slide" id="arrange-act-assert" data-lo="LO5" data-label="Three parts">
@@ -366,7 +403,7 @@ True</code></pre>
     <div class="card c-coral"><h4>Each argument</h4><p class="small mb0">If changing <code>factor</code> changes no test's answer, no test would notice that it is ignored.</p></div>
   </div>
   <div class="callout tip mt"><b>A way to find them.</b> Read the docstring and the signature. Every promise and every argument deserves an example that would fail if it were broken.</div>
-  <aside class="notes"><p>Ask the room where the validation of Day 1 had its edges: 0 and 200 cubic metres, the empty cell, the duplicate. The same three kinds. An ordinary case in the middle is worth one test, not five.</p></aside>
+  <aside class="notes"><p>Recall the Day 2 classifier boundary at 20 and the Day 3 empty cell. Ask which input would expose the opposite comparison.</p></aside>
 </section>
 
 <section class="slide" id="median-not-mean" data-lo="LO5" data-label="Telling apart">
@@ -463,61 +500,82 @@ test_anomalies.py:14: AssertionError
 
 <section class="slide section" id="s4" data-auto="section" data-session="4" data-label="Session 4"></section>
 
-<section class="slide" id="the-honest-question" data-lo="LO5" data-label="The question">
-  <div class="kicker">The question of the week</div>
-  <h2>An assistant can write this week's code in seconds. So what did you learn it for?</h2>
+<section class="slide" id="dataclass-basics" data-lo="LO3" data-label="Data class">
+  <div class="kicker">Data classes</div>
+  <h2>A data class is a record with named, typed fields, written in six lines</h2>
   <div class="cols cols-2">
+    <pre class="code" data-file="tickets.py"><code class="language-python">@dataclass(frozen=True)
+class Ticket:
+    ticket_id: str
+    opened: date
+    district: str
+    priority: str
+    status: str
+    text: str</code></pre>
     <ul class="bullets">
-      <li>Someone has to say whether the code is right. This week that was you, sixteen times</li>
-      <li>Reading, tracing and debugging are the skills that judging needs</li>
-      <li>The defects of labs 3.4 and 4.4 run without an error and print plausible numbers</li>
-    </ul>
-    <div class="card c-purple"><h4>The claim of this session</h4><p class="small mb0">An assistant changes how you produce code. Whether it also changes what you learn depends on how you use it, and there is evidence on that.</p></div>
-  </div>
-  <aside class="notes"><p>Take the question seriously and let the room answer first. Nobody here is asked to give up assistants: the capstone allows them fully. The session is about the weeks in which a skill is being formed.</p></aside>
-</section>
-
-<section class="slide" id="the-evidence" data-lo="LO5" data-label="Evidence">
-  <div class="kicker">A randomised experiment, 2026</div>
-  <h2>Learning a new library with an assistant: the task got done, less of it stayed</h2>
-  <div class="cols cols-2">
-    <div class="stack">
-      <div class="stat center"><div class="big">67%</div><div class="lbl">average quiz score, coding by hand</div></div>
-      <div class="stat center"><div class="big">50%</div><div class="lbl">average quiz score, coding with an AI assistant</div></div>
-    </div>
-    <ul class="bullets">
-      <li>Developers learnt a Python library they had not used, half with an assistant and half without</li>
-      <li>Afterwards everyone took the same quiz on the library, without help</li>
-      <li>The study comes from a company that builds assistants, and reports a cost of using them</li>
+      <li>The decorator writes the constructor, a readable printout and <code>==</code> for you</li>
+      <li><code>Ticket(ticket_id="T-20001", opened=…)</code> builds one; <code>t.priority</code> reads a field</li>
+      <li>A misspelt field is an <code>AttributeError</code> at run time and an error from the checker before</li>
     </ul>
   </div>
-  <p class="small">Source: Anthropic, "How AI assistance impacts the formation of coding skills" (2026), arXiv 2601.20245.</p>
-  <aside class="notes"><p>The figures are the study's own summary: 50 per cent against 67 per cent on the quiz. One experiment, with developers and one library, so say "a study found", not "it is proven". Its design is what makes it worth showing: random assignment and the same test for both groups.</p></aside>
+  <aside class="notes"><p>Show at a prompt how a Ticket prints its fields. The queue carries only the information needed to sort and display it.</p></aside>
 </section>
 
-<section class="slide" id="where-the-gap-is" data-lo="LO5" data-label="The gap">
-  <div class="kicker">The same study</div>
-  <h2>The largest gap was on debugging questions</h2>
+<section class="slide" id="methods-on-records" data-lo="LO3" data-label="Methods">
+  <div class="kicker">Behaviour that belongs to the record</div>
+  <h2>A method is a function that lives with the data it needs</h2>
   <div class="cols cols-2">
+    <pre class="code" data-file="tickets.py"><code class="language-python">    def age_days(self, today: date) -> int:
+        """Whole days from the day the
+        ticket was opened to today."""
+        return (today - self.opened).days</code></pre>
     <ul class="bullets">
-      <li>The quiz asked about concepts, reading code and debugging</li>
-      <li>The group that used the assistant fell behind most where it had to find what was wrong in code</li>
-      <li>That is the skill needed to check what an assistant hands you</li>
+      <li><code>self</code> is the record the method was called on: <code>t.age_days(today)</code></li>
+      <li><code>today</code> comes in as a parameter. A method that asked the clock would give a different answer tomorrow, and could not be tested</li>
+      <li><code>opened</code> is a <code>date</code>, so subtraction gives days. As text it would give an error</li>
     </ul>
-    <div class="card c-coral"><h4>Why this course does what it does</h4><p class="small mb0">Daily drills on paper. The first attempt at each debugging lab alone. A supervised check without an assistant. A capstone you walk through and change live.</p></div>
   </div>
-  <aside class="notes"><p>This is the reason for the AI-off parts of the week, shown at the end and not as a rule at the start. The policy follows the catalog entry of the course; the study is why it is a reasonable one.</p></aside>
+  <div class="card c-teal mt"><h4>On the queue</h4><p class="small mb0">The oldest open urgent ticket, T-20087, is 41 days old on the course's "today", 1 October 2026 (lab 2.4).</p></div>
+  <aside class="notes"><p>Passing a date in applies Day 3's function contract. A caller can choose the date for a repeatable test.</p></aside>
 </section>
 
-<section class="slide" id="how-you-use-it" data-lo="LO5" data-label="How">
-  <div class="kicker">The same study</div>
-  <h2>How people used the assistant mattered, not only whether</h2>
+<section class="slide" id="generator-function" data-lo="LO3" data-label="yield">
+  <div class="kicker">Generators</div>
+  <h2>A function with <code>yield</code> hands over one value, then waits to be asked again</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Handing the work over</h4><p class="small mb0">Ask for the code, paste it, ask again when it fails. The task is finished and the reasoning was never yours.</p></div>
-    <div class="card c-teal"><h4>Keeping the thinking</h4><p class="small mb0">Ask why, ask for an explanation with the code, ask about the idea and write the code yourself. Participants who worked this way kept more.</p></div>
+    <pre class="code" data-file="stream.py"><code class="language-python">def read_values(path):
+    with open(path, encoding="utf-8",
+              newline="") as file:
+        for row in csv.DictReader(file):
+            yield float(row["consumption_m3"])</code></pre>
+    <ul class="bullets">
+      <li><code>return</code> ends a function; <code>yield</code> <b>pauses</b> it, with all its names kept</li>
+      <li>The next request resumes it on the line after the <code>yield</code></li>
+      <li>At any moment, one row exists. The file stays open until the loop is done</li>
+    </ul>
   </div>
-  <div class="callout tip mt"><b>So the choice is yours each time.</b> The same tool can be an answer machine or a tutor. Which one it is depends on what you ask it for.</div>
-  <aside class="notes"><p>The study describes patterns of interaction and reports that some of them preserved learning; it is the hopeful half of the result. Keep the two cards as descriptions of behaviour, not of people: everyone does both, depending on the deadline.</p></aside>
+  <aside class="notes"><p>At yield, the function suspends its frame and resumes when asked for another value. Trace the first two requests with the class.</p></aside>
+</section>
+
+<section class="slide" id="one-pass-only" data-lo="LO3" data-label="One pass">
+  <div class="kicker">The price</div>
+  <h2>A generator can be walked once. Then it is empty.</h2>
+  <div class="cols cols-2">
+    <pre class="code" data-file="at a prompt"><code class="language-python">>>> values = read_values(path)
+>>> sum(values)
+137769.165
+>>> sum(values)
+0
+>>> len(values)
+TypeError: object of type 'generator' has no len()</code></pre>
+    <ul class="bullets">
+      <li>No length, no positions, no second pass</li>
+      <li>Need two results? Compute both in <b>one</b> loop, or call the function again for a fresh generator</li>
+      <li>Need to sort, or to find a median? You need all the values: use a list</li>
+    </ul>
+  </div>
+  <div class="callout warn mt"><b>The silent zero.</b> A second pass does not raise an error. It quietly gives the result for no data.</div>
+  <aside class="notes"><p>The stretch of the lab. The silent zero is a real source of wrong reports: a total of 0 looks like a quiet month. Anomaly detection needs each meter's median, hence all its values: Miqyas loads the month into a list, on purpose.</p></aside>
 </section>
 
 <section class="slide" id="attempt-hint-explain" data-lo="LO5" data-label="A way of working">
@@ -546,20 +604,6 @@ test_anomalies.py:14: AssertionError
   </div>
   <div class="callout note mt"><b>The course tutor, Dalil.</b> It is instructed to give one hint at a time and no code, and the workspace's agent instructions ask the same of any assistant opened there.</div>
   <aside class="notes"><p>The second question is longer because it contains the first three steps of the method. Writing it often answers it. The tutor's instruction is in tutor.py and in AGENTS.md of the workspace; the stretch of the lab reads both.</p></aside>
-</section>
-
-<section class="slide" id="what-leaves-the-laptop" data-lo="LO5" data-label="Data">
-  <div class="kicker">Before you paste</div>
-  <h2>What you send to a hosted assistant has left the organisation</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>Code you wrote for a lab: fine. A traceback: read it first, it may quote a record</li>
-      <li>A customer's ticket, phone number or meter history: personal data, not to be sent to a service your organisation has not approved</li>
-      <li>Shrink first. A case built by hand with two invented meters shows the defect and holds nobody's data</li>
-    </ul>
-    <div class="card c-purple"><h4>In this lab</h4><p class="small mb0">The tutor sends your question and the source files you name. It refuses anything under <code>data/</code>. The data here is synthetic; the habit is for the day it is not.</p></div>
-  </div>
-  <aside class="notes"><p>The national references are on the course page: the Personal Data Protection Law and SDAIA's guidelines on generative AI. For a utility's analyst the practical rule is short: approved tools only, and no customer records in a prompt. Shrinking, a debugging step, is also the privacy step.</p></aside>
 </section>
 
 <section class="slide" id="three-modes" data-lo="LO5" data-label="Three modes">
@@ -608,6 +652,6 @@ test_anomalies.py:14: AssertionError
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>The capstone: a tool of your own</h2>
-  <p class="lead">A new dataset, Manahil's maintenance work orders, and one brief: load, validate, report, with one command. Any tool is allowed. Then ten minutes in which you run it, change it and read a traceback from it. The brief is in <code>labs/capstone/</code>.</p>
-  <aside class="notes"><p>Hand out the brief now so that questions come before the capstone day, not during it. Remind them of the supervised check and its format: the paper drills of the four mornings, and one debugging task.</p></aside>
+  <p class="lead">A new dataset, Manahil's maintenance work orders, and one brief: load, validate, report, with one command. Any tool is allowed. Then ten minutes in which you run it, change it and read a traceback from it. Sketch your design from the <a href="../labs/capstone/README.md">capstone brief</a> before Day 5.</p>
+  <aside class="notes"><p>Hand out the brief now. Give learners time to sketch the inputs, validation rules and outputs, then choose their first test case. The final day begins with the supervised check.</p></aside>
 </section>

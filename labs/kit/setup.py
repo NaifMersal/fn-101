@@ -4,12 +4,12 @@
 # ///
 """Build the lab workspace of the course, beside the course folder.
 
-    uv run labs/kit/setup.py                 # writes ../manahil-labs with all sixteen labs
-    uv run labs/kit/setup.py --to <folder>   # somewhere else
-    uv run labs/kit/setup.py --force         # replace the kit of an existing workspace
+    python labs/kit/setup.py                 # writes ../manahil-labs with all sixteen labs
+    python labs/kit/setup.py --to <folder>   # somewhere else
+    python labs/kit/setup.py --force         # replace the kit of an existing workspace
 
 Your lab folders are never touched by a second run: only what is missing is written. To start
-one lab again, use `uv run lab.py start <lab> --discard` inside the workspace.
+one lab again, use `python lab.py start <lab> --discard` inside the workspace.
 """
 
 from __future__ import annotations
@@ -28,12 +28,19 @@ import labtool  # noqa: E402
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build the lab workspace.")
     parser.add_argument("--to", type=Path, default=KIT.parents[2] / "manahil-labs")
-    parser.add_argument("--force", action="store_true", help="replace the workspace's copy of the kit")
+    parser.add_argument("--force", action="store_true", help="refresh the kit for the current edition without changing lab work")
     parser.add_argument("--only", help="build one lab, for example 2.1")
     args = parser.parse_args()
     root: Path = args.to.resolve()
     root.mkdir(parents=True, exist_ok=True)
     kit_copy = root / ".kit"
+    project_file = root / "pyproject.toml"
+    supplied_project = KIT / "workspace" / "pyproject.toml"
+    if kit_copy.is_dir() and project_file.is_file():
+        supplied_version = next(line for line in supplied_project.read_text(encoding="utf-8").splitlines()
+                                if line.startswith("version = "))
+        if supplied_version not in project_file.read_text(encoding="utf-8").splitlines():
+            parser.error("this workspace is from another course edition. Choose a new folder with --to to keep your work.")
     if kit_copy.exists() and args.force:
         shutil.rmtree(kit_copy)
     if not kit_copy.exists():
@@ -49,7 +56,7 @@ def main() -> int:
             labtool.build(lab, root / lab)
             built.append(lab)
     print(f"workspace: {root.name} ({len(built)} lab folders written, {len(labtool.LABS) - len(built)} kept)")
-    print(f"next: cd into {root.name}, then: uv run lab.py list")
+    print(f"next: cd into {root.name}, then: python lab.py list")
     return 0
 
 

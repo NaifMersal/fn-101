@@ -19,29 +19,23 @@ from pathlib import Path
 LABS = Path(__file__).resolve().parents[1]
 
 DAY1 = [
-    ("a = [1, 2]\nb = a\nb = b + [3]\nprint(a, b)",
-     "Line 3 builds a new list and rebinds b. The list that a names is untouched."),
-    ("s = \"meter\"\nt = s\nt = t.upper()\nprint(s, t)",
-     "Strings cannot change: upper() returns a new string, and only t is rebound."),
-    ("x = [1, 2, 3]\ny = x\ny[0] = 99\nx = [0]\nprint(x, y)",
-     "Line 3 mutates the shared list; line 4 rebinds x only, so y keeps the mutated list."),
-    ("def reset(values):\n    values = []\n    return values\n\n\ndata = [5]\nreset(data)\nprint(data)",
-     "Inside reset the parameter is rebound to a new list. The caller's list is never touched, and the returned list is thrown away."),
-    ("def clear(values):\n    values.clear()\n\n\ndata = [5]\nclear(data)\nprint(data)",
-     "clear() mutates the one list that both data and values name."),
+    ("print(127 - 120)",
+     "Subtract the starting reading from the ending reading."),
+    ("start = 120\nend = 127\nprint(end - start)",
+     "Each name points to a number used in the subtraction."),
+    ("print(10 + 2 * 3)\nprint((10 + 2) * 3)",
+     "Parentheses make the sum happen first in the second expression."),
+    ("litres = 7\nprint(litres)\nlitres = 9\nprint(litres)",
+     "Each print uses the value that litres names on that line."),
 ]
 
 DAY2 = [
-    ("d = {\"a\": 1}\ne = d\ne[\"b\"] = 2\nprint(len(d))",
-     "One dictionary, two names."),
-    ("rows = [{\"m\": 1}] * 2\nrows[0][\"m\"] = 7\nprint(rows)",
-     "The list holds the same dictionary twice: multiplying a list repeats references, it does not copy."),
-    ("counts = {}\nfor word in [\"a\", \"b\", \"a\"]:\n    counts[word] = counts.get(word, 0) + 1\nprint(counts)",
-     "get(word, 0) answers 0 for a key that is not there yet. Keys keep the order in which they were first added."),
-    ("a = [3, 1, 2]\nb = sorted(a)\na.sort(reverse=True)\nprint(a, b)",
-     "sorted() returns a new list; sort() changes the list in place and returns None."),
-    ("t = (1, [2])\nt[1].append(3)\nprint(t)",
-     "The tuple cannot be given other items, but the list inside it can still change."),
+    ("a = int(\"12\")\nb = int(\"7\")\nprint(a + b)",
+     "Convert the strings before adding."),
+    ("n = 7\nprint(n * 2)\nprint(f\"{n} L\")",
+     "The multiplication prints its result. The f-string uses the original value of n."),
+    ("start = 12\nend = 19\nprint(end - start)\nstart = 15\nprint(end - start)",
+     "Rebinding start changes the second difference."),
 ]
 
 DAY3_SCRIPT = '''import csv
@@ -137,7 +131,7 @@ def main() -> int:
     sheets: dict[int, str] = {}
     answers = ["# Drills: answers", "",
                "For the trainer. Every output below was produced by running the snippet.", ""]
-    for day, title, items in ((1, "predict the output", DAY1), (2, "lists and dictionaries that share", DAY2)):
+    for day, title, items in ((1, "predict the meter calculation", DAY1), (2, "trace numbers and text", DAY2)):
         sheets[day], answer = predict_sheet(day, title, items)
         answers.append(answer)
 

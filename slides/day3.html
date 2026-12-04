@@ -1,6 +1,4 @@
-<section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 3. Until now the files were clean and the code was sound. Today neither is: wrong encodings, broken lines, and two defects planted in the tool. The thread of the day is one sentence: nothing crashes the run, and nothing disappears without a reason.</p></aside>
-</section>
+<section class="slide title" id="title" data-auto="title"></section>
 
 <section class="slide dark" id="drill-3" data-label="Drill 3" data-lo="LO5" data-minutes="10">
   <div class="kicker">Drill 3 · AI off</div>
@@ -28,25 +26,91 @@
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
-<!-- Session 1 -->
-
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" id="open-with-names" data-lo="LO3" data-label="Opening">
-  <div class="kicker">Opening a file</div>
-  <h2>Three things to say every time you open a text file</h2>
+<section class="slide" id="function-call-arguments" data-lo="LO1">
+  <h2>A function call gives names to the arguments</h2>
+  <pre class="code"><code class="language-python">def usage(start, end):
+    return end - start
+
+litres = usage(120, 127)</code></pre>
+  <aside class="notes"><p>Trace the two arguments into the local names. Call it again with end=130 as a keyword argument.</p></aside>
+</section>
+
+<section class="slide" id="function-returns-result" data-lo="LO1">
+  <h2>Return sends a value back to the caller</h2>
+  <div class="flow"><div class="step c-teal"><b>Call</b><small>usage(120, 127)</small></div><div class="arrow">→</div><div class="step c-teal"><b>Inside</b><small>return 7</small></div><div class="arrow">→</div><div class="step c-teal"><b>Caller</b><small>litres now names 7</small></div></div>
+  <aside class="notes"><p>Draw the call as a temporary box. Ask where print would send its output.</p></aside>
+</section>
+
+<section class="slide" id="scope-local-names" data-lo="LO1 LO3" data-label="Scope">
+  <div class="kicker">Scope</div>
+  <h2>A name bound inside a function lives inside that call, and nowhere else</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="load.py"><code class="language-python">with open(path, encoding="utf-8",
-          newline="") as file:
-    rows = list(csv.DictReader(file))</code></pre>
+    <pre class="code" data-file="snippets/s5.py"><code class="language-python">total = 0
+
+def add(value):
+    total = value
+    return total
+
+add(5)
+print(total, add(7))     # 0 7</code></pre>
     <ul class="bullets">
-      <li><code>with</code>: the file is closed when the block ends, also when an error happens inside it</li>
-      <li><code>encoding="utf-8"</code>: you decide how bytes become text, not the machine you happen to be on</li>
-      <li><code>newline=""</code>: for CSV, let the csv module handle line ends, so that a line break inside a quoted cell survives</li>
+      <li>Assigning to <code>total</code> inside <code>add</code> makes a <b>local</b> name</li>
+      <li>The <code>total</code> of line 1 is a different name in a different scope</li>
+      <li>A function may <b>read</b> an outer name; assigning never reaches it</li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Leave the encoding out and the same script reads Arabic on one laptop and crashes on the next. Session 2 shows it.</div>
-  <aside class="notes"><p>The forty-line script of Day 1 used open and close by hand. From today every open is a with. The newline argument is what the csv documentation asks for; say it once and move on.</p></aside>
+  <div class="callout tip mt"><b>So do not rely on outer names at all.</b> Pass what the function needs; return what it produces.</div>
+  <aside class="notes"><p>Snippet 5. There is a <code>global</code> statement; mention it only to say the course never needs it. The useful consequence: a function cannot quietly change your variables by assignment. It can change your lists by mutation, as snippet 4 showed.</p></aside>
+</section>
+
+<section class="slide" id="call-stack" data-lo="LO1" data-label="Call stack">
+  <div class="kicker">The call stack</div>
+  <h2>Every call gets its own frame of names, stacked on the caller's</h2>
+  <div class="cols cols-2">
+    <div class="flow v">
+      <div class="step c-coral"><b>bill(17.211)</b>total_m3, amount</div>
+      <div class="arrow">↓</div>
+      <div class="step c-cyan"><b>main()</b>rows, values, skipped</div>
+      <div class="arrow">↓</div>
+      <div class="step c-navy"><b>the module</b>load_rows, clean, bill, main</div>
+    </div>
+    <ul class="bullets">
+      <li>The top frame is the function running now</li>
+      <li>When it returns, its frame and its local names are gone</li>
+      <li>A <b>traceback</b> is this stack printed at the moment of an error, the top frame last</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The stack is read from the bottom of the slide up: the module called main, main called bill. Tie it forward: on Day 3 they read tracebacks from the last line upward, which is this picture. A debugger's "step into" and "step out" move along it.</p></aside>
+</section>
+
+<section class="slide" id="function-parameters-defaults" data-lo="LO3">
+  <h2>A default is used when the caller omits an argument</h2>
+  <pre class="code"><code class="language-python">def cost(litres, rate=0.5):
+    return litres * rate
+
+print(cost(7))
+print(cost(7, rate=0.25))</code></pre>
+  <aside class="notes"><p>Distinguish the parameter name in the definition from an argument at the call site.</p></aside>
+</section>
+
+<section class="slide" id="custom-module-import" data-lo="LO3">
+  <h2>Import gives a second file access to a named function</h2>
+  <pre class="code"><code class="language-python"># summary.py
+from rules import parse_litres
+
+print(parse_litres(' 7 '))</code></pre>
+  <aside class="notes"><p>Open rules.py alongside summary.py. Show where the function name comes from.</p></aside>
+</section>
+
+<section class="slide" id="relative-path-to-data" data-lo="LO3">
+  <h2>A relative path starts at the working directory</h2>
+  <pre class="code"><code class="language-python">from pathlib import Path
+
+path = Path('data') / 'readings.csv'
+print(path.is_file())</code></pre>
+  <aside class="notes"><p>Run from inside the lab and from the workspace parent so the class sees which one finds the file.</p></aside>
 </section>
 
 <section class="slide" id="csv-everything-is-text" data-lo="LO3" data-label="CSV">
@@ -68,24 +132,25 @@
   <aside class="notes"><p>The doubled text is the classic first surprise; a type checker catches the next one, text plus number. The row is the first data row of the month file. "At the door" is Miqyas's parse_row: text in, a typed Reading or a rejection out.</p></aside>
 </section>
 
-<section class="slide" id="csv-is-not-split" data-lo="LO3" data-label="Not split">
-  <div class="kicker">Why a module, not split</div>
-  <h2>A comma inside a cell is why <code>line.split(",")</code> is not a CSV reader</h2>
-  <div class="cols cols-2">
-    <pre class="code" data-file="readings_2026_09.csv"><code class="language-text">meter_id,date,consumption_m3
-M-0001,2026-09-01,5.399
-M-0580,2026-09-01,"0,361"</code></pre>
-    <table class="t small">
-      <tr><th></th><th>Third row gives</th></tr>
-      <tr><td><code>line.split(",")</code></td><td>four pieces: <code>"0</code> and <code>361"</code> apart</td></tr>
-      <tr><td><code>csv.DictReader</code></td><td>three cells; the value is <code>0,361</code></td></tr>
-    </table>
-  </div>
-  <ul class="bullets mt">
-    <li>A spreadsheet set to a comma as the decimal mark writes numbers this way, in quotes</li>
-    <li>The month file has 7 such cells. The reader gets them whole; <code>float</code> then refuses them, and they are rejected as NOT_A_NUMBER with the text in the detail</li>
-  </ul>
-  <aside class="notes"><p>The two rows are lines 2 and 569 of the month file. The 7 cells are counted by the generator: 15 NOT_A_NUMBER rows, 8 with N/A and 7 with a decimal comma. Should the tool convert 0,361 to 0.361? Not silently: that is a decision for the metering team, and until they make it the row is reported.</p></aside>
+<section class="slide" id="csv-with-context" data-lo="LO3">
+  <h2>A with block closes the file when the block ends</h2>
+  <pre class="code"><code class="language-python">with path.open(encoding="utf-8", newline="") as source:
+    rows = list(csv.DictReader(source))</code></pre>
+  <aside class="notes"><p>Show which object is open and when it closes. Use the csv module for quoted fields and preserve its handling of newlines.</p></aside>
+</section>
+
+<section class="slide" id="file-record-report" data-lo="LO3 LO4">
+  <h2>Follow one row from CSV to JSON</h2>
+  <div class="flow"><div class="step c-teal"><b>Read</b><small>CSV gives text "7"</small></div><div class="arrow">→</div><div class="step c-teal"><b>Validate</b><small>Convert to integer 7</small></div><div class="arrow">→</div><div class="step c-teal"><b>Aggregate</b><small>Add 7 to total</small></div><div class="arrow">→</div><div class="step c-teal"><b>Write</b><small>Dump the summary as JSON</small></div></div>
+  <aside class="notes"><p>Load the plain JSON output with json.load, then compare a JSON Lines file with one value on each line.</p></aside>
+</section>
+
+<section class="slide" id="plain-json-summary" data-lo="LO3">
+  <h2>A JSON file records one summary value</h2>
+  <pre class="code"><code class="language-python">summary = {"accepted": 3, "total_litres": 27}
+with path.open("w", encoding="utf-8") as output:
+    json.dump(summary, output)</code></pre>
+  <aside class="notes"><p>Read the report back with json.load. Each value is a number. The next format uses one value per line.</p></aside>
 </section>
 
 <section class="slide" id="json-lines" data-lo="LO3" data-label="JSON Lines">
@@ -105,78 +170,22 @@ M-0580,2026-09-01,"0,361"</code></pre>
   <aside class="notes"><p>JSON Lines is also the usual format for logs, for model inputs and outputs and for evaluation sets, which is why the tracks ahead use it everywhere. json.loads returns "anything": a dictionary if the line is an object, and a list or a number if it is not; session 3 checks for that.</p></aside>
 </section>
 
-<section class="slide" id="write-reproducible" data-lo="LO3 LO6" data-label="Writing">
-  <div class="kicker">Writing</div>
-  <h2>Write output that is the same bytes on every run, and that a person can read</h2>
-  <div class="cols cols-2">
-    <pre class="code" data-file="summary.py"><code class="language-python">with open(path, "w", encoding="utf-8",
-          newline="\n") as file:
-    json.dump(summary, file,
-              ensure_ascii=False, indent=2)
-    file.write("\n")</code></pre>
-    <ul class="bullets">
-      <li><code>ensure_ascii=False</code>: Arabic is written as Arabic, not as escapes such as <code>ا</code></li>
-      <li><code>indent=2</code>: one field per line, so that two versions can be compared</li>
-      <li>Keys in a fixed order: build the dictionary from <code>sorted</code> names</li>
-      <li>No clock time inside the file: put that in the log</li>
-    </ul>
-  </div>
-  <div class="callout tip mt"><b>Same input, same bytes.</b> Then "did anything change?" is answered by comparing two files, and Day 4's tool can prove it reruns.</div>
-  <aside class="notes"><p>Reproducibility is one criterion of the capstone rubric. The enemies are all on this slide: unordered sets, the current time, platform line ends, platform encodings.</p></aside>
+<section class="slide" id="catch-bad-reading" data-lo="LO4">
+  <h2>A conversion can fail on one field</h2>
+  <pre class="code"><code class="language-python">try:
+    litres = int(text)
+except ValueError:
+    litres = None</code></pre>
+  <aside class="notes"><p>Try a reading and an empty string. In this lab None is an explicit rejected value. Later the ticket loader records a specific reason.</p></aside>
 </section>
 
-<section class="slide" id="tickets-are-personal-data" data-lo="LO4" data-label="Personal data">
-  <div class="kicker">Responsible use</div>
-  <h2>A ticket is personal data in three places, and the third is easy to miss</h2>
-  <div class="cols cols-3">
-    <div class="card c-coral"><h4>The phone field</h4><p class="small mb0">Every ticket has one. Callbacks need to recognise it, not to show it: the last two digits are enough.</p></div>
-    <div class="card c-coral"><h4>The identity field</h4><p class="small mb0">No report needs it. It is never copied out of the input.</p></div>
-    <div class="card c-purple"><h4>The free text</h4><p class="small mb0">"Call me on 05…": 14 of the 400 texts hold a phone number the customer typed in.</p></div>
-  </div>
-  <div class="callout warn mt"><b>Mask before anything is written, printed or logged.</b> A debug print of one ticket is a leak with a shorter name.</div>
-  <aside class="notes"><p>All data here is synthetic; the habit is what the course teaches. The count of 14 is from the generator and from the reference run of lab 3.1. The national reference is the Personal Data Protection Law with its implementing regulation, listed in the sources; the slide makes no claim about their text. Also say: do not paste ticket lines into an assistant.</p></aside>
+<section class="slide" id="check-file-types" data-lo="LO3 LO4">
+  <h2>Where does a CSV value become a number?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3 LO4"><p class="lead">A CSV reader reads 7 from a litres column. Where should that value become an integer?</p><div class="opts"><div class="opt" data-why="Converts too late for numeric aggregation">When the report is written</div><div class="opt" data-ok>When validation parses the field</div><div class="opt" data-why="Assumes opening a file assigns column types">When the file is opened</div><div class="opt" data-why="Treats an import as loading and converting a particular dataset">When Python imports csv</div></div><div class="callout tip why"><b>Why.</b> Validate and convert a field before summarising the records.</div></div>
+  <aside class="notes"><p>Take predictions before revealing the answer. Validate and convert a field before summarising the records.</p></aside>
 </section>
 
-<section class="slide" id="mask-before-write" data-lo="LO4" data-label="Masking">
-  <div class="kicker">From the lab's run</div>
-  <h2>A pattern that looks right finds 9 of the 14 phone numbers</h2>
-  <div class="cols cols-2">
-    <table class="t">
-      <tr><th>Pattern</th><th class="num">Found</th></tr>
-      <tr><td><code>\+?[0-9]{9,}</code></td><td class="num">9 of 14</td></tr>
-      <tr class="hl"><td><code>\+?\d{9,}</code></td><td class="num">14 of 14</td></tr>
-    </table>
-    <ul class="bullets">
-      <li>Five customers typed their number in Arabic-Indic digits: <span class="ar">٠٥٥…</span></li>
-      <li>In Python, <code>\d</code> matches a digit of any script; <code>[0-9]</code> matches ten characters only</li>
-      <li>You find this by counting what the mask caught, not by reading the pattern</li>
-    </ul>
-  </div>
-  <div class="callout tip mt"><b>Test a mask on the data it must protect.</b> Then have someone else search the output for what should not be there.</div>
-  <aside class="notes"><p>Counts from the ticket file of the labs: 14 texts with a number, 9 in Western digits, 5 in Arabic-Indic digits. It is the stretch of lab 3.1. Normalising Arabic text properly, digits and letter forms, is FN-104; here it is enough to know that the pattern must not assume one script.</p></aside>
-</section>
-
-<section class="slide" id="check-mask-where" data-lo="LO4" data-label="Checkpoint">
-  <div class="kicker">Checkpoint</div>
-  <h2>Where does the masking go?</h2>
-  <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A script loads tickets, logs each ticket it processes "for debugging", builds a summary and writes it to a file. The phone numbers must not leave the program. Where is masking applied?</p>
-    <div class="opts">
-      <div class="opt" data-why="Protects one output and forgets the other: the log line has already carried the number out">In the function that writes the summary file</div>
-      <div class="opt" data-ok>Where each ticket line is first turned into a record</div>
-      <div class="opt" data-why="Repairs after the leak: the file existed with the numbers in it, on disk and perhaps in a backup">In a second script that cleans the summary file afterwards</div>
-      <div class="opt" data-why="Relies on readers to behave: an output that holds the number has disclosed it, whoever opens it">Nowhere, if the file is only sent to colleagues</div>
-    </div>
-    <div class="callout tip why"><b>Why.</b> Everything downstream, the log included, can only leak what it was given. Mask or drop at the door, and no later line can get it wrong.</div>
-  </div>
-  <aside class="notes"><p>Answer: the second. It is yesterday's Ticket record without a phone field, generalised: what is never carried cannot be printed.</p></aside>
-</section>
-
-<section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1">
-  <aside class="notes"><p>AI tutor, and no ticket lines pasted into an assistant. Expected: 246 open tickets (37, 39, 41, 34, 53, 42 by district), 25 callbacks. The check reads the output file and the screen for any run of nine digits, in any script. Typical problems: masking the field and not the text; a leftover debug print; no ensure_ascii=False; no encoding on the output file. In the review step, have neighbours search each other's file.</p></aside>
-</section>
-
-<!-- Session 2 -->
+<section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1"></section>
 
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
@@ -233,7 +242,7 @@ M-0580,2026-09-01,"0,361"</code></pre>
 <section class="slide" id="read-a-decode-error" data-lo="LO4" data-label="The error">
   <div class="kicker">Reading the error</div>
   <h2>A decode error names the codec, the byte and the position. Use all three.</h2>
-  <pre class="code s" data-file="uv run python decode.py"><code class="language-text">UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 131:
+  <pre class="code s" data-file="python decode.py"><code class="language-text">UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 131:
     character maps to &lt;undefined&gt;</code></pre>
   <div class="cols cols-3 mt">
     <div class="card flat c-teal"><h4>The codec</h4><p class="small mb0">"charmap": a one-byte table was decoding. Nobody chose it; it was the default.</p></div>
@@ -343,7 +352,7 @@ for line_no, raw in enumerate(
       <li>So the place that <b>detects</b> a problem need not be the place that <b>decides</b> what to do</li>
     </ul>
   </div>
-  <aside class="notes"><p>Day 1's call-stack picture, with an error moving through it. The last bullet is the design idea: parse_value knows the text is not a number; only the loop knows that the right response is to record the row and continue.</p></aside>
+  <aside class="notes"><p>Return to today's call-stack picture and follow an error through it. The loop decides whether to record the bad row and continue.</p></aside>
 </section>
 
 <section class="slide" id="catch-specific" data-lo="LO4" data-label="Specific">
@@ -390,7 +399,7 @@ raise Rejected("BAD_PRIORITY",
 
 <section class="slide" id="raise-early-guards" data-lo="LO4" data-label="Guards">
   <div class="kicker">Validation as guards</div>
-  <h2>Day 1's guard clauses, with <code>raise</code> in place of <code>return</code></h2>
+  <h2>Raise stops the current function and reports a reason</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="intake.py"><code class="language-python">if ticket["priority"] not in PRIORITIES:
     raise Rejected("BAD_PRIORITY", ...)
@@ -406,7 +415,7 @@ return ticket</code></pre>
       <li>The first guard that fires wins: one reason per line</li>
     </ul>
   </div>
-  <aside class="notes"><p>On Day 1 validate_reading returned a reason text and "" for a good row; every caller had to remember to test it. Raising makes the good path the only path. "from None" keeps the traceback short; mention it only if asked.</p></aside>
+  <aside class="notes"><p>In the CSV lab, parse_litres reports a missing or invalid value with None. When the caller needs the reason, raise a specific exception with that information.</p></aside>
 </section>
 
 <section class="slide" id="try-around-one-record" data-lo="LO4" data-label="The loop">
@@ -478,6 +487,17 @@ return ticket</code></pre>
 <!-- Session 4 -->
 
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" id="default-argument-trap" data-lo="LO1 LO5">
+  <h2>A default value is created when the function is defined</h2>
+  <pre class="code"><code class="language-python">def add_note(note, notes=[]):
+    notes.append(note)
+    return notes
+
+print(add_note("read"))
+print(add_note("summarised"))</code></pre>
+  <aside class="notes"><p>Predict both outputs. Ask for a fresh list on each call. A None default lets the body create one when the caller supplies none.</p></aside>
+</section>
 
 <section class="slide" id="six-steps" data-lo="LO5" data-label="The method">
   <div class="kicker">A method, not a talent</div>
@@ -632,5 +652,5 @@ breakpoint()                 # or stop here, then:
   <div class="kicker">Next</div>
   <h2>Day 4: From notebook to tool</h2>
   <p class="lead">Tomorrow Salma's notebook becomes a command that anyone can rerun, with tests around its one rule. Lab 4.1 opens a notebook: have JupyterLab or an editor that opens notebooks ready.</p>
-  <aside class="notes"><p>The one thing to prepare: a way to open a notebook. In the workspace, "uv run --with jupyterlab jupyter lab" downloads and starts JupyterLab; VS Code or VSCodium with the Python and Jupyter extensions also works. Try it today, on the network of the room.</p></aside>
+  <aside class="notes"><p>Prepare the Day 4 workspace and the fallback. Verify that uv sync --locked works on the classroom network before teaching the environment lesson.</p></aside>
 </section>

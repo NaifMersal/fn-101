@@ -16,6 +16,7 @@ reviews/*-feedback.*
 .academy-engine
 
 # Python environments and caches of the labs
+/manahil-labs/
 .venv/
 venv/
 __pycache__/

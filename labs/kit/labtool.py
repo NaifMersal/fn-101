@@ -2,10 +2,10 @@
 
 Used through lab.py in the workspace:
 
-    uv run lab.py list
-    uv run lab.py start 2.1            # a fresh folder 2.1 from the supplied state
-    uv run lab.py start 2.1 --discard  # throw the folder away and start again
-    uv run lab.py check 2.1            # is the evidence of the lab there?
+    python lab.py list
+    python lab.py start 2.1            # a fresh folder 2.1 from the supplied state
+    python lab.py start 2.1 --discard  # throw the folder away and start again
+    python lab.py check 2.1            # is the evidence of the lab there?
 
 Standard library only. A check reads files and runs your code; it tells you what is missing.
 It cannot judge an explanation or a debugging log: your trainer and your neighbour do that.
@@ -27,12 +27,6 @@ LABS = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "2.3", "2.4",
 
 # The files of the case study each lab starts with.
 DATA = {
-    "1.2": ["sample_meter"],
-    "2.1": ["meters", "readings_clean", "readings_large"],
-    "2.2": ["meters", "readings"],
-    "2.3": ["readings_large"],
-    "2.4": ["tickets"],
-    "3.1": ["meters", "readings_clean", "tickets"],
     "3.2": ["tickets_branch"],
     "3.3": ["tickets_raw"],
     "3.4": ["meters", "readings"],
@@ -148,7 +142,7 @@ def main(root: Path, argv: list[str]) -> int:
         print(f"lab {lab} starts in the folder {dest.name}: cd {dest.name}")
         return 0
     if not (root / lab).is_dir():
-        print(f"lab {lab} is not started: uv run lab.py start {lab}")
+        print(f"lab {lab} is not started: python lab.py start {lab}")
         return 2
     import checks
     return checks.run(lab, root / lab)

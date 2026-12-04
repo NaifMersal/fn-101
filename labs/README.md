@@ -1,65 +1,37 @@
 # Labs
 
-Sixteen labs of 25 minutes on one case, Manahil Water Services, done in a terminal and an
-editor on a laptop. No lab needs a GPU, a paid service or a downloaded model. One lab (4.4)
-can use a free hosted model and works without it.
+The sixteen 25-minute labs use synthetic Manahil Water Services data. Each starts from its own supplied files. Start with the [installation and readiness guide](prework/README.md).
 
-## Build the workspace
+## Days 1 to 3
 
-You need [uv](https://docs.astral.sh/uv/) and nothing else; uv fetches Python.
+Open the workspace you built during readiness. Use the same interpreter command to list and check labs.
 
-    uv run labs/kit/setup.py
+```text
+cd manahil-labs
+python lab.py list
+python lab.py check 1.1
+```
 
-This writes a folder `manahil-labs` beside the course folder: one sub-folder per lab with its
-supplied starting state and its data, and one Python project for all of them. Then:
+Use `py` or `python3` in place of `python` if that was your verified command. From inside a lab folder the script is one level up, for example `python ../lab.py check 1.1`. To start a missing lab, run `python lab.py start 1.1` from the workspace. To replace your work for a lab with a fresh copy, add `--discard`.
 
-    cd ../manahil-labs
-    uv sync                    # once, with a network: pytest, mypy, ruff and the notebook kernel
-    uv run lab.py list
-    uv run lab.py check 1.2    # is the evidence of lab 1.2 there?
-    uv run lab.py start 1.2 --discard    # throw your folder away and start the lab again
+## Day 4 project tools
 
-Every lab starts from its own folder, so a lab you did not finish never blocks the next one.
-The data is written by a generator with a fixed seed (`labs/kit/data.py`): the same files on
-every machine, all synthetic.
+The notebook needs additional packages. The workspace isolates them from other projects and includes a lockfile so everyone can use the same dependency versions. Install [uv for your system](https://docs.astral.sh/uv/getting-started/installation/), open a new terminal, and run this from `manahil-labs`.
 
-## What is where
+```text
+uv --version
+uv sync --locked
+uv run python --version
+cd 4.1
+uv run jupyter lab analysis.ipynb
+```
 
-| Path | What it is |
-|---|---|
-| `D1_1_….html` to `D4_4_….html` | The sixteen lab pages: goal, steps with minutes, a stretch, questions, notes for the trainer |
-| `kit/` | The workspace builder: starting files (`start/`), the reference package Miqyas (`base/`), the checks, the data generator, the tutor's recorded hints |
-| `solutions/` | A reference answer for every lab, the answers of the drills and of the pre-work, and `answer_key.md` |
-| `drills/` | The four ten-minute paper drills that open the days, done with AI off |
-| `prework/` | Exercises and an entry quiz for those who have not programmed before |
-| `followup/` | The tracked task after the course: one new rule, with tests and a peer review |
-| `capstone/` | The capstone's brief, data, public sample tests and README template |
-| `_tools/` | Scripts that write the drills, the pre-work, the notebooks and the capstone data; a grader for the capstone; a stand-in for a hosted model |
+An editor that opens notebooks can use the Python interpreter in the workspace's `.venv` as its kernel. See [Week 1 reference coverage](reference/README.md) for activation commands, a scratch environment, and extension examples.
 
-## For trainers: run every reference solution
+## For trainers
 
-    uv run labs/solutions/run_all.py            # all sixteen; the last line counts the labs that pass
-    uv run labs/solutions/run_all.py 3.4 4.4    # these two
+- Run `python labs/solutions/run_all.py` from the course folder. The runner builds a fresh workspace. Days 1 to 3 use the launching Python. Day 4 uses the locked environment, so the complete run requires uv.
+- Rehearse the learner instructions on each supported system. Prepare the browser fallback or a lab workstation with the same edition, including the Day 4 packages.
+- Test the capstone submission flow with a sample repository and its public tests. Use the [capstone brief](capstone/README.md).
 
-It builds a fresh workspace in a temporary folder, lays each reference answer over the lab's
-starting state, runs what the participant would run, then the lab's own check.
-
-## The tutor and hosted models
-
-Lab 4.4 uses `tutor.py`. `uv run ../tutor.py --recorded` needs no key and no network. A
-question in quotes is sent to a hosted model through a chat-completions address; set
-`TUTOR_API_KEY` (or `OPENROUTER_API_KEY`) to the key of a free account, and `TUTOR_MODEL` if
-the default free model is not offered any more. Only the question and the source files named
-with `--file` are sent; data files are refused.
-
-The workspace holds an `AGENTS.md` that tells any coding assistant opened there to act as a
-tutor: hints, not code. Assistants are off for the drills, for the first attempt at labs 3.4
-and 4.4, and for the supervised check.
-
-## Opening the notebook of lab 4.1
-
-    cd 4.1
-    uv run --with jupyterlab jupyter lab analysis.ipynb
-
-An editor that opens notebooks works as well; choose the environment of `manahil-labs` as the
-kernel.
+Lab 4.4 can use recorded tutor hints with `uv run ../tutor.py --recorded` from the lab folder. A hosted model is optional. It uses `TUTOR_API_KEY` or `OPENROUTER_API_KEY`, with `TUTOR_MODEL` to choose the model. The tutor sends the question and any allowed source files named with `--file`. The workspace's assistant instructions describe when AI is off and when hint-only help is available.

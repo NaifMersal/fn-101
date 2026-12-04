@@ -32,12 +32,13 @@ print(total(rows))
 Traceback (most recent call last):
   File "drill.py", line 22, in <module>
     print(total(rows))
-          ~~~~~^^^^^^
+          ^^^^^^^^^^^
   File "drill.py", line 17, in total
     result += to_number(row["consumption_m3"])
-              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "drill.py", line 11, in to_number
     return float(text)
+           ^^^^^^^^^^^
 ValueError: could not convert string to float: 'N/A'
 ```
 

@@ -1,10 +1,10 @@
 """Start a lab from its supplied state, or check it.
 
-    uv run lab.py list
-    uv run lab.py start 2.1
-    uv run lab.py check 2.1
+    python lab.py list
+    python lab.py start 2.1
+    python lab.py check 2.1
 
-From inside a lab folder the same file is one level up: uv run ../lab.py check 2.1
+From inside a lab folder the same file is one level up: python ../lab.py check 2.1
 """
 
 import sys

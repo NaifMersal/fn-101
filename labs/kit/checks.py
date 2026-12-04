@@ -8,6 +8,7 @@ generator, never typed in.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import shutil
@@ -16,7 +17,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-import data
 import labtool
 
 KIT = Path(__file__).resolve().parent
@@ -35,11 +35,11 @@ class Report:
         return sum(1 for ok, _ in self.lines if not ok)
 
 
-def py(folder: Path, *args: str, timeout: int = 300) -> tuple[int, str]:
+def py(folder: Path, *args: str, timeout: int = 300, stdin: str | None = None) -> tuple[int, str]:
     """Run Python in the lab folder; return the exit code and everything it printed."""
     env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8")
     try:
-        done = subprocess.run([sys.executable, *args], cwd=folder, env=env, capture_output=True,
+        done = subprocess.run([sys.executable, *args], cwd=folder, env=env, input=stdin, capture_output=True,
                               text=True, encoding="utf-8", errors="replace", timeout=timeout)
     except subprocess.TimeoutExpired:
         return 124, f"stopped after {timeout} seconds"
@@ -96,211 +96,76 @@ def section_filled(text: str, heading: str, least: int = 4) -> bool:
     return words(body) >= least
 
 
-# ------------------------------------------------------------------------------------ day 1
-
-def norm(text: str) -> str:
-    return re.sub(r"\s+", "", text.replace('"', "'"))
+def run_case(folder: Path, r: Report, script: str, want: str, stdin: str | None = None) -> None:
+    status, output = py(folder, script, stdin=stdin, timeout=8)
+    label = f"input {stdin.splitlines()}" if stdin is not None else script
+    if r.need(status == 0, f"{label} runs", f"{label} stopped: {last(output)}"):
+        matches = output == want or output.endswith(("\n" + want, " " + want))
+        r.need(matches, f"{label} produces {want!r}",
+               f"{label}: expected output ending with {want!r}, got {output!r}")
 
 
 def check_1_1(folder: Path, r: Report) -> None:
-    expected = {}
-    for n in range(1, 9):
-        _, output = py(folder, str(KIT / "start" / "1.1" / "snippets" / f"s{n}.py"))
-        expected[f"s{n}"] = " / ".join(output.splitlines())
-    answers = dict(re.findall(r"^(s\d)\s*:[ \t]*(.*)$", text_of(folder / "predictions.txt"), re.M))
-    given = [k for k in expected if answers.get(k, "").strip()]
-    r.need(len(given) == 8, "predictions.txt has an answer for all eight snippets",
-           f"predictions.txt has {len(given)} of 8 answers")
-    wrong = [k for k in given if norm(answers[k]) != norm(expected[k])]
-    notes = dict(re.findall(r"^(s\d)\s*:[ \t]*(.*)$", text_of(folder / "misread.md"), re.M))
-    r.need(True, f"{len(given) - len(wrong)} of {len(given)} predictions match what Python prints"
-           + (f"; not matching: {', '.join(wrong)}" if wrong else ""))
-    missing = [k for k in wrong if words(notes.get(k, "")) < 4]
-    r.need(not missing, "misread.md says, for each wrong prediction, which line was misread",
-           f"misread.md needs a line for: {', '.join(missing)} (which line did you misread, and how?)")
+    run_case(folder, r, "first_reading.py", "Water used: 7 L")
 
 
 def check_1_2(folder: Path, r: Report) -> None:
-    unchanged(r, folder, "1.2", "test_bill.py")
-    tests(r, folder, "test_bill.py")
-    status, output = py(folder, "-c", "import monthly_bill")
-    r.need(status == 0 and output == "", "importing monthly_bill prints nothing and runs nothing",
-           "importing monthly_bill still prints or fails: the script part belongs under if __name__ == \"__main__\":")
-    found, why = probe(folder, "import monthly_bill as m\n"
-                       "print(json.dumps({n: bool(getattr(getattr(m, n, None), '__doc__', None)) "
-                       "for n in ['load_rows', 'clean', 'bill', 'format_bill']}))")
-    if r.need(isinstance(found, dict), "monthly_bill can be imported", f"monthly_bill cannot be imported: {why}"):
-        assert isinstance(found, dict)
-        bare = [n for n, has in found.items() if not has]
-        r.need(not bare, "the four functions each have a docstring that states inputs and output",
-               f"no docstring (or no function) for: {', '.join(bare)}")
-    with tempfile.TemporaryDirectory() as tmp:
-        original = Path(tmp) / "original.py"
-        shutil.copy(KIT / "start" / "1.2" / "monthly_bill.py", original)
-        _, before = py(folder, str(original))
-    _, after = py(folder, "monthly_bill.py")
-    r.need(before == after and before, "the script prints the same bill as before the change",
-           "the script no longer prints the same bill as the original: compare the two outputs line by line")
+    run_case(folder, r, "bill.py", "M-0042\n7\n3.5")
 
 
 def check_1_3(folder: Path, r: Report) -> None:
-    unchanged(r, folder, "1.3", "test_parser.py")
-    tests(r, folder, "test_parser.py")
-    status, output = py(folder, "-m", "mypy", "--strict", "--no-incremental", "parser.py")
-    r.need(status == 0, f"the type checker is satisfied in strict mode ({last(output)})",
-           f"the type checker reports: {last(output)}")
-    source = text_of(folder / "parser.py")
-    r.need("type: ignore" not in source and not re.search(r"\bAny\b", source),
-           "no error was silenced: no 'type: ignore' and no Any",
-           "an error was silenced with 'type: ignore' or Any: fix the code the checker points at")
-
-
-DISTRACTORS = {"warmup.py": ["total = value"],
-               "validate.py": ["if value < 0 and value > 200:", "except TypeError:", "value = float(row)"]}
+    run_case(folder, r, "reading.py", "Water used: 7 L", "120\n127\n")
+    run_case(folder, r, "reading.py", "Water used: 0 L", "95\n95\n")
 
 
 def check_1_4(folder: Path, r: Report) -> None:
-    for name, test in (("warmup.py", "test_warmup.py"), ("validate.py", "test_validate.py")):
-        unchanged(r, folder, "1.4", test)
-        tests(r, folder, test)
-        supplied = {line.strip() for line in text_of(KIT / "start" / "1.4" / name).splitlines()}
-        mine = [line.strip() for line in text_of(folder / name).splitlines()
-                if line.strip() and not line.strip().startswith("#")]
-        added = [line for line in mine if line not in supplied]
-        r.need(not added, f"{name} uses only the supplied lines",
-               f"{name} has a line that was not supplied: {added[0] if added else ''}")
-        used = [line for line in DISTRACTORS[name] if line in mine]
-        r.need(not used, f"{name} leaves the distractors out",
-               f"{name} still holds a distractor: {used[0] if used else ''}")
-
-
-# ------------------------------------------------------------------------------------ day 2
-
-def district_of() -> dict[str, str]:
-    return {m["meter_id"]: m["district"] for m in data.meters()}
-
-
-LOAD = ("import csv\n"
-        "def rows(path):\n"
-        "    with open(path, encoding='utf-8', newline='') as f:\n"
-        "        return list(csv.DictReader(f))\n")
+    for stdin, expected in (("8\n2\n", (10, 6, 16, 4)), ("1.5\n3\n", (4.5, -1.5, 4.5, 0.5))):
+        status, output = py(folder, "calculator.py", stdin=stdin, timeout=8)
+        results = re.findall(r"(Sum|Difference|Product|Quotient):\s*([-+0-9.eE]+)", output)
+        labels, values = zip(*results) if results else ((), ())
+        try:
+            numeric = [float(value) for value in values]
+        except ValueError:
+            numeric = []
+        r.need(status == 0 and labels == ("Sum", "Difference", "Product", "Quotient")
+               and len(numeric) == 4 and all(math.isclose(a, b) for a, b in zip(numeric, expected)),
+               f"{stdin.splitlines()} gives the four correct results",
+               f"{stdin.splitlines()}: expected labelled results {expected}, got {output!r}")
 
 
 def check_2_1(folder: Path, r: Report) -> None:
-    typed(r, folder, "count.py")
-    clean = data.readings_clean()
-    per_meter: dict[str, int] = {}
-    per_district: dict[str, int] = {}
-    where = district_of()
-    for row in clean:
-        per_meter[row["meter_id"]] = per_meter.get(row["meter_id"], 0) + 1
-        per_district[where[row["meter_id"]]] = per_district.get(where[row["meter_id"]], 0) + 1
-    found, why = probe(folder, LOAD + "import count, time\n"
-                       "readings = rows('data/readings_clean.csv'); meters = rows('data/meters.csv')\n"
-                       "large = rows('data/readings_large.csv')\n"
-                       "a = dict(count.count_per_meter(readings)); b = dict(count.count_per_district(readings, meters))\n"
-                       "t = time.perf_counter(); count.count_per_district(large, meters); t = time.perf_counter() - t\n"
-                       "print(json.dumps([a, b, t]))")
-    if not r.need(isinstance(found, list), "count.py runs", f"count.py does not run yet: {why}"):
-        return
-    assert isinstance(found, list)
-    r.need(found[0] == per_meter, f"count_per_meter is right for all {len(per_meter)} meters",
-           "count_per_meter does not give the expected counts (M-0001 should have "
-           f"{per_meter.get('M-0001')})")
-    r.need(found[1] == per_district, "count_per_district is right for the six districts",
-           f"count_per_district does not give the expected counts: {found[1]}")
-    r.need(found[2] < 2.0, f"count_per_district takes {found[2]:.2f} seconds on 100,000 rows",
-           f"count_per_district takes {found[2]:.1f} seconds on 100,000 rows: is there still a loop inside the loop?")
-    times = dict(re.findall(r"^(nested|dictionary)\s*:\s*([0-9.]+)", text_of(folder / "timings.txt"), re.M))
-    r.need(len(times) == 2 and float(times["nested"]) > float(times["dictionary"]),
-           "timings.txt holds both timings, and the nested loop is the slower one",
-           "timings.txt is missing or incomplete: run timing.py")
+    for value, category in ((-1, "invalid"), (0, "normal"), (19, "normal"), (20, "high"), (42, "high")):
+        run_case(folder, r, "classify.py", category, f"{value}\n")
+
+
+def alternate_rows(folder: Path, r: Report, script: str, rows: str, want: str) -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        case = Path(tmp)
+        if not (folder / script).is_file():
+            r.need(False, f"{script} exists")
+            return
+        shutil.copyfile(folder / script, case / script)
+        (case / "readings.py").write_text(rows, encoding="utf-8")
+        status, output = py(case, script, timeout=8)
+        r.need(status == 0 and output == want, f"{script} also works with changed records",
+               f"{script} with changed records: expected {want!r}, got {output!r}")
 
 
 def check_2_2(folder: Path, r: Report) -> None:
-    typed(r, folder, "coverage_report.py")
-    known = {m["meter_id"] for m in data.meters()}
-    month = data.readings_month()
-    reading_ids = {row["meter_id"] for row in month}
-    seen: set[tuple[str, str]] = set()
-    repeated: set[tuple[str, str]] = set()
-    for row in month:
-        key = (row["meter_id"], row["date"])
-        (repeated if key in seen else seen).add(key)
-    found, why = probe(folder, LOAD + "import coverage_report as c\n"
-                       "readings = rows('data/readings_2026_09.csv'); meters = rows('data/meters.csv')\n"
-                       "print(json.dumps([list(c.silent_meters(readings, meters)), list(c.unknown_meters(readings, meters)),"
-                       " sorted(list(k) for k in c.repeated_keys(readings))]))")
-    if not r.need(isinstance(found, list), "coverage_report.py runs", f"coverage_report.py does not run yet: {why}"):
-        return
-    assert isinstance(found, list)
-    r.need(found[0] == sorted(known - reading_ids), f"silent_meters finds the {len(known - reading_ids)} meters, sorted",
-           f"silent_meters returns {len(found[0])} meters; expected {len(known - reading_ids)}, sorted")
-    r.need(found[1] == sorted(reading_ids - known), f"unknown_meters finds the {len(reading_ids - known)} ids, sorted",
-           f"unknown_meters returns {found[1][:6]}; expected {len(reading_ids - known)} ids, sorted")
-    r.need(found[2] == sorted(list(k) for k in repeated), f"repeated_keys finds the {len(repeated)} repeated (meter, date) pairs",
-           f"repeated_keys returns {len(found[2])} pairs; expected {len(repeated)}")
-    source = text_of(folder / "coverage_report.py")
-    r.need(not re.search(r"for .*:\s*\n\s+for ", source), "no loop inside a loop",
-           "there is a loop inside a loop: a set answers 'is it in there?' without one")
+    run_case(folder, r, "total.py", "3\n27")
+    alternate_rows(folder, r, "total.py", "readings = []\n", "0\n0")
 
 
 def check_2_3(folder: Path, r: Report) -> None:
-    typed(r, folder, "stream.py")
-    total = sum(float(row["consumption_m3"]) for row in data.readings_large())
-    found, why = probe(folder, "import inspect, tracemalloc, stream\n"
-                       "path = 'data/readings_large.csv'\n"
-                       "gen = inspect.isgeneratorfunction(stream.read_values)\n"
-                       "tracemalloc.start(); a = stream.total_stream(path); _, p1 = tracemalloc.get_traced_memory(); tracemalloc.stop()\n"
-                       "tracemalloc.start(); b = stream.total_list(path); _, p2 = tracemalloc.get_traced_memory(); tracemalloc.stop()\n"
-                       "print(json.dumps([gen, a, b, p1, p2]))")
-    if not r.need(isinstance(found, list), "stream.py runs", f"stream.py does not run yet: {why}"):
-        return
-    assert isinstance(found, list)
-    gen, a, b, p1, p2 = found
-    r.need(gen, "read_values is a generator function", "read_values does not yield: it still builds and returns a list")
-    r.need(abs(a - total) < 1e-6 and abs(b - total) < 1e-6, f"both totals are {total:.3f} m3",
-           f"the totals differ from the expected {total:.3f}: stream {a}, list {b}")
-    r.need(p1 * 20 < p2, f"peak memory: stream {p1 / 1024:.0f} KiB, list {p2 / 1024:.0f} KiB",
-           f"the stream's peak ({p1 / 1024:.0f} KiB) is not far below the list's ({p2 / 1024:.0f} KiB): something still holds every row")
-    r.need(re.search(r"stream.*\d", text_of(folder / "memory.txt")) and re.search(r"list.*\d", text_of(folder / "memory.txt")),
-           "memory.txt holds both peaks", "memory.txt is missing or incomplete: run memory.py")
-
-
-RANK = {"urgent": 0, "high": 1, "normal": 2, "low": 3}
+    run_case(folder, r, "counts.py", "M-01 2\nM-03 1\nMissing: M-02")
+    alternate_rows(folder, r, "counts.py", "known = {'A', 'B', 'C'}\nreadings = [('B', 2), ('X', 1)]\n",
+                   "B 1\nMissing: A, C")
 
 
 def check_2_4(folder: Path, r: Report) -> None:
-    typed(r, folder, "tickets.py")
-    tickets = [t for t in data.tickets() if t["status"] == "open"]
-    tickets.sort(key=lambda t: (RANK[t["priority"]], t["opened"], t["ticket_id"]))
-    found, why = probe(folder, "import dataclasses, datetime, tickets as T\n"
-                       "rows = [json.loads(line) for line in open('data/tickets.jsonl', encoding='utf-8')]\n"
-                       "all_ = [T.from_record(row) for row in rows]\n"
-                       "q = T.queue(all_)\n"
-                       "frozen = False\n"
-                       "try:\n    all_[0].priority = 'low'\n"
-                       "except dataclasses.FrozenInstanceError:\n    frozen = True\n"
-                       "print(json.dumps({'dc': dataclasses.is_dataclass(T.Ticket), 'frozen': frozen,\n"
-                       " 'fields': [f.name for f in dataclasses.fields(T.Ticket)],\n"
-                       " 'date': isinstance(all_[0].opened, datetime.date),\n"
-                       " 'age': all_[0].age_days(datetime.date(2026, 10, 1)), 'opened': all_[0].opened.isoformat(),\n"
-                       " 'queue': [t.ticket_id for t in q]}))")
-    if not r.need(isinstance(found, dict), "tickets.py runs", f"tickets.py does not run yet: {why}"):
-        return
-    assert isinstance(found, dict)
-    r.need(found["dc"] and found["frozen"], "Ticket is a frozen data class",
-           "Ticket must be a data class with frozen=True: a record that cannot change by accident")
-    r.need(not {"phone", "national_id"} & set(found["fields"]), "Ticket keeps no phone number and no identity number",
-           "Ticket has a phone or identity field: the queue does not need it, so the record does not carry it")
-    from datetime import date
-    first = data.tickets()[0]
-    age = (date(2026, 10, 1) - date.fromisoformat(first["opened"])).days
-    r.need(found["date"] and found["age"] == age, f"opened is a date, and age_days counts {age} days for {first['ticket_id']}",
-           f"opened must be a date and age_days must count days: got {found['age']} for {first['ticket_id']}, expected {age}")
-    want = [t["ticket_id"] for t in tickets]
-    r.need(found["queue"] == want, f"queue holds the {len(want)} open tickets, most urgent and oldest first ({', '.join(want[:3])}, …)",
-           f"queue starts with {found['queue'][:3]} and has {len(found['queue'])} tickets; expected {want[:3]} and {len(want)}")
+    run_case(folder, r, "processor.py", "Al-Malaz 2 27\nAl-Murabba 1 0")
+    alternate_rows(folder, r, "processor.py",
+                   "readings = [{'district': 'A', 'litres': -1}, {'district': 'B', 'litres': 0}]\n", "B 1 0")
 
 
 CHECKS = {"1.1": check_1_1, "1.2": check_1_2, "1.3": check_1_3, "1.4": check_1_4,

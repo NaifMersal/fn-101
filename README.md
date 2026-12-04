@@ -5,9 +5,9 @@
 
 Data & AI Foundations Track · SDAIA Academy · FN-101 · Level 100
 
-Read, trace and debug Python by hand, then write small typed functions that grow into a command-line tool that reruns
+Solve a problem by hand, turn it into Python, and build a data tool you can run and explain
 
-Participants write Python the way data and AI work needs it: small typed functions over collections and files, errors that fail loudly, and code moved out of notebooks into scripts that rerun. The case is a fictional regional water utility with synthetic meter readings in comma-separated values (CSV) files and bilingual service tickets in JavaScript Object Notation (JSON) Lines. Each day opens with an AI-off drill in reading, tracing or debugging code by hand, and the labs grow into a command-line tool that validates readings, flags anomalies and writes a summary report. Arabic text normalisation and SQL are left to FN-104, version control to FN-102.
+Start with an algorithm and a short Python script. Learn to trace code, process synthetic water-utility records, validate files and produce a reproducible report. Explore the same data in a notebook, then turn the analysis into a tested command-line tool.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -30,11 +30,11 @@ Participants write Python the way data and AI work needs it: small typed functio
 
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
-| Day 1 | Read before you write | Values, names and references; Functions with clear contracts; Type hints and a checker; Parsons problems | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Collections for data work | Dictionaries for counting and grouping; Sets and membership; Comprehensions and generators; Records as data classes | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Files, text and failure | CSV and JSON Lines; Text, bytes and encodings; Exceptions that explain; A debugging method | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | From notebook to tool | What notebooks hide; Scripts, modules and an entry point; Tests as a safety net; Learning with an assistant without losing the skill | [`slides/day4.html`](slides/day4.html) |
-| Capstone | Capstone project presentations |  | [`slides/capstone.html`](slides/capstone.html) |
+| Day 1 | Programming fundamentals | From a problem to a program; Names, values and expressions; Input, conversion and output; Debug a small program | [`slides/day1.html`](slides/day1.html) |
+| Day 2 | Controlling programs | Boolean expressions and decisions; Lists, tuples and loops; Dictionaries, sets and grouping; Patterns for processing records | [`slides/day2.html`](slides/day2.html) |
+| Day 3 | Organizing and processing data | Functions, modules and data files; Text, bytes and encodings; Exceptions that explain; A debugging method | [`slides/day3.html`](slides/day3.html) |
+| Day 4 | Writing reliable Python | Environments and reproducible notebooks; Scripts, modules and an entry point; Tests as a safety net; Typed records, streaming and debugging | [`slides/day4.html`](slides/day4.html) |
+| Capstone | Capstone project |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
 ## Case study
@@ -43,9 +43,10 @@ Participants write Python the way data and AI work needs it: small typed functio
 
 ## How the course is organised
 
-- **Pre-work** (`labs/prework/`): tracing and syntax exercises on values, conditions and loops, ending in an entry quiz.
+- **Before Day 1:** [install and verify Python](labs/prework/README.md). The guide includes a preconfigured browser fallback and optional practice.
 - **Each day** opens with a ten-minute drill done on paper with AI off (`labs/drills/`), then four sessions of about 25 minutes of concepts and a 25-minute lab.
-- **Every lab** starts from its own supplied folder in the lab workspace and has a check that runs the participant's code; `labs/README.md` says how to build the workspace.
+- **Labs** start from independent folders and have runnable checks. Use plain Python through Day 3, then use the locked notebook and test environment on Day 4. [Lab instructions](labs/README.md)
+- **Reference coverage:** [Find every AAI Week 1 topic](labs/reference/README.md) in the lessons, walkthroughs and runnable examples.
 - **AI policy.** AI off for the daily drills, the first attempt at each debugging lab and the supervised check. AI tutor in the other labs: the repository's agent instructions tell an assistant to give hints, not code. AI full in the capstone, which the participant walks through and changes live.
 - **Assessment.** A supervised AI-off check (tracing, a Parsons problem and one debugging task in a locked editor) for 30%, the capstone repository for 50% and the live walkthrough for 20%. Passing needs 70% overall and at least 60% on the AI-off check.
 - **Follow-up** (`labs/followup/`): one new validation rule with tests, reviewed by a peer.
@@ -58,15 +59,15 @@ Every lab is a page in `labs/`, opened from the course page and from the lab sli
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Trace eight snippets | [`D1_1_trace_eight_snippets.html`](labs/D1_1_trace_eight_snippets.html) |
-| 1.2 | Day 1 · Session 2 | Split a script into four functions | [`D1_2_split_40_line.html`](labs/D1_2_split_40_line.html) |
-| 1.3 | Day 1 · Session 3 | Annotate the reading parser | [`D1_3_annotate_supplied_reading.html`](labs/D1_3_annotate_supplied_reading.html) |
-| 1.4 | Day 1 · Session 4 | Rebuild a validation function | [`D1_4_reorder_scrambled_lines.html`](labs/D1_4_reorder_scrambled_lines.html) |
-| 2.1 | Day 2 · Session 1 | Count readings per meter and district | [`D2_1_count_readings_per.html`](labs/D2_1_count_readings_per.html) |
-| 2.2 | Day 2 · Session 2 | Find silent meters and unknown ids | [`D2_2_find_meters_no.html`](labs/D2_2_find_meters_no.html) |
-| 2.3 | Day 2 · Session 3 | Stream a large readings file | [`D2_3_stream_large_readings.html`](labs/D2_3_stream_large_readings.html) |
-| 2.4 | Day 2 · Session 4 | Model and sort the ticket queue | [`D2_4_model_ticket_as.html`](labs/D2_4_model_ticket_as.html) |
-| 3.1 | Day 3 · Session 1 | Write a district summary with phones masked | [`D3_1_load_readings_tickets.html`](labs/D3_1_load_readings_tickets.html) |
+| 1.1 | Day 1 · Session 1 | Run your first meter program | [`D1_1_first_meter_program.html`](labs/D1_1_first_meter_program.html) |
+| 1.2 | Day 1 · Session 2 | Calculate a water bill | [`D1_2_water_bill.html`](labs/D1_2_water_bill.html) |
+| 1.3 | Day 1 · Session 3 | Read two meter readings | [`D1_3_meter_input.html`](labs/D1_3_meter_input.html) |
+| 1.4 | Day 1 · Session 4 | Build and debug a simple calculator | [`D1_4_debug_calculator.html`](labs/D1_4_debug_calculator.html) |
+| 2.1 | Day 2 · Session 1 | Classify one reading | [`D2_1_classify_reading.html`](labs/D2_1_classify_reading.html) |
+| 2.2 | Day 2 · Session 2 | Sum accepted readings | [`D2_2_sum_readings.html`](labs/D2_2_sum_readings.html) |
+| 2.3 | Day 2 · Session 3 | Count readings by meter | [`D2_3_count_by_meter.html`](labs/D2_3_count_by_meter.html) |
+| 2.4 | Day 2 · Session 4 | Build a meter record processor | [`D2_4_process_records.html`](labs/D2_4_process_records.html) |
+| 3.1 | Day 3 · Session 1 | Clean a CSV file and write a summary | [`D3_1_csv_summary.html`](labs/D3_1_csv_summary.html) |
 | 3.2 | Day 3 · Session 2 | Decode a ticket file that fails | [`D3_2_open_ticket_file.html`](labs/D3_2_open_ticket_file.html) |
 | 3.3 | Day 3 · Session 3 | Reject malformed lines with a reason | [`D3_3_reject_malformed_lines.html`](labs/D3_3_reject_malformed_lines.html) |
 | 3.4 | Day 3 · Session 4 | Find and fix two seeded defects | [`D3_4_ai_off_find.html`](labs/D3_4_ai_off_find.html) |
@@ -145,6 +146,14 @@ Each line is a capability; the examples are interchangeable.
 
 - [How AI assistance impacts the formation of coding skills (Anthropic, 2026)](https://www.anthropic.com/research/AI-assistance-coding-skills)
 - [Shen and Tamkin, How AI Impacts Skill Formation (arXiv 2601.20245)](https://arxiv.org/abs/2601.20245)
+
+### Week 1 reference and setup
+
+- [AAI Week 1 Python reference (pinned revision)](https://github.com/HassanAlgoz/AAI/blob/bfee8bf14e767209b49ac487dea8e97358f95b1e/W1/W1_Reference.md)
+- [Python setup and usage](https://docs.python.org/3.11/using/index.html)
+- [Python downloads](https://www.python.org/downloads/)
+- [uv installation](https://docs.astral.sh/uv/getting-started/installation/)
+- [GitHub Codespaces development containers](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers)
 <!-- /academy:sources -->
 
 ### National references

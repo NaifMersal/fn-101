@@ -23,15 +23,15 @@ same on every machine. Each lab page has its own trainer's notes with the common
 
 | Lab | What a finished lab leaves behind | Reference |
 |---|---|---|
-| 1.1 | `predictions.txt` with eight outputs; `misread.md` naming the misread line for each wrong one | `solutions/1.1/` |
-| 1.2 | `monthly_bill.py` as four documented functions; the supplied tests pass; importing it prints nothing | `solutions/1.2/` |
-| 1.3 | `parser.py` annotated; strict type check clean; tests pass | `solutions/1.3/` |
-| 1.4 | `warmup.py` and `validate.py` assembled from scrambled lines without the distractors; tests pass | `solutions/1.4/` |
-| 2.1 | Counts per meter and district; a timing of the nested loop against the dictionary | `solutions/2.1/` |
-| 2.2 | The 12 silent meters and the 5 unknown ids (20 rows), by set operations | `solutions/2.2/` |
-| 2.3 | A generator pipeline over 100,000 rows; peak memory measured against a list | `solutions/2.3/` |
-| 2.4 | A ticket data class; the queue sorted by priority, then age | `solutions/2.4/` |
-| 3.1 | `out/summary.json` per district with no phone number in it, the same on two runs | `solutions/3.1/` |
+| 1.1 | A first script prints 7 L for the supplied meter readings. | `solutions/1.1/` |
+| 1.2 | The bill prints M-0042, 7, and 3.5 on separate lines. | `solutions/1.2/` |
+| 1.3 | The script reads two whole numbers and prints their difference in litres. | `solutions/1.3/` |
+| 1.4 | The calculator prints the four correct labelled results for each input pair. | `solutions/1.4/` |
+| 2.1 | The classifier gives one of three categories and passes both boundaries. | `solutions/2.1/` |
+| 2.2 | The supplied accepted count is 3 and the total is 27. | `solutions/2.2/` |
+| 2.3 | Two readings for M-01, one for M-03, and M-02 missing. | `solutions/2.3/` |
+| 2.4 | Two districts in sorted order, with 27 and 0 total litres. | `solutions/2.4/` |
+| 3.1 | The JSON summary accounts for six rows, accepts three and totals 27 litres. | `solutions/3.1/` |
 | 3.2 | `out/decode_report.json`: 113 lines decoded, the 7 failing lines with position and byte | `solutions/3.2/` |
 | 3.3 | `out/rejections.csv`: 35 lines with one of eight reasons; 400 + 35 = 435 | `solutions/3.3/` |
 | 3.4 | `debug_log.md` for defects A and B; a regression test for each | `solutions/3.4/` |

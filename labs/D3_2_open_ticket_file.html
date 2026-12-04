@@ -13,7 +13,7 @@
   <div class="step">
     <h3>Run the loader and read the error it raises <span class="min">5 min</span></h3>
     <pre class="code" data-file="terminal"><code class="language-bash">cd ../3.2
-uv run python decode.py</code></pre>
+python decode.py</code></pre>
     <p>The run ends in a <code>UnicodeDecodeError</code>. Read its last line and write down three things: which codec was decoding, which byte it could not decode, and at which position. Now look at <code>load</code> in <code>decode.py</code>: where did that codec come from?</p>
   </div>
 
@@ -39,9 +39,8 @@ for line_no, raw in enumerate(data.splitlines(), start=1):
   <div class="step">
     <h3>Write the report; run the lab check <span class="min">6 min</span></h3>
     <p>Finish <code>main</code> as its comment says: read the encoding from the meta file, call <code>decode_lines</code>, print the failures, and write <code>out/decode_report.json</code>. <code>dataclasses.asdict</code> turns a <code>Failure</code> into a dictionary. The function <code>load</code> and <code>LAPTOP_DEFAULT</code> can go.</p>
-    <pre class="code" data-file="terminal"><code class="language-bash">uv run python decode.py
-uv run mypy --strict decode.py
-uv run ../lab.py check 3.2</code></pre>
+    <pre class="code" data-file="terminal"><code class="language-bash">python decode.py
+python ../lab.py check 3.2</code></pre>
   </div>
 
   <div class="step stretch">

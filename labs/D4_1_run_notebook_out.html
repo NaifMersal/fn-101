@@ -12,9 +12,11 @@
   </ul>
 
   <div class="step">
-    <h3>Read the saved notebook and its execution counts <span class="min">4 min</span></h3>
-    <pre class="code" data-file="terminal"><code class="language-bash">cd ../4.1
-uv run --with jupyterlab jupyter lab analysis.ipynb</code></pre>
+    <h3>Open the notebook in the course environment <span class="min">4 min</span></h3>
+    <p>Start in the workspace root. The trainer should have checked the package download before the session. Use the prepared fallback if the install is blocked.</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv sync --locked
+cd 4.1
+uv run jupyter lab analysis.ipynb</code></pre>
     <p>Run nothing yet. Read the number in brackets beside each code cell, from the top of the page down, and write the sequence on paper. Which numbers are missing? Which cells were run after the cell below them? Note the anomaly count the page shows.</p>
   </div>
 

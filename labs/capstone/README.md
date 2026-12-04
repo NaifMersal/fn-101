@@ -121,6 +121,8 @@ Ten minutes, questions included, with no assistant:
 
 ## Advice
 
+- Before Day 5, sketch the sequence from inputs to outputs. Mark where you validate records and choose one example you will test first.
+- In the walkthrough, explain one design decision, such as where a validation rule lives or how your report stays repeatable.
 - Start from the rules table and write one test per reason before the code that passes it.
 - The reasons are checked in order for a purpose: a row with an empty date is a missing
   value, not a bad date.

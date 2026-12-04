@@ -1,46 +1,29 @@
-# Drill 2: lists and dictionaries that share
+# Drill 2: trace numbers and text
 
 Ten minutes, on paper, without a computer and without an assistant. Write what each snippet prints.
 
 **1.**
 
 ```python
-d = {"a": 1}
-e = d
-e["b"] = 2
-print(len(d))
+a = int("12")
+b = int("7")
+print(a + b)
 ```
 
 **2.**
 
 ```python
-rows = [{"m": 1}] * 2
-rows[0]["m"] = 7
-print(rows)
+n = 7
+print(n * 2)
+print(f"{n} L")
 ```
 
 **3.**
 
 ```python
-counts = {}
-for word in ["a", "b", "a"]:
-    counts[word] = counts.get(word, 0) + 1
-print(counts)
-```
-
-**4.**
-
-```python
-a = [3, 1, 2]
-b = sorted(a)
-a.sort(reverse=True)
-print(a, b)
-```
-
-**5.**
-
-```python
-t = (1, [2])
-t[1].append(3)
-print(t)
+start = 12
+end = 19
+print(end - start)
+start = 15
+print(end - start)
 ```

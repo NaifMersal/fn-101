@@ -1,0 +1,11 @@
+<article class="lab" data-lab="2.3">
+  <div class="box goal"><h3>Goal</h3><p>Count accepted readings per meter and list known meters that have no accepted reading.</p></div>
+  <p>Open folder <code>2.3</code> in the <code>manahil-labs</code> workspace. Try the task yourself first. Use the course tutor for a hint when you get stuck.</p>
+  <p>Commands use <code>python</code>. Use <code>py</code> on Windows or <code>python3</code> on macOS and Linux if that is the command from your readiness check.</p>
+<div class="step"><h3>Predict the counts on paper <span class="min">5 min</span></h3><p>Open <code>counts.py</code>. Write which meters have accepted readings and which have none.</p></div>
+<div class="step"><h3>Build the counts and find missing meters <span class="min">10 min</span></h3><p>Use meter IDs as dictionary keys. Skip negative readings and unknown meters. Use a set difference to find known meters with no accepted reading.</p></div>
+<div class="step"><h3>Print counts and missing IDs in order <span class="min">5 min</span></h3><p>Print <code>meter_id count</code> for each counted meter, sorted by ID. End with <code>Missing:</code> and the comma-separated missing IDs, sorted by ID.</p><pre class="code"><code class="language-bash">python counts.py</code></pre></div>
+<div class="step"><h3>Run the lab check and explain one result <span class="min">5 min</span></h3><p>Run the check from this lab folder. If it fails, compare the first line of feedback with your own prediction.</p><pre class="code"><code class="language-bash">python ../lab.py check 2.3</code></pre></div>
+  <div class="step stretch"><h3>Stretch</h3><p>Add a duplicate reading and explain when it should count as a second record.</p></div>
+  <details class="instructor"><summary>For the trainer</summary><p>Have learners explain a prediction, a change they made, and one test input. A reference submission is in <code>labs/solutions/2.3/</code>.</p></details>
+</article>

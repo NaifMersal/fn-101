@@ -30,9 +30,6 @@ import labtool  # noqa: E402
 
 # What a participant runs in the lab folder before the check (after the reference files are in).
 RUNS: dict[str, list[list[str]]] = {
-    "2.1": [["python", "timing.py"]],
-    "2.3": [["python", "memory.py"]],
-    "3.1": [["python", "summary.py"]],
     "3.2": [["python", "decode.py"]],
     "3.3": [["python", "intake.py"]],
     "4.2": [["python", "-m", "miqyas", "report", "--readings", "data/readings_2026_09.csv",
@@ -63,12 +60,16 @@ def main() -> int:
         if lab in labtool.SEEDED or lab == "4.2":      # the reference answer is the sound package
             labtool.package(folder)
         print(f"--- lab {lab}")
+        launcher = ["uv", "run", "--locked", "--python", sys.executable] if lab.startswith("4.") else []
+        python = ["python"] if launcher else [sys.executable]
+        runs_ok = True
         for command in RUNS.get(lab, []):
-            status, output = sh(["uv", "run", *command], folder)
+            status, output = sh([*launcher, *python, *command[1:]], folder)
             print("\n".join("    " + line for line in output.splitlines()[-8:]))
-        status, output = sh(["uv", "run", "lab.py", "check", lab], root)
+            runs_ok &= status == 0
+        status, output = sh([*launcher, *python, "lab.py", "check", lab], root)
         print(output)
-        passed += status == 0
+        passed += runs_ok and status == 0
     if "--keep" in sys.argv:
         print(f"workspace kept: {root}")
     else:

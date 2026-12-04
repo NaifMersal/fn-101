@@ -3,14 +3,14 @@
   "engine": "1",
   "id": "fn-101",
   "code": "FN-101",
-  "version": "2027.1.0",
+  "version": "2027.2.0",
   "lang": "en",
   "title": {
     "en": "Python for Data and AI Work",
     "ar": "بايثون لأعمال البيانات والذكاء الاصطناعي"
   },
-  "tagline": "Read, trace and debug Python by hand, then write small typed functions that grow into a command-line tool that reruns",
-  "description": "Participants write Python the way data and AI work needs it: small typed functions over collections and files, errors that fail loudly, and code moved out of notebooks into scripts that rerun. The case is a fictional regional water utility with synthetic meter readings in comma-separated values (CSV) files and bilingual service tickets in JavaScript Object Notation (JSON) Lines. Each day opens with an AI-off drill in reading, tracing or debugging code by hand, and the labs grow into a command-line tool that validates readings, flags anomalies and writes a summary report. Arabic text normalisation and SQL are left to FN-104, version control to FN-102.",
+  "tagline": "Solve a problem by hand, turn it into Python, and build a data tool you can run and explain",
+  "description": "Start with an algorithm and a short Python script. Learn to trace code, process synthetic water-utility records, validate files and produce a reproducible report. Explore the same data in a notebook, then turn the analysis into a tested command-line tool.",
   "track": "foundations",
   "level": 100,
   "badge": {
@@ -18,7 +18,7 @@
   },
   "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
   "prerequisites": [
-    "Has written and run a short program in any language, or completed the guided pre-work on values, conditions and loops"
+    "Complete the Python readiness check before class. The values, conditions and loops exercises offer extra practice."
   ],
   "site": {
     "url": "https://sdaiaacademy.github.io/fn-101/",
@@ -64,7 +64,7 @@
   ],
   "case_study": {
     "name": "Manahil Water Services",
-    "summary": "Manahil Water Services is a fictional regional water utility with 600 meters in six districts. Its metering team checks a month of daily readings (a CSV file with missing, repeated, out-of-range and unknown-meter rows) and its customer care team works a queue of service tickets in Arabic and English (JSON Lines). Every lab works on these files and the labs grow into Miqyas, a command-line tool that validates the readings, flags anomalies and writes a report; all data is synthetic and the same on every machine."
+    "summary": "Manahil Water Services is a fictional regional water utility with 600 meters in six districts. Learners start with simple readings, then work with synthetic CSV readings and bilingual service tickets in JSON Lines. The labs grow into Miqyas, a command-line tool that validates readings, flags anomalies and writes a report."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -80,376 +80,375 @@
     {
       "id": "day1",
       "kind": "day",
-      "title": "Read before you write",
+      "title": "Programming fundamentals",
       "deck": "slides/day1.html",
       "sessions": [
         {
-          "title": "Values, names and references",
+          "title": "From a problem to a program",
           "outcomes": [
-            "Trace a short program line by line with a table of names and objects",
-            "Predict when two names share one mutable object and when they do not",
-            "Distinguish rebinding a name from mutating an object"
+            "Describe a problem using inputs, ordered steps and an output",
+            "Run a Python file and predict its output before running it"
           ],
           "lo": [
             "LO1"
           ],
           "lab": {
             "id": "1.1",
-            "title": "Trace eight snippets",
-            "summary": "Trace eight snippets on paper, then check each answer in a step visualiser.",
+            "title": "Run your first meter program",
+            "summary": "Describe a water-use calculation, then run a Python program that prints the result.",
             "minutes": 25,
-            "href": "D1_1_trace_eight_snippets.html",
+            "href": "D1_1_first_meter_program.html",
             "steps": [
               {
-                "text": "Build the workspace and open the lab folder",
-                "minutes": 4
-              },
-              {
-                "text": "Predict the output of all eight on paper",
-                "minutes": 10
-              },
-              {
-                "text": "Step through each wrong one in a visualiser",
-                "minutes": 7
-              },
-              {
-                "text": "Note what you misread; run the check",
-                "minutes": 4
-              }
-            ],
-            "stretch": "Change one line of snippet 7 so that both grids print the same, and predict before you run"
-          },
-          "summary": "Names bind to objects, assignment never copies, and a shared list changes for every name that holds it"
-        },
-        {
-          "title": "Functions with clear contracts",
-          "outcomes": [
-            "Split a script into functions that each do one job",
-            "State a function's inputs and output in its signature and docstring",
-            "Explain what a function can see and change, using scope and the call stack"
-          ],
-          "lo": [
-            "LO3"
-          ],
-          "lab": {
-            "id": "1.2",
-            "title": "Split a script into four functions",
-            "summary": "Split a 40-line script into four functions with stated inputs and outputs.",
-            "minutes": 25,
-            "href": "D1_2_split_40_line.html",
-            "steps": [
-              {
-                "text": "Run the script and mark its four jobs",
+                "text": "Describe the calculation on paper",
                 "minutes": 5
               },
               {
-                "text": "Move each job into a function with a docstring",
-                "minutes": 12
+                "text": "Predict and run the first program",
+                "minutes": 6
               },
               {
-                "text": "Put the script part under a main guard",
-                "minutes": 4
+                "text": "Make the program calculate the difference",
+                "minutes": 9
               },
               {
-                "text": "Run the tests and the check",
-                "minutes": 4
+                "text": "Run the lab check and explain one result",
+                "minutes": 5
               }
             ],
-            "stretch": "Add a doctest to bill for a month of exactly 15 cubic metres and run it"
+            "stretch": "Predict and run a case where the starting and ending readings are equal."
           },
-          "summary": "One job per function, inputs and outputs stated, effects kept at the edge, and scope explained by the call stack"
+          "summary": "Work out the inputs, steps and result, then run your first Python file."
         },
         {
-          "title": "Type hints and a checker",
+          "title": "Names, values and expressions",
           "outcomes": [
-            "Annotate parameters and return values with built-in types",
-            "Read a type checker's report and find the line it points at",
-            "Handle a value that may be None before using it"
-          ],
-          "lo": [
-            "LO3"
-          ],
-          "lab": {
-            "id": "1.3",
-            "title": "Annotate the reading parser",
-            "summary": "Annotate the supplied reading parser and fix every error the type checker reports.",
-            "minutes": 25,
-            "href": "D1_3_annotate_supplied_reading.html",
-            "steps": [
-              {
-                "text": "Run the tests and the checker on the supplied parser",
-                "minutes": 4
-              },
-              {
-                "text": "Annotate every function",
-                "minutes": 7
-              },
-              {
-                "text": "Fix each error the checker reports",
-                "minutes": 10
-              },
-              {
-                "text": "Run the tests, the strict check and the lab check",
-                "minutes": 4
-              }
-            ],
-            "stretch": "Replace the tuple with a NamedTuple so that reading[2] becomes reading.m3"
-          },
-          "summary": "Type hints as promises a checker verifies: built-in generics, None as a value that must be handled, and reading the checker's report"
-        },
-        {
-          "title": "Parsons problems",
-          "outcomes": [
-            "Order the lines of a function so that each name is bound before it is used",
-            "Use indentation to say which lines belong to a branch, a loop or a try",
-            "Reject a distractor by saying what it would do"
+            "Trace assignment and reassignment",
+            "Choose numbers or strings for meter data",
+            "Predict arithmetic including precedence"
           ],
           "lo": [
             "LO1"
           ],
           "lab": {
-            "id": "1.4",
-            "title": "Rebuild a validation function",
-            "summary": "Reorder scrambled lines, with distractors, into a working validation function.",
+            "id": "1.2",
+            "title": "Calculate a water bill",
+            "summary": "Calculate a bill for one supplied reading using named values and a tariff.",
             "minutes": 25,
-            "href": "D1_4_reorder_scrambled_lines.html",
+            "href": "D1_2_water_bill.html",
             "steps": [
               {
-                "text": "Order the warm-up on paper, then in the editor",
+                "text": "Trace the supplied values",
+                "minutes": 5
+              },
+              {
+                "text": "Calculate usage and the amount",
+                "minutes": 8
+              },
+              {
+                "text": "Print the result and try a second case",
+                "minutes": 7
+              },
+              {
+                "text": "Run the lab check and explain one result",
+                "minutes": 5
+              }
+            ],
+            "stretch": "Add a fixed service charge and predict how each printed line changes."
+          },
+          "summary": "Bind names to values and combine expressions to calculate water use."
+        },
+        {
+          "title": "Input, conversion and output",
+          "outcomes": [
+            "Explain what input returns",
+            "Convert a numeric string to a number",
+            "Format an output with an f-string"
+          ],
+          "lo": [
+            "LO1",
+            "LO3"
+          ],
+          "lab": {
+            "id": "1.3",
+            "title": "Read two meter readings",
+            "summary": "Ask for two whole-number readings and print the difference with its unit.",
+            "minutes": 25,
+            "href": "D1_3_meter_input.html",
+            "steps": [
+              {
+                "text": "Predict the type returned by input",
+                "minutes": 5
+              },
+              {
+                "text": "Convert both readings and calculate usage",
+                "minutes": 9
+              },
+              {
+                "text": "Print the result with its unit",
                 "minutes": 6
               },
               {
-                "text": "Order and indent the validation function",
-                "minutes": 11
-              },
-              {
-                "text": "Run the tests; fix order or indentation",
-                "minutes": 4
-              },
-              {
-                "text": "Say why each distractor is wrong; check",
-                "minutes": 4
+                "text": "Run the lab check and explain one result",
+                "minutes": 5
               }
             ],
-            "stretch": "Write one more distractor for a neighbour and say which test catches it"
+            "stretch": "Try typing an input with a decimal point. Record the error and predict what float would do."
           },
-          "summary": "Rebuilding a function from its scrambled lines: order, indentation, and the lines that do not belong"
+          "summary": "Read text, convert it when needed, and format the result."
+        },
+        {
+          "title": "Debug a small program",
+          "outcomes": [
+            "Use the last line of a traceback",
+            "Locate where a calculation diverges from a prediction",
+            "Check a fix with a second input"
+          ],
+          "lo": [
+            "LO1",
+            "LO5"
+          ],
+          "lab": {
+            "id": "1.4",
+            "title": "Build and debug a simple calculator",
+            "summary": "Repair an unfinished calculator for two numbers and check its four results.",
+            "minutes": 25,
+            "href": "D1_4_debug_calculator.html",
+            "steps": [
+              {
+                "text": "Predict four results before running",
+                "minutes": 5
+              },
+              {
+                "text": "Find where the calculator stops",
+                "minutes": 6
+              },
+              {
+                "text": "Fix the calculation and run another pair",
+                "minutes": 9
+              },
+              {
+                "text": "Run the lab check and explain one result",
+                "minutes": 5
+              }
+            ],
+            "stretch": "Run once with zero as the second input. Record the exception and describe what a future version could tell the user."
+          },
+          "summary": "Use a small input and a traceback or trace to find a mistake."
         }
       ],
-      "subtitle": "Tracing code by hand, functions with contracts, type hints, and rebuilding code from its lines"
+      "subtitle": "Problem-solving, first scripts, values, arithmetic, input and basic debugging"
     },
     {
       "id": "day2",
       "kind": "day",
-      "title": "Collections for data work",
+      "title": "Controlling programs",
       "deck": "slides/day2.html",
       "sessions": [
         {
-          "title": "Dictionaries for counting and grouping",
+          "title": "Boolean expressions and decisions",
           "outcomes": [
-            "Count and group records with a dictionary in one pass",
-            "Build an index from a key to a record and use it in place of a search",
-            "Explain why a loop inside a loop is slow on 100,000 rows, and measure it"
+            "Use comparisons and Boolean operators",
+            "Trace if, elif and else",
+            "Test decision boundaries"
           ],
           "lo": [
+            "LO1",
             "LO3"
           ],
           "lab": {
             "id": "2.1",
-            "title": "Count readings per meter and district",
-            "summary": "Count readings per meter and district, then time a nested-loop version on 100,000 rows.",
+            "title": "Classify one reading",
+            "summary": "Print whether one meter reading is invalid, high, or normal.",
             "minutes": 25,
-            "href": "D2_1_count_readings_per.html",
+            "href": "D2_1_classify_reading.html",
             "steps": [
               {
-                "text": "Count the readings of each meter in one pass",
-                "minutes": 7
+                "text": "Write a decision table",
+                "minutes": 5
               },
               {
-                "text": "Build an index of meters; count per district",
-                "minutes": 8
+                "text": "Write the branch",
+                "minutes": 10
               },
               {
-                "text": "Time both versions on 100,000 rows",
-                "minutes": 6
+                "text": "Run the boundary values",
+                "minutes": 5
               },
               {
-                "text": "Run the type checker and the lab check",
-                "minutes": 4
+                "text": "Run the lab check and explain one result",
+                "minutes": 5
               }
             ],
-            "stretch": "Group the readings by district into lists of values and print each district's highest reading"
+            "stretch": "Add a second condition to flag a high reading only when the meter is active."
           },
-          "summary": "A dictionary as an index: counting, grouping, and why one lookup replaces a loop"
+          "summary": "Make a program choose what to do with one reading."
         },
         {
-          "title": "Sets and membership",
+          "title": "Lists, tuples and loops",
           "outcomes": [
-            "Answer a membership question with a set in place of a search through a list",
-            "Compare two collections with difference and intersection",
-            "Use a tuple as a key to find repeated records"
+            "Index a list and unpack a tuple",
+            "Trace for and while loops",
+            "Use a running total"
           ],
           "lo": [
+            "LO1",
             "LO3"
           ],
           "lab": {
             "id": "2.2",
-            "title": "Find silent meters and unknown ids",
-            "summary": "Find meters with no reading and readings with no known meter.",
+            "title": "Sum accepted readings",
+            "summary": "Loop over a list of meter-reading pairs and total the valid readings.",
             "minutes": 25,
-            "href": "D2_2_find_meters_no.html",
+            "href": "D2_2_sum_readings.html",
             "steps": [
               {
-                "text": "Build the two sets of meter ids",
+                "text": "Trace a list of pairs",
                 "minutes": 5
               },
               {
-                "text": "Find the meters with no reading",
-                "minutes": 5
+                "text": "Write the running total",
+                "minutes": 9
               },
               {
-                "text": "Find the readings with no known meter",
-                "minutes": 5
-              },
-              {
-                "text": "Find the repeated meter and date pairs",
+                "text": "Test an empty and a mixed list",
                 "minutes": 6
               },
               {
-                "text": "Run the type checker and the lab check",
-                "minutes": 4
+                "text": "Run the lab check and explain one result",
+                "minutes": 5
               }
             ],
-            "stretch": "List the meters that have fewer than 30 different dates, with the number of dates each has"
+            "stretch": "Write the same loop with while and a position that advances after each reading."
           },
-          "summary": "Sets answer membership and difference questions directly: what is missing, what is unknown, what repeats"
+          "summary": "Trace the values a loop sees and the state it updates."
         },
         {
-          "title": "Comprehensions and generators",
+          "title": "Dictionaries, sets and grouping",
           "outcomes": [
-            "Write list, dictionary and set comprehensions with a filter",
-            "Write a generator function that yields records while a file is read",
-            "Compare the peak memory of a list and of a stream, and say when each fits"
+            "Choose list positions or dictionary keys",
+            "Count rows by meter with a dictionary",
+            "Use sets for membership and missing IDs"
           ],
           "lo": [
+            "LO1",
             "LO3"
           ],
           "lab": {
             "id": "2.3",
-            "title": "Stream a large readings file",
-            "summary": "Stream a large readings file with a generator and compare peak memory with a list.",
+            "title": "Count readings by meter",
+            "summary": "Count accepted readings per meter and list known meters that have no accepted reading.",
             "minutes": 25,
-            "href": "D2_3_stream_large_readings.html",
+            "href": "D2_3_count_by_meter.html",
             "steps": [
               {
-                "text": "Run the list version and read how it works",
-                "minutes": 4
-              },
-              {
-                "text": "Write the generator that yields one value per row",
-                "minutes": 8
-              },
-              {
-                "text": "Add up the stream; compare the two totals",
-                "minutes": 4
-              },
-              {
-                "text": "Measure both peaks of memory",
+                "text": "Predict the counts on paper",
                 "minutes": 5
               },
               {
-                "text": "Run the type checker and the lab check",
-                "minutes": 4
+                "text": "Build the counts and find missing meters",
+                "minutes": 10
+              },
+              {
+                "text": "Print counts and missing IDs in order",
+                "minutes": 5
+              },
+              {
+                "text": "Run the lab check and explain one result",
+                "minutes": 5
               }
             ],
-            "stretch": "Use the generator twice in a row and explain what the second pass returns"
+            "stretch": "Add a duplicate reading and explain when it should count as a second record."
           },
-          "summary": "Comprehensions build a collection in one expression; generators hand over one item at a time and keep memory flat"
+          "summary": "Use keys and membership to answer questions about records."
         },
         {
-          "title": "Records as data classes",
+          "title": "Patterns for processing records",
           "outcomes": [
-            "Model a record as a frozen data class with typed fields and a method",
-            "Sort records by several fields with a key function that returns a tuple",
-            "Leave out of a record the personal data the task does not need"
+            "Translate a simple loop to a comprehension",
+            "Distinguish mutating a collection from rebinding a name",
+            "Produce a deterministic record summary"
           ],
           "lo": [
+            "LO1",
             "LO3"
           ],
           "lab": {
             "id": "2.4",
-            "title": "Model and sort the ticket queue",
-            "summary": "Model a ticket as a data class and sort tickets by priority and age.",
+            "title": "Build a meter record processor",
+            "summary": "Filter and summarise a batch of readings grouped by district.",
             "minutes": 25,
-            "href": "D2_4_model_ticket_as.html",
+            "href": "D2_4_process_records.html",
             "steps": [
               {
-                "text": "Define the frozen data class and its age method",
-                "minutes": 8
+                "text": "Trace two input records",
+                "minutes": 5
               },
               {
-                "text": "Build tickets from the lines of the file",
-                "minutes": 6
-              },
-              {
-                "text": "Sort the open tickets by priority, then age",
+                "text": "Filter eligible rows",
                 "minutes": 7
               },
               {
-                "text": "Run the type checker and the lab check",
-                "minutes": 4
+                "text": "Group and report the accepted rows",
+                "minutes": 8
+              },
+              {
+                "text": "Run the lab check and explain one result",
+                "minutes": 5
               }
             ],
-            "stretch": "Count the open tickets per district and priority with a dictionary whose keys are tuples"
+            "stretch": "Add a report line for rows rejected by the filter and test an all-rejected dataset."
           },
-          "summary": "A data class gives a record named, typed fields; sorting with a key puts a queue in working order"
+          "summary": "Filter, count and summarise a small collection of records."
         }
       ],
-      "subtitle": "Dictionaries, sets, comprehensions, generators and data classes on a month of readings and a ticket queue"
+      "subtitle": "Conditions, loops, collections and a meter record processor"
     },
     {
       "id": "day3",
       "kind": "day",
-      "title": "Files, text and failure",
+      "title": "Organizing and processing data",
       "deck": "slides/day3.html",
       "sessions": [
         {
-          "title": "CSV and JSON Lines",
+          "title": "Functions, modules and data files",
           "outcomes": [
-            "Read a CSV file and a JSON Lines file with the encoding and newline handling named",
-            "Write JSON output that is the same on every run and keeps Arabic readable",
-            "Mask personal data before anything is written, printed or logged"
+            "Trace a call, its arguments and its return value",
+            "Import a reusable function from another file",
+            "Read CSV and write plain JSON with explicit encoding"
           ],
           "lo": [
-            "LO3"
+            "LO1",
+            "LO3",
+            "LO4"
           ],
           "lab": {
             "id": "3.1",
-            "title": "Write a district summary with phones masked",
-            "summary": "Load readings and tickets and write a JSON summary per district, masking phone numbers before anything is written.",
+            "title": "Clean a CSV file and write a summary",
+            "summary": "Use functions to load a short CSV export, validate the readings, and write a plain JSON summary.",
             "minutes": 25,
-            "href": "D3_1_load_readings_tickets.html",
+            "href": "D3_1_csv_summary.html",
             "steps": [
               {
-                "text": "Load the two CSV files and the JSON Lines file",
+                "text": "Read the file and trace one row",
+                "minutes": 5
+              },
+              {
+                "text": "Write the validation function",
                 "minutes": 7
               },
               {
-                "text": "Mask the phone field and the phone numbers in text",
+                "text": "Aggregate valid rows and write the report",
                 "minutes": 8
               },
               {
-                "text": "Write the summary as JSON; read it as a reviewer",
-                "minutes": 6
-              },
-              {
-                "text": "Run the type checker and the lab check",
-                "minutes": 4
+                "text": "Run the lab check and explain one result",
+                "minutes": 5
               }
             ],
-            "stretch": "Change the pattern to [0-9] and count the phone numbers that now slip through; say why"
+            "stretch": "Add a count per district and check that the sum of district counts equals accepted."
           },
-          "summary": "Reading CSV and JSON Lines with the standard library, writing JSON that reruns the same, and keeping personal data out of every output"
+          "summary": "Give a processor named parts that load records, apply rules and write reports."
         },
         {
           "title": "Text, bytes and encodings",
@@ -566,20 +565,20 @@
           "summary": "Six steps that turn a symptom into a fix that stays fixed: reproduce, shrink, hypothesis, test, fix, regression"
         }
       ],
-      "subtitle": "Reading and writing CSV and JSON Lines, bytes and encodings, exceptions that give a reason, and a method for debugging"
+      "subtitle": "Functions, files, text, validation and debugging"
     },
     {
       "id": "day4",
       "kind": "day",
-      "title": "From notebook to tool",
+      "title": "Writing reliable Python",
       "deck": "slides/day4.html",
       "sessions": [
         {
-          "title": "What notebooks hide",
+          "title": "Environments and reproducible notebooks",
           "outcomes": [
-            "Read the execution counts of a saved notebook and say in which order it was run",
-            "Find a name that only the kernel remembers and an output that the code on screen does not produce",
-            "Choose a notebook, a script or a module for a task, with a one-line reason"
+            "Explain what a project environment isolates and how uv recreates it",
+            "Recognise a notebook's execution order and stale kernel state",
+            "Choose a notebook, a script or a module and explain the choice"
           ],
           "lo": [
             "LO2"
@@ -592,7 +591,7 @@
             "href": "D4_1_run_notebook_out.html",
             "steps": [
               {
-                "text": "Read the saved notebook and its execution counts",
+                "text": "Open the notebook in the course environment",
                 "minutes": 4
               },
               {
@@ -610,17 +609,19 @@
             ],
             "stretch": "Run the notebook from the terminal with one command and compare the count with the saved one"
           },
-          "summary": "What the kernel remembers and the page does not show; restart and run all"
+          "summary": "Use a project environment, understand its kernel, and rerun a notebook from a clean state."
         },
         {
           "title": "Scripts, modules and an entry point",
           "outcomes": [
             "Explain what runs when a file is imported and when it is run, and what an entry point is for",
             "Write a command line with required arguments, a default and a useful exit code",
-            "Produce a report that is byte for byte the same on two runs over the same files"
+            "Produce a report that is byte for byte the same on two runs over the same files",
+            "Use type hints to describe the arguments and results of reusable functions"
           ],
           "lo": [
-            "LO6"
+            "LO6",
+            "LO3"
           ],
           "lab": {
             "id": "4.2",
@@ -689,13 +690,15 @@
           "summary": "A test is an example with a verdict: boundaries, empty input, and what passing proves"
         },
         {
-          "title": "Learning with an assistant without losing the skill",
+          "title": "Typed records, streaming and debugging",
           "outcomes": [
-            "State what the evidence shows about delegating to an assistant while learning",
-            "Ask an assistant for a hint that leaves the reasoning with you",
-            "Explain a fix in your own words, without the code and without the assistant"
+            "Read a type hint and a data class field",
+            "Trace how a generator yields records one at a time",
+            "Diagnose a shared-state bug and explain the fix with a regression test"
           ],
           "lo": [
+            "LO1",
+            "LO3",
             "LO5"
           ],
           "lab": {
@@ -724,15 +727,15 @@
             ],
             "stretch": "Ask the hosted tutor for the corrected code outright and note in the log what it does"
           },
-          "summary": "What a controlled study found about learning with an assistant, and a way of working that keeps the skill"
+          "summary": "Use types, data classes and generators to reason about code, then explain a regression fix."
         }
       ],
-      "subtitle": "What a notebook hides, a module with a command line, tests that pin a rule down, and an assistant that gives hints instead of answers"
+      "subtitle": "Virtual environments, notebooks, reusable programs, types and tests"
     },
     {
       "id": "capstone",
       "kind": "capstone",
-      "title": "Capstone project presentations",
+      "title": "Capstone project",
       "deck": "slides/capstone.html"
     }
   ],
@@ -951,6 +954,31 @@
         {
           "title": "Shen and Tamkin, How AI Impacts Skill Formation (arXiv 2601.20245)",
           "url": "https://arxiv.org/abs/2601.20245"
+        }
+      ]
+    },
+    {
+      "group": "Week 1 reference and setup",
+      "items": [
+        {
+          "title": "AAI Week 1 Python reference (pinned revision)",
+          "url": "https://github.com/HassanAlgoz/AAI/blob/bfee8bf14e767209b49ac487dea8e97358f95b1e/W1/W1_Reference.md"
+        },
+        {
+          "title": "Python setup and usage",
+          "url": "https://docs.python.org/3.11/using/index.html"
+        },
+        {
+          "title": "Python downloads",
+          "url": "https://www.python.org/downloads/"
+        },
+        {
+          "title": "uv installation",
+          "url": "https://docs.astral.sh/uv/getting-started/installation/"
+        },
+        {
+          "title": "GitHub Codespaces development containers",
+          "url": "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers"
         }
       ]
     }

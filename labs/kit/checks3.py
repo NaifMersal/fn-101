@@ -1,4 +1,4 @@
-"""The checks of Day 3: files, encodings, rejections and the two seeded defects."""
+"""The checks of Day 3: files, encodings, rejections and debugging."""
 
 from __future__ import annotations
 
@@ -14,57 +14,26 @@ import checks as C
 import data
 import labtool
 
-PHONE_RUN = re.compile(r"\+?\d{9,}")
-
-
 def check_3_1(folder: Path, r: C.Report) -> None:
-    C.typed(r, folder, "summary.py")
-    found, why = C.probe(folder, "import summary as s\n"
-                         "print(json.dumps([s.mask_phone('+966555010042'), "
-                         "s.mask_text('call \\u0660\\u0665\\u0665\\u0665\\u0660\\u0661\\u0662\\u0663\\u0664\\u0665 or 0555012345 now'), "
-                         "s.mask_text('meter M-0042, 3 days')]))")
-    if r.need(isinstance(found, list), "summary.py can be imported", f"summary.py does not run yet: {why}"):
-        assert isinstance(found, list)
-        r.need(found[0] == "+**********42", "mask_phone keeps the last two digits only",
-               f"mask_phone('+966555010042') gave {found[0]!r}; expected '+**********42'")
-        r.need(found[1] == "call [phone] or [phone] now", "mask_text removes phone numbers, in Arabic-Indic digits too",
-               f"mask_text left a number in the text: {found[1]!r}")
-        r.need(found[2] == "meter M-0042, 3 days", "mask_text leaves meter ids and small numbers alone",
-               f"mask_text changed a text without a phone number: {found[2]!r}")
+    cases, reason = C.probe(folder, "from rules import parse_litres as parse\n"
+                           "print(json.dumps([parse(x) for x in [' 9 ', '0', '-2', '', 'broken', None]]))")
+    r.need(cases == [9, 0, None, None, None, None], "the rule handles valid, zero and invalid readings",
+           f"parse_litres returned {cases!r}: {reason}")
+    extra, reason = C.probe(folder, "from summary import summarise\n"
+                           "print(json.dumps(summarise([{'litres': '11'}, {'litres': '0'}, {}])))")
+    r.need(extra == {"accepted": 2, "rejected": 1, "total_litres": 11},
+           "summarise handles new readings and a missing field", f"new readings produced {extra!r}: {reason}")
     status, output = C.py(folder, "summary.py")
-    r.need(status == 0, "summary.py runs to the end", f"summary.py stops: {C.last(output)}")
-    r.need(not PHONE_RUN.search(output), "nothing printed looks like a phone number",
-           "the script prints something that looks like a phone number")
-    file = folder / "out" / "summary.json"
-    raw = C.text_of(file)
-    try:
-        summary = json.loads(raw)
-    except ValueError:
-        summary = None
-    if not r.need(isinstance(summary, dict), "out/summary.json is valid JSON", "out/summary.json is missing or is not valid JSON"):
+    if not r.need(status == 0, "summary.py runs", f"summary.py stopped: {C.last(output)}"):
         return
-    where = {m["meter_id"]: m["district"] for m in data.meters()}
-    tickets = data.tickets()
-    clean = data.readings_clean()
-    wrong = []
-    for district in data.DISTRICTS:
-        values = [float(x["consumption_m3"]) for x in clean if where[x["meter_id"]] == district]
-        entry = summary.get(district, {})
-        opened = [t for t in tickets if t["district"] == district and t["status"] == "open"]
-        urgent = sorted((t for t in opened if t["priority"] == "urgent"), key=lambda t: (t["opened"], t["ticket_id"]))
-        if entry.get("readings") != len(values) or abs(entry.get("total_m3", 0) - sum(values)) > 0.01:
-            wrong.append(f"{district}: readings or total")
-        if entry.get("open_tickets") != len(opened):
-            wrong.append(f"{district}: open_tickets")
-        if [c.get("ticket_id") for c in entry.get("callbacks", [])] != [t["ticket_id"] for t in urgent]:
-            wrong.append(f"{district}: callbacks")
-    r.need(not wrong, "the six districts have the expected counts, totals and callbacks",
-           "the summary differs from the expected one: " + "; ".join(wrong[:3]))
-    r.need(not PHONE_RUN.search(raw), "no phone number is in out/summary.json",
-           f"out/summary.json still holds something that looks like a phone number: {PHONE_RUN.search(raw).group(0)[:4] + '...' if PHONE_RUN.search(raw) else ''}")
-    r.need("national_id" not in raw, "no identity number is in out/summary.json", "out/summary.json holds the field national_id")
-    r.need(re.search("[؀-ۿ]", raw) and "\\u06" not in raw, "Arabic text is written as Arabic, not as escapes",
-           "the Arabic text is written as \\u escapes: pass ensure_ascii=False to json.dump")
+    raw = C.text_of(folder / "out" / "summary.json")
+    try:
+        report = json.loads(raw)
+    except ValueError:
+        report = None
+    r.need(report == {"accepted": 3, "rejected": 3, "total_litres": 27},
+           "the JSON report accounts for all six input rows and totals accepted litres",
+           f"the JSON report has {report!r}; check the totals and account for each input row")
 
 
 def branch_failures() -> list[list[object]]:
@@ -79,7 +48,6 @@ def branch_failures() -> list[list[object]]:
 
 
 def check_3_2(folder: Path, r: C.Report) -> None:
-    C.typed(r, folder, "decode.py")
     expected = branch_failures()
     found, why = C.probe(folder, "import decode as d\n"
                          "lines, failed = d.decode_lines(d.PATH, 'utf-8')\n"
@@ -109,7 +77,6 @@ def check_3_2(folder: Path, r: C.Report) -> None:
 
 
 def check_3_3(folder: Path, r: C.Report) -> None:
-    C.typed(r, folder, "intake.py")
     lines, reasons = data.tickets_raw()
     found, why = C.probe(folder, "import intake as i\n"
                          "accepted, rejected = i.intake(i.PATH)\n"
@@ -150,16 +117,17 @@ def log_complete(r: C.Report, folder: Path, defects: list[str]) -> None:
                f"debug_log.md, {name}: nothing (or too little) under {', '.join(empty)}")
 
 
-def fails_on(folder: Path, test_file: str, defects: list[str]) -> bool:
+def fails_on(folder: Path, test_file: str, defects: list[str], *, unittest: bool = False) -> bool:
     """Do the participant's tests pass on the sound package and fail when it carries these defects?"""
     with tempfile.TemporaryDirectory() as tmp:
         shutil.copy(folder / test_file, Path(tmp) / test_file)
         if (folder / "data").is_dir():
             shutil.copytree(folder / "data", Path(tmp) / "data")
         labtool.package(Path(tmp))
-        sound, _ = C.py(Path(tmp), "-m", "pytest", "-q", "-p", "no:cacheprovider", test_file)
+        command = ("-m", "unittest", test_file) if unittest else ("-m", "pytest", "-q", "-p", "no:cacheprovider", test_file)
+        sound, _ = C.py(Path(tmp), *command)
         labtool.package(Path(tmp), defects)
-        seeded, _ = C.py(Path(tmp), "-m", "pytest", "-q", "-p", "no:cacheprovider", test_file)
+        seeded, _ = C.py(Path(tmp), *command)
     return sound == 0 and seeded == 1
 
 
@@ -187,17 +155,17 @@ def check_3_4(folder: Path, r: C.Report) -> None:
     log_complete(r, folder, ["Defect A", "Defect B"])
     if not r.need((folder / "test_regression.py").is_file(), "test_regression.py is there"):
         return
-    C.tests(r, folder, "test_regression.py", "the regression tests, on your fixed package")
-    r.need(fails_on(folder, "test_regression.py", ["D1", "D1b"]), "a regression test fails when defect A is put back",
+    status, output = C.py(folder, "-m", "unittest", "test_regression.py")
+    r.need(status == 0, "the regression tests pass on your fixed package", C.last(output))
+    r.need(fails_on(folder, "test_regression.py", ["D1", "D1b"], unittest=True), "a regression test fails when defect A is put back",
            "no test fails when defect A is put back: the test does not guard against it")
-    r.need(fails_on(folder, "test_regression.py", ["D2"]), "a regression test fails when defect B is put back",
+    r.need(fails_on(folder, "test_regression.py", ["D2"], unittest=True), "a regression test fails when defect B is put back",
            "no test fails when defect B is put back: the test does not guard against it")
     numbers = month_numbers(r, folder)
     if numbers:
         r.need(numbers[0] == numbers[1] == 17561, "two runs over the month both accept 17561 rows",
                f"two runs accept {numbers[0]} and {numbers[1]} rows; both should be 17561")
         r.need(numbers[2] == 18, "the month has 18 anomalies", f"the month has {numbers[2]} anomalies; expected 18")
-    C.typed(r, folder, "miqyas")
 
 
 C.CHECKS.update({"3.1": check_3_1, "3.2": check_3_2, "3.3": check_3_3, "3.4": check_3_4})
