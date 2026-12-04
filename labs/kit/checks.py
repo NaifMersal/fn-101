@@ -73,18 +73,6 @@ def unchanged(r: Report, folder: Path, lab: str, name: str) -> bool:
                   f"{name} was changed or is missing: restore it (it is in the kit) and change your code instead")
 
 
-def tests(r: Report, folder: Path, what: str, label: str = "") -> bool:
-    status, output = py(folder, "-m", "pytest", "-q", "-p", "no:cacheprovider", *what.split())
-    return r.need(status == 0, f"{label or what}: the tests pass ({last(output)})",
-                  f"{label or what}: the tests do not pass: {last(output)}")
-
-
-def typed(r: Report, folder: Path, what: str) -> bool:
-    status, output = py(folder, "-m", "mypy", "--strict", "--no-incremental", *what.split())
-    return r.need(status == 0, f"{what}: the type checker is satisfied in strict mode",
-                  f"{what}: the type checker reports: {last(output)} (run: uv run mypy --strict {what})")
-
-
 def words(text: str) -> int:
     return len(re.findall(r"\w+", text))
 

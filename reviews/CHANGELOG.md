@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.3.0 (2026-12-04)
+
+- Dedicate Day 4 to classes, composition, encapsulation, inheritance and polymorphism, with four plain-Python labs.
+- Add object-state practice and keep the supervised assessment focused on tracing and debugging without an assistant.
+- Supply the capstone entry point and assess the Python implementation, tests and walkthrough from a project folder.
+- Document the environment, shell, CLI, Git and reproducibility material to take into FN-102.
+
 ## 2027.2.0 (2026-12-04)
 
 - Start with computational thinking, meter calculations and script execution. Move conditions and loops into the classroom, then use them to process records on Day 2.

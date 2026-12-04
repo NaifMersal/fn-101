@@ -30,9 +30,6 @@ DATA = {
     "3.2": ["tickets_branch"],
     "3.3": ["tickets_raw"],
     "3.4": ["meters", "readings"],
-    "4.1": ["meters", "readings"],
-    "4.2": ["meters", "readings"],
-    "4.4": ["meters", "readings"],
 }
 
 # The seeded defects: (file of the package, the sound text, the defective text).
@@ -46,38 +43,16 @@ DEFECTS = {
     "D2": ("anomalies.py",
            "    ordered = sorted(values)\n",
            "    ordered = values\n"),
-    "D3": ("report.py",
-           "    groups: dict[str, list[Anomaly]] = {district: [] for district in districts}\n",
-           "    groups: dict[str, list[Anomaly]] = dict.fromkeys(districts, [])\n"),
 }
-SEEDED = {"3.4": ["D1", "D1b", "D2"], "4.4": ["D3"]}
+SEEDED = {"3.4": ["D1", "D1b", "D2"]}
 
-# The variants of the anomaly rule that the tests of lab 4.3 must tell from the real one.
-VARIANTS = {
-    "the boundary counts as an anomaly": (
-        "    return value > factor * median(history)\n",
-        "    return value >= factor * median(history)\n"),
-    "no history counts as an anomaly": (
-        "    if not history:\n        return False\n",
-        "    if not history:\n        return True\n"),
-    "the mean is used in place of the median": (
-        "    return value > factor * median(history)\n",
-        "    return value > factor * (sum(history) / len(history))\n"),
-    "the factor argument is ignored": (
-        "    return value > factor * median(history)\n",
-        "    return value > 3.0 * median(history)\n"),
-}
-
-
-def package(dest: Path, defects: list[str] | tuple[str, ...] = (), only: list[str] | None = None) -> None:
+def package(dest: Path, defects: list[str] | tuple[str, ...] = ()) -> None:
     """Copy the Miqyas package into dest/miqyas, with the named defects seeded."""
     target = dest / "miqyas"
     if target.exists():
         shutil.rmtree(target)
     target.mkdir(parents=True)
     for source in sorted((KIT / "base" / "miqyas").glob("*.py")):
-        if only is not None and source.name not in only:
-            continue
         text = source.read_text(encoding="utf-8")
         for name in defects:
             file, sound, defective = DEFECTS[name]
@@ -85,15 +60,6 @@ def package(dest: Path, defects: list[str] | tuple[str, ...] = (), only: list[st
                 assert sound in text, f"{name}: the sound text is not in {file}"
                 text = text.replace(sound, defective)
         (target / source.name).write_text(text, encoding="utf-8", newline="\n")
-
-
-def variant(dest: Path, name: str) -> None:
-    """Write the anomaly rule with one planted change into dest/miqyas/anomalies.py."""
-    sound, changed = VARIANTS[name]
-    file = dest / "miqyas" / "anomalies.py"
-    text = file.read_text(encoding="utf-8")
-    assert sound in text, name
-    file.write_text(text.replace(sound, changed), encoding="utf-8", newline="\n")
 
 
 def build(lab: str, dest: Path) -> None:
@@ -107,12 +73,6 @@ def build(lab: str, dest: Path) -> None:
         data.write(name, dest)
     if lab in SEEDED:
         package(dest, SEEDED[lab])
-    elif lab == "4.2":
-        package(dest, only=["__init__.py", "readings.py", "anomalies.py", "report.py"])
-        for extra in sorted((source / "miqyas").glob("*.py")):
-            shutil.copy(extra, dest / "miqyas" / extra.name)
-    elif lab == "4.3":
-        package(dest, only=["__init__.py", "readings.py", "anomalies.py"])
 
 
 def start(root: Path, lab: str, discard: bool = False) -> Path:

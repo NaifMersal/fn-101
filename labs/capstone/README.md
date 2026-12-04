@@ -2,7 +2,7 @@
 
 Mazen Al-Buqami plans the maintenance crews of Manahil Water Services. Every month he gets an
 export of work orders and a list of crews, and every month he cleans it by hand in a
-spreadsheet. You build him a command-line tool that loads the export, rejects each bad row
+spreadsheet. You write a Python program that loads the export, rejects each bad row
 with a reason, and writes the same report on every run.
 
 You may use any tool, an AI assistant included. You own every line: in the walkthrough you run
@@ -14,7 +14,8 @@ the tool, change it on request and read a traceback from it, without an assistan
 |---|---|
 | [`data/work_orders.csv`](data/work_orders.csv) | 505 rows: `order_id`, `meter_id`, `crew_id`, `opened`, `closed`, `kind`, `hours`, `note`. UTF-8. An open order has an empty `closed` and an empty `hours`. `note` is free text from the field, in Arabic or English |
 | [`data/crews.jsonl`](data/crews.jsonl) | One crew per line: `crew_id`, `district`, `size`. This file is clean |
-| [`tests_public/`](tests_public/) | A public sample of the tests, run as `uv run pytest tests_public` from the root of your repository |
+| [`workorders/`](workorders/) | The supplied entry point and the `write_report` function to implement |
+| [`tests_public/`](tests_public/) | A public sample of the tests, run as `python -m unittest discover -s tests_public` from the project folder |
 | [`TEMPLATE_README.md`](TEMPLATE_README.md) | The README of your repository, to fill in |
 
 All of it is synthetic. Treat `note` as if it were not: field crews write customers' phone
@@ -22,14 +23,16 @@ numbers into it. **Nothing from `note` may appear in any output or log.**
 
 ## The command
 
-Your repository holds a package named `workorders`, and this command works from its root:
+Copy `workorders/`, `data/` and `tests_public/` into your own project folder. The supplied entry point runs this command from that folder:
 
     python -m workorders report --orders data/work_orders.csv --crews data/crews.jsonl --as-of 2026-10-31 --out out
 
 `--as-of` is the day the report is made for. The tool never asks the clock. It writes three
 files into the folder given with `--out`, creating the folder if needed, and ends with exit
 code 0. If an input file is missing it writes one line to the error stream and ends with exit
-code 2, without a traceback.
+code 2, without a traceback. The entry point supplies this behavior.
+
+Implement `write_report(orders, crews, as_of, out)` in `workorders/report.py`. It receives three `Path` values and a `date`. Use the standard library. Choose a class or data class for an accepted work order, and put a rule it can answer using its fields on that type, such as whether it is overdue. Use functions to load the files and assemble the report. In the walkthrough, explain why the rule belongs where you put it.
 
 ## The rules
 
@@ -86,18 +89,7 @@ Two runs on the same files write the same bytes in all three.
 
 ## What you submit
 
-A link to a public repository with the package, your own tests, the public sample, and a
-README from the template that shows the one command and the report it writes, and says what
-the tool does not check. Commit as you go: the history is part of the evidence. Do not commit
-an environment, a cache or an output folder.
-
-Version control is taught in FN-102, not here. If you have not used git before, these commands
-are all the capstone needs: `git init` once in your project folder; after each piece of work,
-`git add .` and `git commit -m "Add the date rule"` (a short sentence saying what changed);
-then create an empty public repository on GitHub and run the two commands its page shows
-(`git remote add origin …` and `git push -u origin main`), and `git push` after later commits.
-A `.gitignore` with the lines `.venv/`, `__pycache__/` and `out/` keeps the environment, the
-cache and the outputs out.
+Hand in the project folder with your package, your own tests, the public sample tests and a README based on the template. The README shows the command, the report, how to run the tests and which rules the program checks. Include both supplied input files.
 
 ## How it is scored
 
@@ -105,15 +97,15 @@ cache and the outputs out.
 |---|---:|---|
 | Correctness on hidden tests | 30 | Your command, run on files you have not seen: other rows, the same rules and outputs |
 | Validation and errors | 20 | One reason per bad row, every line accounted for, specific exceptions, nothing caught and dropped, the exit codes |
-| Structure and types | 20 | Small functions with one job, modules that separate loading, rules and reporting, type hints that a strict checker accepts |
-| Reproducibility | 15 | One command from a fresh clone, the same bytes on two runs, no clock, no hidden state |
+| Program design and types | 20 | Clear responsibilities for the work-order class and functions, type hints, and a reason for one design choice |
+| Repeatable results | 15 | The supplied command runs from a fresh copy and produces the same bytes on two runs with the same inputs |
 | README | 15 | The command, the report, what is not checked, how to run the tests |
 
 ## The walkthrough
 
 Ten minutes, questions included, with no assistant:
 
-1. You run the command from a fresh clone and show the report (about three minutes).
+1. You run the command from a fresh copy, show the report and explain one design choice (about three minutes).
 2. The assessor asks for one small change, such as a ninth reason, another threshold for
    overdue, or a new column in the report. You make it live, with a test (about four minutes).
 3. The assessor shows you a traceback produced from your code and you read it from the last
@@ -126,5 +118,5 @@ Ten minutes, questions included, with no assistant:
 - Start from the rules table and write one test per reason before the code that passes it.
 - The reasons are checked in order for a purpose: a row with an empty date is a missing
   value, not a bad date.
-- Build the package the way Miqyas is built. You have read all of it.
+- Start with a small complete case that produces all three outputs, then add the remaining rules.
 - If an assistant wrote a function, trace it with one row by hand before you keep it.

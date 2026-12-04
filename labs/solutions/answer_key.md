@@ -1,7 +1,7 @@
 # Answer key
 
 For the trainer. The numbers are from the reference run of each lab
-(`uv run labs/solutions/run_all.py`); the data generator has a fixed seed, so they are the
+(`python labs/solutions/run_all.py`); the data generator has a fixed seed, so they are the
 same on every machine. Each lab page has its own trainer's notes with the common errors.
 
 ## The data in numbers
@@ -35,10 +35,10 @@ same on every machine. Each lab page has its own trainer's notes with the common
 | 3.2 | `out/decode_report.json`: 113 lines decoded, the 7 failing lines with position and byte | `solutions/3.2/` |
 | 3.3 | `out/rejections.csv`: 35 lines with one of eight reasons; 400 + 35 = 435 | `solutions/3.3/` |
 | 3.4 | `debug_log.md` for defects A and B; a regression test for each | `solutions/3.4/` |
-| 4.1 | A notebook that a fresh kernel runs to the end with 18 anomalies; `finding.md`; `homes.md` | `solutions/4.1/` |
-| 4.2 | `python -m miqyas report …` writing the same bytes twice; exit code 2 for a missing file | the sound package, `kit/base/miqyas/` |
-| 4.3 | Six or more tests that catch the four wrong versions of the rule | `solutions/4.3/` |
-| 4.4 | `debug_log.md` for defect C, `tutor_log.md`, a regression test, `explanation.md` | `solutions/4.4/` |
+| 4.1 | Two new orders have independent fields. Closing the first preserves the second. | `solutions/4.1/work_order.py` |
+| 4.2 | An early or duplicate close raises ValueError. A single valid close is readable through the property. | `solutions/4.2/work_order.py` |
+| 4.3 | On Thursday 17 September 2026, the emergency is due Friday 18 and the standard order Monday 21 under the exercise calendar. | `solutions/4.3/deadlines.py` |
+| 4.4 | One update appears only on its order. The test fails on the original and passes on the fix. The brief includes a log and explanation. | `solutions/4.4/` |
 
 ## The three seeded defects
 
@@ -46,46 +46,36 @@ same on every machine. Each lab page has its own trainer's notes with the common
 |---|---|---|---|---|
 | A | `load_readings`, `miqyas/readings.py` | a mutable default argument, `seen = set()` | a second load in one process accepts 0 rows and rejects 17,690 as DUPLICATE | default `None`, a new set inside the function |
 | B | `median`, `miqyas/anomalies.py` | the values are not sorted | the report shows 0.653 as the median of M-0012; it is 0.696 | `sorted(values)` |
-| C | `anomalies_by_district`, `miqyas/report.py` | `dict.fromkeys(districts, [])`: one list for all keys | every district shows 18 anomalies | a comprehension that makes a list per district |
+| C | `WorkOrder.updates`, `work_order.py` | A class list is shared by instances | An update to the first order appears on the second | Initialize a new list on each object |
 
 ## Where each course outcome is evidenced
 
 | Outcome | Evidence in the course | Where |
 |---|---|---|
 | LO1 | a trace sheet, eight of ten right | drills 1 and 2 (ten snippets), lab 1.1, and the supervised check |
-| LO2 | a choice and a reason for four tasks, three of four matching | `homes.md` of lab 4.1: notebook, script, module, notebook |
-| LO3 | a module that passes the tests and a strict type check | labs 1.3, 1.4 and 2.1 to 2.4 |
+| LO2 | Trace instance fields and explain who owns the crew and the closing date | labs 4.1 and 4.2 |
+| LO3 | a typed program that passes the relevant checks | labs 2.2 to 2.4 and 3.1 |
 | LO4 | a rejection log that accounts for every line | labs 3.2 and 3.3 |
 | LO5 | a log and a regression test per defect | labs 3.4 (A and B, AI off) and 4.4 (C, AI off for the first step) |
-| LO6 | one command, the same report on two runs | lab 4.2 |
+| LO6 | mixed orders run the right deadline methods, and the learner explains why | lab 4.3 |
 
 ## The supervised AI-off check
 
 The check is one hour, in the room, on paper and in a locked editor: ten unseen snippets to
 trace (eight right is the mark for LO1), one Parsons problem, and one debugging task with a
-log. Its items are not in this repository. The four drill sheets and lab 3.4 show the format;
-write the items in the same shapes with other content, and keep them with the Academy's exam
-files.
+log. Include at least one unfamiliar object trace among the ten snippets. Use a separate private item to check whether the learner can explain a state change or select an appropriate method. Use the drills and labs 3.4 and 4.4 for the format. Keep unseen assessment items in the Academy's exam files.
 
-## The follow-up task: an outline, not a solution
+## The follow-up task
 
-- The new check belongs in `parse_row`, after the date has been parsed and before the meter
-  is looked up, so that an unparseable date is still BAD_DATE and a future date of an unknown
-  meter is FUTURE_DATE. Either order is defensible if the participant states it and tests it.
-- `load_readings` takes the month's last day as an optional argument with `None` as default;
-  `None` means the rule is off. The command line turns `--month 2026-09` into that day.
-- The four tests: 2026-09-30 accepted; 2026-10-01 rejected with FUTURE_DATE; no month given
-  and 2026-10-01 accepted; one row that breaks this rule and one other, to pin the order.
-- The September report must not change by a byte: no row of that file is dated after the 30th.
+Check its new rule against the explicit reporting date. The exact date passes; one day later is rejected. One test should show which reason wins when that row breaks a second rule. Check the recorded report rerun and the peer review.
 
 ## The capstone
 
 The brief, the rules and the output contract are in `labs/capstone/README.md`. On the public
 files a correct tool reports 505 rows, 447 accepted and 58 rejected: MISSING_VALUE 10,
 DUPLICATE 10, NOT_A_NUMBER 8, BAD_DATE 7, OUT_OF_RANGE 7, UNKNOWN_CREW 6, CLOSED_BEFORE_OPENED 5,
-UNKNOWN_KIND 5; 87 open orders are overdue on 2026-10-31. There is no reference tool in this
-repository, on purpose. For the hidden tests, write a dataset with a seed of your own and
+UNKNOWN_KIND 5; 87 open orders are overdue on 2026-10-31. The supplied entry point is in the capstone starter. The report implementation is the participant's work. For the hidden tests, write a dataset with a seed of your own and
 grade against it:
 
-    uv run labs/_tools/make_capstone.py --seed <yours> --to <a folder outside the repository> --expected
-    uv run labs/_tools/grade_capstone.py <the participant's repository> <that folder>
+    python labs/_tools/make_capstone.py --seed <yours> --to <a folder outside the repository> --expected
+    python labs/_tools/grade_capstone.py <the participant's project> <that folder>

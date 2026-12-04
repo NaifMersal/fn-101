@@ -1,27 +1,27 @@
 # AAI Week 1 reference coverage
 
-Use this map to find each topic in FN-101. The core labs follow the day in the second column. The examples here extend the course after you have learned that topic.
+Use this map to find each topic in FN-101. The second column points to a core lesson or an optional walkthrough. Setups and package walkthroughs can be explored independently.
 
 [AAI Week 1 reference, pinned revision](https://github.com/HassanAlgoz/AAI/blob/bfee8bf14e767209b49ac487dea8e97358f95b1e/W1/W1_Reference.md)
 
 | Reference topic | Where to learn it |
 |---|---|
-| Shell navigation, working directory, environment variables and PATH | [Shell walkthrough](#shell-walkthrough), before Day 1 and again on Day 4 |
-| A virtual environment, activation, installing packages and running a script | [Environment walkthrough](#environment-walkthrough), Day 4 |
-| VS Code, JupyterLab, Google Colab | [Editors and notebooks](#editors-and-notebooks), Day 4 |
+| Shell navigation, working directory, environment variables and PATH | [Shell walkthrough](#shell-walkthrough), optional setup |
+| A virtual environment, activation, installing packages and running a script | [Environment walkthrough](#environment-walkthrough), independent tooling reference |
+| VS Code, JupyterLab, Google Colab | [Editors and notebooks](#editors-and-notebooks), independent tooling reference |
 | None, Boolean, integer, float and string literals, conversions, precedence | Days 1 and 2, [values and operators](language.py) for other bases, scientific notation and complex numbers |
 | Arithmetic, assignment, comparison, logic, membership, identity, truthiness | Days 1 and 2, [values and operators](language.py) for matrix multiplication, bitwise operators, augmented assignment and the assignment expression |
 | Comments, pass, Ellipsis, if/elif/else, conditional expression, match, for/while, break/continue/else | Day 2 and [control-flow examples](language.py) |
 | assert, try/except/else/finally, raise and exception chaining, with and file modes | Days 3 and 4 and [exceptions and files](standard_library.py) |
 | Strings, escape sequences, indexing and slicing, methods, bytes, raw strings and formatting | Days 1 and 3 and [built-in types](language.py) |
 | List, tuple, set and dictionary creation, indexing, changes, methods, iteration, comprehension and unpacking | Day 2 and [built-in types](language.py) |
-| Functions, positional and keyword arguments, defaults, annotation, and scope | Days 3 and 4 and [function examples](functions.py) |
+| Functions, positional and keyword arguments, defaults, annotation, and scope | Day 3 functions and [function examples](functions.py) |
 | Variadic, positional-only and keyword-only arguments, lambda, recursion, closures, global and nonlocal | [Function examples](functions.py), after Day 3 |
-| Generators, iterator protocol and decorators | Day 4 and [function examples](functions.py) |
+| Generators, iterator protocol and decorators | [Extension examples](functions.py) |
 | Built-ins for I/O, math, sequences, traversal, type checks, binary data, representation, inspection and debugging | [Built-in function guide](#built-in-function-guide) and [function examples](functions.py) |
-| OOP, encapsulation, inheritance and polymorphism | Day 4 data classes and [object examples](records.py) |
+| OOP, encapsulation, inheritance and polymorphism | Day 4's four core labs and [further object examples](records.py) |
 | System, utilities and file modules, including os, sys, time, shutil, math, random, itertools, functools, typing, timeit, pathlib, json, csv, base64 and pickle | Day 3 files and [standard-library examples](standard_library.py) |
-| Custom and nested modules, package imports, `main` and the entry-point guard | Days 3 and 4 and [custom package walkthrough](#custom-package-walkthrough) |
+| Custom and nested modules, package imports, `main` and the entry-point guard | Day 3 imports and [custom package walkthrough](#custom-package-walkthrough) |
 | Third-party UI and API packages, including Typer, Streamlit, HTTPX and FastAPI | [Package walkthrough](#package-walkthrough), after Day 4 |
 
 ## Shell walkthrough
@@ -41,7 +41,7 @@ The shell searches the directories in PATH in order when you give it a command n
 
 ## Environment walkthrough
 
-Use the locked course workspace for the labs. To explore the reference commands independently, create a separate scratch directory and open a terminal there.
+The core labs use plain Python. To explore the reference commands independently, create a separate scratch directory and open a terminal there. FN-102 teaches how to lock a project environment.
 
 ```text
 uv venv -p 3.11
@@ -53,17 +53,17 @@ An environment stores Python packages for one project. To activate this environm
 - Windows PowerShell: `.\.venv\Scripts\Activate.ps1`
 - Windows Command Prompt: `.venv\Scripts\activate.bat`
 
-After activation run `uv pip install jupyterlab`, then `jupyter lab`. To run a script without activating first, save `print("Python is running")` in `script.py` and use `uv run script.py`. Activation changes the environment your shell searches first. The workspace's `uv sync --locked` installs the versions it declares.
+After activation run `uv pip install jupyterlab`, then `jupyter lab`. To run a script without activating first, save `print("Python is running")` in `script.py` and use `uv run script.py`. Activation changes the environment your shell searches first. A locked project sync installs the versions declared in its lock file.
 
 The reference also uses `uv pip install jupyter`. That package installs a wider Jupyter toolkit into the scratch environment.
 
 ## Editors and notebooks
 
-Open a saved `.py` file in VS Code or VSCodium and run it from the terminal. In JupyterLab, open the Day 4 notebook and use **Restart Kernel and Run All Cells**. In Google Colab you can upload an `.ipynb` and try a self-contained example such as the Day 1 subtraction. The Manahil notebook expects the course's local data and workspace, so use the built course environment for that lab.
+Open a saved `.py` file in VS Code or VSCodium and run it from the terminal. In JupyterLab, create a notebook with a cell assigning a value and another printing it. Use **Restart Kernel and Run All Cells** to run both from fresh memory. In Google Colab you can use the same self-contained example.
 
 ## Values, operators and built-in types
 
-Run `python labs/reference/language.py` from the course folder. Change one value at a time and predict the result.
+Run `python -X utf8 labs/reference/language.py` from the course folder. Change one value at a time and predict the result.
 
 | What to explore | Names to try |
 |---|---|
@@ -80,7 +80,7 @@ Run `python labs/reference/language.py` from the course folder. Change one value
 
 ## Built-in function guide
 
-Run `python labs/reference/functions.py`. Use `help(name)` or `dir(value)` in a Python prompt to investigate a name below. The introductory labs cover common ones. This table also indexes the specialised ones from the reference.
+Run `python -X utf8 labs/reference/functions.py`. Use `help(name)` or `dir(value)` in a Python prompt to investigate a name below. The introductory labs cover common ones. This table also indexes the specialised ones from the reference.
 
 | Job | Built-ins |
 |---|---|
@@ -103,7 +103,7 @@ Try `import district_tools.conversion as conversion` to import the module under 
 
 ## Files, exceptions and standard-library modules
 
-Run `python labs/reference/standard_library.py` to work on throwaway files. Change the input to `usable_reading` to trace which of `except`, `else`, and `finally` runs. The raised exception preserves the original cause with `raise ... from ...`. Use `with` to close a file when the block finishes. File modes combine a purpose and an optional modifier.
+Run `python -X utf8 labs/reference/standard_library.py` to work on throwaway files. Change the input to `usable_reading` to trace which of `except`, `else`, and `finally` runs. The raised exception preserves the original cause with `raise ... from ...`. Use `with` to close a file when the block finishes. File modes combine a purpose and an optional modifier.
 
 | Purpose or topic | Names and behaviour |
 |---|---|

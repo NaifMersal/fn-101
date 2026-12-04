@@ -481,7 +481,7 @@ return ticket</code></pre>
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
-  <aside class="notes"><p>AI tutor. Expected: 435 lines, 400 accepted, 35 rejected. The check compares the reason of every rejected line and refuses a bare except and except Exception. Typical problems: priority tested before the fields are known to exist; match in place of fullmatch; a hand-written date test. At the start the strict type check shows one error on the return of parse_ticket; it goes with the NOT_OBJECT check.</p></aside>
+  <aside class="notes"><p>AI tutor. Expected: 435 lines, 400 accepted, 35 rejected. The check compares the reason of every rejected line and refuses a bare except and except Exception. Typical problems: priority tested before the fields are known to exist; match in place of fullmatch; a hand-written date test.</p></aside>
 </section>
 
 <!-- Session 4 -->
@@ -599,7 +599,7 @@ breakpoint()                 # or stop here, then:
     </ul>
   </div>
   <div class="callout tip mt"><b>The lab's check does step 2 of that list for you.</b> It puts each defect back into a copy of the package and expects your test to fail there.</div>
-  <aside class="notes"><p>The example test belongs to the invented hypothesis of the slide before. pytest is introduced properly tomorrow; today a test is a function whose name starts with test_ and that asserts something. "Fixed" without a test means "fixed until someone tidies this function".</p></aside>
+  <aside class="notes"><p>The example test belongs to the invented hypothesis of the slide before. Today and tomorrow use the standard-library unittest runner for regression tests. "Fixed" without a test means "fixed until someone tidies this function".</p></aside>
 </section>
 
 <section class="slide" id="why-ai-off-here" data-lo="LO5" data-label="AI off">
@@ -613,7 +613,7 @@ breakpoint()                 # or stop here, then:
     </ul>
     <div class="card c-purple"><h4>After the attempt</h4><p class="small mb0">Still stuck? Tomorrow's last lab uses the course tutor for hints, which you turn into your own explanation.</p></div>
   </div>
-  <div class="callout note mt"><b>The evidence comes tomorrow.</b> Day 4 looks at what a controlled study found when people learnt with and without an assistant.</div>
+  <div class="callout note mt"><b>Try it tomorrow.</b> Day 4 starts with your own hypothesis and offers a hint after your first attempt.</div>
   <aside class="notes"><p>Say it plainly and without moralising: this is practice for a skill that is assessed, and delegating the practice skips it. The catalog's policy for the course is AI-off for the first attempt at each debugging lab.</p></aside>
 </section>
 
@@ -650,7 +650,7 @@ breakpoint()                 # or stop here, then:
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
-  <h2>Day 4: From notebook to tool</h2>
-  <p class="lead">Tomorrow Salma's notebook becomes a command that anyone can rerun, with tests around its one rule. Lab 4.1 opens a notebook: have JupyterLab or an editor that opens notebooks ready.</p>
-  <aside class="notes"><p>Prepare the Day 4 workspace and the fallback. Verify that uv sync --locked works on the classroom network before teaching the environment lesson.</p></aside>
+  <h2>Day 4: Objects, behavior and design</h2>
+  <p class="lead">Tomorrow you will model work orders as objects, explain how a deadline rule is inherited or overridden, and write a test for a shared-state defect.</p>
+  <aside class="notes"><p>The Day 4 labs use the same Python workspace. Rehearse the two-object examples before class.</p></aside>
 </section>

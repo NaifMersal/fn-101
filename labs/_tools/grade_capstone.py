@@ -1,17 +1,16 @@
 """Run a capstone submission against a hidden dataset: the "correctness on hidden tests" part.
 
-    uv run labs/_tools/make_capstone.py --seed <your seed> --to <hidden folder> --expected
-    uv run labs/_tools/grade_capstone.py <the participant's repository> <hidden folder>
+    python labs/_tools/make_capstone.py --seed <your seed> --to <hidden folder> --expected
+    python labs/_tools/grade_capstone.py <the participant's project folder> <hidden folder>
 
 The hidden folder holds work_orders.csv, crews.jsonl and expected.json, written by
 make_capstone.py with a seed the participants have not seen. This script runs the
-participant's command on those files, in the participant's repository, and compares what it
+participant's command on those files, in the participant's project folder, and compares what it
 writes with expected.json, one line per check. The last line is the share of checks passed;
 how that share becomes the 30 points of the rubric is the assessor's decision.
 
 It runs the participant's code: use a machine and an account you would run a stranger's
-script on. Standard library only; the repository's own Python environment is used when it has
-one (uv run), otherwise this Python.
+script on. The supplied capstone uses only the Python standard library.
 """
 
 from __future__ import annotations
@@ -19,7 +18,6 @@ from __future__ import annotations
 import csv
 import json
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -27,8 +25,7 @@ from pathlib import Path
 
 
 def run(repo: Path, hidden: Path, out: Path, as_of: str, orders: str = "work_orders.csv") -> subprocess.CompletedProcess[str]:
-    python = ["uv", "run", "python"] if (repo / "pyproject.toml").is_file() and shutil.which("uv") else [sys.executable]
-    command = [*python, "-m", "workorders", "report", "--orders", str(hidden / orders),
+    command = [sys.executable, "-m", "workorders", "report", "--orders", str(hidden / orders),
                "--crews", str(hidden / "crews.jsonl"), "--as-of", as_of, "--out", str(out)]
     return subprocess.run(command, cwd=repo, capture_output=True, text=True, encoding="utf-8", errors="replace",
                           check=False, timeout=300)

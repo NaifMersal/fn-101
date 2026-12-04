@@ -1,14 +1,8 @@
-"""The regression test of defect C: it fails on the defect and passes on your fix.
+import unittest
 
-    uv run pytest test_regression.py
+from work_order import WorkOrder
 
-Build the smallest case by hand: two meters in two districts and one anomaly.
-"""
 
-from datetime import date  # noqa: F401
-
-from miqyas.anomalies import Anomaly  # noqa: F401
-from miqyas.readings import Meter  # noqa: F401
-from miqyas.report import anomalies_by_district  # noqa: F401
-
-# def test_defect_c_...():
+class RegressionTests(unittest.TestCase):
+    # Add a test that updates one order and checks the other order.
+    pass

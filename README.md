@@ -7,7 +7,7 @@ Data & AI Foundations Track · SDAIA Academy · FN-101 · Level 100
 
 Solve a problem by hand, turn it into Python, and build a data tool you can run and explain
 
-Start with an algorithm and a short Python script. Learn to trace code, process synthetic water-utility records, validate files and produce a reproducible report. Explore the same data in a notebook, then turn the analysis into a tested command-line tool.
+Start with an algorithm and a short Python script. Learn to trace code, process and validate synthetic water-utility records, model work orders with classes, and test a Python program you can run and explain.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -33,24 +33,25 @@ Start with an algorithm and a short Python script. Learn to trace code, process 
 | Day 1 | Programming fundamentals | From a problem to a program; Names, values and expressions; Input, conversion and output; Debug a small program | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Controlling programs | Boolean expressions and decisions; Lists, tuples and loops; Dictionaries, sets and grouping; Patterns for processing records | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Organizing and processing data | Functions, modules and data files; Text, bytes and encodings; Exceptions that explain; A debugging method | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Writing reliable Python | Environments and reproducible notebooks; Scripts, modules and an entry point; Tests as a safety net; Typed records, streaming and debugging | [`slides/day4.html`](slides/day4.html) |
+| Day 4 | Object-oriented programming | Classes, objects and state; Encapsulation and composition; Inheritance and polymorphism; Testing and debugging objects | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone project |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
 ## Case study
 
-**Manahil Water Services (مناهل لخدمات المياه).** A fictional regional water utility with 600 meters in six districts. Its metering team checks a month of daily readings (a CSV file of 17,690 rows, 129 of them bad for six different reasons) and its customer care team works a queue of 400 service tickets in Arabic and English (JSON Lines). The labs grow into Miqyas (مقياس), a command-line tool that validates the readings, flags anomalies and writes the same report on every run. All data is synthetic, written by a generator with a fixed seed; no person, meter, phone number or identity number is real.
+**Manahil Water Services (مناهل لخدمات المياه).** A fictional regional water utility with 600 meters in six districts. Its metering team checks a month of daily readings (a CSV file of 17,690 rows, 129 of them bad for six different reasons) and its customer care team works a queue of 400 service tickets in Arabic and English (JSON Lines). Learners debug Miqyas (مقياس), the utility's readings report, and model maintenance work orders in the final labs. All data is synthetic, written by a generator with a fixed seed; no person, meter, phone number or identity number is real.
 
 ## How the course is organised
 
 - **Before Day 1:** [install and verify Python](labs/prework/README.md). The guide includes a preconfigured browser fallback and optional practice.
 - **Each day** opens with a ten-minute drill done on paper with AI off (`labs/drills/`), then four sessions of about 25 minutes of concepts and a 25-minute lab.
-- **Labs** start from independent folders and have runnable checks. Use plain Python through Day 3, then use the locked notebook and test environment on Day 4. [Lab instructions](labs/README.md)
-- **Reference coverage:** [Find every AAI Week 1 topic](labs/reference/README.md) in the lessons, walkthroughs and runnable examples.
+- **Labs** start from independent folders and have runnable checks. Use plain Python throughout. Day 4 adds object-oriented design and standard-library tests. [Lab instructions](labs/README.md)
+- **Reference coverage:** [Find the AAI Week 1 lessons and examples](labs/reference/README.md).
 - **AI policy.** AI off for the daily drills, the first attempt at each debugging lab and the supervised check. AI tutor in the other labs: the repository's agent instructions tell an assistant to give hints, not code. AI full in the capstone, which the participant walks through and changes live.
-- **Assessment.** A supervised AI-off check (tracing, a Parsons problem and one debugging task in a locked editor) for 30%, the capstone repository for 50% and the live walkthrough for 20%. Passing needs 70% overall and at least 60% on the AI-off check.
+- **Assessment.** A supervised AI-off check (tracing, a Parsons problem and one debugging task in a locked editor) for 30%, the capstone project for 50% and the live walkthrough for 20%. Passing needs 70% overall and at least 60% on the AI-off check.
+- **Curriculum handoff:** [FN-102 transfer plan](reviews/FN-102-HANDOFF.md).
 - **Follow-up** (`labs/followup/`): one new validation rule with tests, reviewed by a peer.
-- **Left to other courses:** Arabic text normalisation and SQL (FN-104), version control (FN-102).
+- **Left to other courses:** Arabic text normalisation and SQL (FN-104), shell scripting, project environments and lockfiles, command-line packaging, version control and CI (FN-102).
 
 <!-- academy:labs -->
 ## Labs
@@ -71,19 +72,15 @@ Every lab is a page in `labs/`, opened from the course page and from the lab sli
 | 3.2 | Day 3 · Session 2 | Decode a ticket file that fails | [`D3_2_open_ticket_file.html`](labs/D3_2_open_ticket_file.html) |
 | 3.3 | Day 3 · Session 3 | Reject malformed lines with a reason | [`D3_3_reject_malformed_lines.html`](labs/D3_3_reject_malformed_lines.html) |
 | 3.4 | Day 3 · Session 4 | Find and fix two seeded defects | [`D3_4_ai_off_find.html`](labs/D3_4_ai_off_find.html) |
-| 4.1 | Day 4 · Session 1 | Find the notebook's hidden state | [`D4_1_run_notebook_out.html`](labs/D4_1_run_notebook_out.html) |
-| 4.2 | Day 4 · Session 2 | Give the notebook a command line | [`D4_2_move_supplied_notebook.html`](labs/D4_2_move_supplied_notebook.html) |
-| 4.3 | Day 4 · Session 3 | Pin the anomaly rule down with tests | [`D4_3_write_five_tests.html`](labs/D4_3_write_five_tests.html) |
-| 4.4 | Day 4 · Session 4 | Debug a third defect with the tutor | [`D4_4_get_hints_from.html`](labs/D4_4_get_hints_from.html) |
+| 4.1 | Day 4 · Session 1 | Build a work order and trace two objects | [`D4_1_build_work_order.html`](labs/D4_1_build_work_order.html) |
+| 4.2 | Day 4 · Session 2 | Protect a work order's state | [`D4_2_protect_work_order.html`](labs/D4_2_protect_work_order.html) |
+| 4.3 | Day 4 · Session 3 | Give urgent work orders their own deadline rule | [`D4_3_override_deadline.html`](labs/D4_3_override_deadline.html) |
+| 4.4 | Day 4 · Session 4 | Debug shared state in two work orders | [`D4_4_get_hints_from.html`](labs/D4_4_get_hints_from.html) |
 <!-- /academy:labs -->
 
 ## Capstone
 
-A command-line tool that loads, validates and reports on a new synthetic dataset, the utility's maintenance work orders, submitted as a public repository whose README shows the command and its report, then a ten-minute walkthrough with a change the assessor requests
-
-**Submission:** A link to a public repository that holds the tool, its tests and a README that shows the one command and the report it writes on the supplied work-order files, and that states what the tool does not check. The commit history is part of the evidence. Then a ten-minute live walkthrough: the participant runs the tool, makes a change the assessor requests and explains a traceback the assessor chooses; the questions are inside the ten minutes.
-
-**Rubric of the repository:** correctness on hidden tests 30, validation and errors 20, structure and types 20, reproducibility 15, README 15. The brief, the data and a sample of public tests are in `labs/capstone/`.
+Build a Python program that loads, validates and reports on the utility's maintenance work orders. Hand in a project folder with the program, tests and a README that shows how to run both. In the ten-minute walkthrough, run the program, explain a design choice, make a small change with a test and explain a traceback. [Capstone brief and starter files](labs/capstone/README.md)
 
 ## Prerequisites
 
@@ -94,10 +91,9 @@ A command-line tool that loads, validates and reports on a new synthetic dataset
 
 Each line is a capability; the examples are interchangeable.
 
-- **Python runtime and project manager:** CPython with uv, CPython with pip and venv
-- **Editor and notebook:** VSCodium or VS Code, JupyterLab, marimo
-- **Type checking and linting:** mypy, Pyright, Ruff
-- **Test runner:** pytest, unittest
+- **Python runtime:** CPython 3.11 or newer
+- **Editor:** VSCodium or VS Code, IDLE
+- **Test runner:** unittest
 - **Tracing and step debugging:** Python Tutor, pdb or the editor's debugger
 - **Hint-only tutor:** an open-weight model behind a tutor instruction, an approved assistant with a tutor instruction
 <!-- /academy:tools -->
@@ -116,6 +112,7 @@ Each line is a capability; the examples are interchangeable.
 ### Python: the language and its standard library
 
 - [The Python Tutorial](https://docs.python.org/3/tutorial/index.html)
+- [Classes (the Python Tutorial)](https://docs.python.org/3.11/tutorial/classes.html)
 - [Programming FAQ (names, objects, default values)](https://docs.python.org/3/faq/programming.html)
 - [Errors and Exceptions (the Python Tutorial)](https://docs.python.org/3/tutorial/errors.html)
 - [typing: support for type hints](https://docs.python.org/3/library/typing.html)
@@ -131,14 +128,10 @@ Each line is a capability; the examples are interchangeable.
 
 ### Tools (examples of each capability)
 
+- [unittest (standard-library tests)](https://docs.python.org/3.11/library/unittest.html)
 - [uv, a Python package and project manager](https://docs.astral.sh/uv/)
-- [mypy, a static type checker](https://mypy.readthedocs.io/en/stable/)
-- [Pyright, a static type checker](https://microsoft.github.io/pyright/)
-- [Ruff, a linter and formatter](https://docs.astral.sh/ruff/)
-- [pytest, a test runner](https://docs.pytest.org/en/stable/)
 - [Python Tutor, a step visualiser](https://pythontutor.com/)
 - [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/)
-- [marimo, a reactive notebook](https://marimo.io/)
 - [VSCodium, an editor](https://vscodium.com/)
 - [OpenRouter quickstart (one way to reach a free hosted model)](https://openrouter.ai/docs/quickstart)
 
@@ -154,6 +147,7 @@ Each line is a capability; the examples are interchangeable.
 - [Python downloads](https://www.python.org/downloads/)
 - [uv installation](https://docs.astral.sh/uv/getting-started/installation/)
 - [GitHub Codespaces development containers](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers)
+- [FN-102 Command Line, Git and Reproducible Projects](https://sdaiaacademy.github.io/fn-102/)
 <!-- /academy:sources -->
 
 ### National references

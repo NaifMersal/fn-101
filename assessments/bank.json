@@ -119,35 +119,6 @@
       "weight": 1
     },
     {
-      "id": "q-d1-checker-clean",
-      "type": "single",
-      "prompt": "A colleague runs the type checker on a new file of five functions without any hints. It reports no issues, and she concludes the file has no type errors. What is the sound conclusion?",
-      "options": [
-        "She is right: the checker reads all the code, hints or not",
-        "Nothing: without hints there were no promises to check",
-        "She is right, because strict mode is only for large projects",
-        "The checker failed silently and should be run again"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "By default the checker examines annotated functions; on code without hints a clean report carries no information, which is why strict mode refuses unannotated functions.",
-      "misconceptions": [
-        "Believes the checker infers every promise by itself",
-        "",
-        "Thinks strict mode is about project size, not about refusing unannotated functions",
-        "Blames the tool for doing what its default says"
-      ],
-      "lo": [
-        "LO3"
-      ],
-      "day": "day4",
-      "session": 2,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
       "id": "q-d1-none-zero",
       "type": "single",
       "prompt": "parse_value returns a float, or None for an empty cell. Which test should a caller use to skip only the empty cells of a file in which some meters really read 0.0?",
@@ -322,93 +293,6 @@
       "weight": 1
     },
     {
-      "id": "q-d2-generator-or-list",
-      "type": "single",
-      "prompt": "Which of these tasks on a readings file of 50 million rows needs the values in a list, not in a generator?",
-      "options": [
-        "The total consumption",
-        "The number of rows above 5 cubic metres",
-        "The highest single reading",
-        "The median reading"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "A median needs the values in order, so all of them must be held and sorted; the other three can be kept as one running number while the rows pass.",
-      "misconceptions": [
-        "A total needs one running sum",
-        "A count needs one running number",
-        "A maximum needs one running best value",
-        ""
-      ],
-      "lo": [
-        "LO3"
-      ],
-      "day": "day4",
-      "session": 4,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-d2-lazy-call",
-      "type": "single",
-      "prompt": "read_rows(path) is a generator function whose first line prints 'opening'. A script runs rows = read_rows('missing.csv') for a file that does not exist, and nothing else. What is printed?",
-      "options": [
-        "'opening', then a FileNotFoundError",
-        "Nothing: the body has not started yet",
-        "A FileNotFoundError, and nothing else",
-        "'opening', and nothing else"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "Calling a generator function only creates the generator; its body, including the print and the open, runs at the first request for a value.",
-      "misconceptions": [
-        "Treats the call as running the function",
-        "",
-        "Expects the open to be tried at the call",
-        "Expects the first line to run at the call"
-      ],
-      "lo": [
-        "LO3"
-      ],
-      "day": "day4",
-      "session": 4,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-d2-frozen",
-      "type": "single",
-      "prompt": "Ticket is a data class with frozen=True. A step of the pipeline runs ticket.status = 'closed' on a ticket it received. What happens, and what should the step do?",
-      "options": [
-        "The status changes for every holder of the ticket; nothing else is needed",
-        "The line is ignored without a message; the step should check the status afterwards",
-        "A FrozenInstanceError is raised; the step should build a new record with the changed field",
-        "A new ticket is created automatically and the old one is deleted"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "A frozen record refuses assignment; dataclasses.replace(ticket, status='closed') returns a new record and leaves the shared one as it was.",
-      "misconceptions": [
-        "Describes a mutable record, which frozen=True prevents",
-        "Assumes a refused change is silent",
-        "",
-        "Assumes the language replaces records by itself"
-      ],
-      "lo": [
-        "LO3"
-      ],
-      "day": "day4",
-      "session": 4,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
       "id": "q-d3-csv-text",
       "type": "single",
       "prompt": "A script reads a readings file with csv.DictReader and computes total = total + row[\"consumption_m3\"], with total starting at 0.0. What happens on the first row?",
@@ -458,7 +342,7 @@
         ""
       ],
       "lo": [
-        "LO6"
+        "LO3"
       ],
       "day": "day3",
       "session": 1,
@@ -641,209 +525,6 @@
       "weight": 1
     },
     {
-      "id": "q-d4-execution-counts",
-      "type": "single",
-      "prompt": "A colleague sends a saved notebook. Reading down the page, the numbers beside its five code cells are 1, 2, 6, 7 and 5. What does this tell you before you run anything?",
-      "options": [
-        "The last cell ran before the two above it last ran",
-        "The notebook has seven cells and two are hidden",
-        "The third cell took the longest of all to run",
-        "It was run top to bottom, and some cells twice"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "The numbers record the order of running in that kernel. 5 below 6 and 7 means the bottom cell ran earlier than the last runs of the two above it; the missing 3 and 4 are runs of cells that were run again or deleted.",
-      "misconceptions": [
-        "",
-        "Reads a gap in the counts as cells that exist and cannot be seen",
-        "Reads the count as a duration",
-        "Reads the counts as how often each cell ran, not as the order of the runs"
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": "day4",
-      "session": 1,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-d4-works-in-my-kernel",
-      "type": "single",
-      "prompt": "An analyst's notebook has produced the monthly figures for weeks. A colleague opens the same file, chooses 'restart and run all', and the third cell stops with NameError: name 'limits' is not defined. No cell on the page defines limits. What is the most likely history?",
-      "options": [
-        "The colleague's Python is an older version",
-        "The file was damaged when it was sent",
-        "A deleted cell defined limits in her kernel",
-        "limits is a setting of the analyst's install"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "Deleting a cell removes it from the page and not from the kernel's memory. The notebook kept working in the kernel that had run the cell, and in no other.",
-      "misconceptions": [
-        "A version difference does not make a name that is defined nowhere appear",
-        "A damaged file fails to open; it does not lose one definition cleanly",
-        "",
-        "Takes a name that lived in one kernel's memory for a property of the installation"
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": "day4",
-      "session": 1,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-d4-choose-home",
-      "type": "single",
-      "prompt": "Three programs at a utility need the same rule for deciding whether a meter reading is valid: the monthly report, a ticket tool, and a data-quality dashboard. Each currently has its own copy, and the copies have started to differ. Where should the rule live?",
-      "options": [
-        "In a notebook that all three teams open",
-        "In the script of the monthly report, since it was written there first",
-        "In each program, with a comment that says the copies must be kept the same",
-        "In a module that the three programs import, with its tests beside it"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Code that more than one program needs belongs in an importable module: one definition, one set of tests, and every caller gets the same rule.",
-      "misconceptions": [
-        "A notebook is for looking at a question; other programs cannot rely on its cells",
-        "A script runs a job; importing a rule from it would run the job too, or tie two tools to one report",
-        "Leaves the cause in place: copies kept in step by a comment are the copies that already differ",
-        ""
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": "day4",
-      "session": 1,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-d4-exit-code",
-      "type": "single",
-      "prompt": "A scheduled job runs a reporting tool every night and mails the report if the tool succeeded. One night the input file was missing; the tool printed 'no such file', wrote nothing, and the job mailed last night's report again as if it were new. What was missing in the tool?",
-      "options": [
-        "A clearer error message for the operator",
-        "A try around the whole program",
-        "A non-zero exit code on failure",
-        "A log file that records each run"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "A schedule cannot read messages; it reads the exit code. Zero means 'use the output'. A tool that fails must say so with a non-zero code.",
-      "misconceptions": [
-        "The message was already clear; the job does not read messages",
-        "Catching everything would hide the failure even more thoroughly",
-        "",
-        "A log helps a person afterwards; the job still cannot tell that the run failed"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day4",
-      "session": 2,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-d4-same-bytes",
-      "type": "single",
-      "prompt": "A command-line tool builds a district report from a month of readings. Run twice on the same files, it writes two reports whose districts appear in a different order. The numbers are the same. Why does this still need repair, and how?",
-      "options": [
-        "No repair: the numbers are the same",
-        "The reports should be compared by eye",
-        "Run the tool only once per month",
-        "Write the districts in sorted order"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "If the same input can give different bytes, a difference between two reports says nothing. A fixed order makes 'same input, same output' a property that can be checked by a program.",
-      "misconceptions": [
-        "Gives up the cheapest check there is: comparing two files",
-        "Replaces a check a program can do in a moment by one a person will stop doing",
-        "Avoids the comparison instead of making it possible",
-        ""
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day4",
-      "session": 2,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-d4-log-not-print",
-      "type": "single",
-      "prompt": "A tool writes its report to a file and also prints progress lines such as 'loading', 'validating' and each rejected customer's ticket text. It will soon run unattended, and its output will be kept. Which change is the sound one?",
-      "options": [
-        "Log with levels: counts and file names, no customer text",
-        "Leave the prints, since nobody will read them",
-        "Remove every message so the tool is always silent",
-        "Print the messages into the report file as well"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "A log with levels can be turned up or down and keeps the result separate from the commentary. What is logged is kept and copied, so it must not hold personal data.",
-      "misconceptions": [
-        "",
-        "Output that is kept is read some day, by someone, and this output holds customers' words",
-        "A tool that says nothing when an input is missing cannot be operated",
-        "Mixes commentary into the result, and makes two runs differ"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day4",
-      "session": 2,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-d4-boundary-test",
-      "type": "single",
-      "prompt": "A discount rule says: orders of more than 100 riyals get free delivery. The tests check an order of 30 (no free delivery) and one of 500 (free delivery), and pass. A change turns 'more than' into 'at least'. What happens, and which test was missing?",
-      "options": [
-        "The tests fail, since the rule changed",
-        "The tests still pass; a test for an order of exactly 100 was missing",
-        "The tests still pass; a test for an order of 0 was missing",
-        "The tests still pass; more tests in the middle, such as 50 and 60, were missing"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "The two rules give different answers at one value only, exactly 100. Examples far from the boundary cannot tell them apart.",
-      "misconceptions": [
-        "Assumes any change to the code is noticed by the tests that exist",
-        "",
-        "Zero is an edge of the input, and both rules still agree there",
-        "More examples where the rules agree add nothing"
-      ],
-      "lo": [
-        "LO5"
-      ],
-      "day": "day4",
-      "session": 3,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
       "id": "q-d4-passing-proves",
       "type": "single",
       "prompt": "A function has twelve tests, and all pass. A colleague concludes: 'The function is correct.' Which statement is the accurate one?",
@@ -867,7 +548,7 @@
         "LO5"
       ],
       "day": "day4",
-      "session": 3,
+      "session": 4,
       "level": "apply",
       "pool": "practice",
       "weight": 1
@@ -984,93 +665,6 @@
       ],
       "day": "day3",
       "session": 1,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-x-home-explore",
-      "type": "single",
-      "prompt": "A metering analyst receives a file format she has never seen and wants to find out, today, which of its forty columns are filled and what the values look like. She does not know yet whether she will ever do it again. Which home fits the task?",
-      "options": [
-        "A module with one function per column, and tests",
-        "A script with arguments for the file and the columns",
-        "A notebook: she is looking, one step at a time",
-        "A package with a command-line entry point"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "The steps are unknown and each result decides the next step: that is exploration, a notebook's strength. If the job repeats, what survives moves into a script.",
-      "misconceptions": [
-        "Builds shared, tested code for a question nobody has asked twice",
-        "Fixes the steps before they are known",
-        "",
-        "The most machinery of the four, for a task that may never recur"
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": "day4",
-      "session": 1,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-x-home-notebook-in-production",
-      "type": "single",
-      "prompt": "A team's weekly figures come from a notebook that one analyst runs by hand. Twice this quarter the figures were wrong because a cell had been skipped. The steps have not changed for months. What is the sound next move?",
-      "options": [
-        "Add a note at the top: run all cells in order",
-        "Have a second analyst run it and compare",
-        "Restart and run all before every weekly run",
-        "Move the steps into a module and a script"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Steps that are stable and repeated belong in a script on top of a module: every run starts empty and runs everything, in one order.",
-      "misconceptions": [
-        "Relies on the habit that already failed twice",
-        "Doubles the manual work and keeps the cause",
-        "Keeps the steps in a notebook run by hand, so a person still has to remember the habit",
-        ""
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": "day4",
-      "session": 1,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "q-x-cli-argument-default",
-      "type": "single",
-      "prompt": "A reporting tool has the threshold 3.0 written inside a function. Analysts sometimes need 2.5, and each time someone edits the file, runs it, and forgets to change it back. What should the tool offer?",
-      "options": [
-        "An argument --factor with 3.0 as its default, shown by --help",
-        "A second copy of the tool with 2.5 in it",
-        "A question that the tool asks on every run, waiting for an answer",
-        "A comment beside the number that says: remember to change it back"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "A setting that changes between runs is an argument with a default: the usual run needs nothing extra, the unusual one is visible in the command, and no file is edited.",
-      "misconceptions": [
-        "",
-        "Two copies drift apart, and the next threshold needs a third",
-        "A tool that waits for an answer cannot run on a schedule",
-        "Leaves the editing of code as the way to use the tool"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day4",
-      "session": 2,
       "level": "apply",
       "pool": "practice",
       "weight": 1
@@ -1256,31 +850,361 @@
       "weight": 1
     },
     {
-      "id": "q-uv-locked-workspace",
+      "id": "q-oop-owner-01",
       "type": "single",
-      "prompt": "A classmate needs the package versions already recorded by the course. Which command should they run from the workspace?",
+      "prompt": "Two independently constructed orders are assigned to a and b. a.opened is May 2 and b.opened is May 4. What does a.opened return after closing b?",
       "options": [
-        "uv pip install jupyterlab",
-        "python --version",
-        "uv sync --locked",
-        "uv venv"
+        "May 4, the last date passed to the constructor",
+        "May 2, the date stored on a",
+        "The closing date of b",
+        "None, as a is still open"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Each object stores its own opening date and closing one object leaves the others alone.",
+      "misconceptions": [
+        "Treats constructor arguments as shared across instances",
+        "",
+        "Confuses the update of another instance with the opening field",
+        "Confuses the optional closing date with the opening date"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "class-and-instance",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-oop-self-02",
+      "type": "single",
+      "prompt": "A technician calls west.close(day). Python enters WorkOrder.close. Which value does self refer to?",
+      "options": [
+        "The date passed in as day",
+        "The WorkOrder class object",
+        "The last WorkOrder that was created",
+        "The object currently named by west"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A bound method receives the object through which it was called.",
+      "misconceptions": [
+        "Mistakes the explicit argument for the receiver",
+        "Treats the class itself as the method receiver",
+        "Assumes the most recent construction selects the receiver",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "methods-on-records",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-oop-alias-03",
+      "type": "single",
+      "prompt": "An open order is stored in first. A trainee sets backup = first and then calls first.close(today). Which state is visible through backup?",
+      "options": [
+        "The same closed order",
+        "A separate order that stays open",
+        "An empty reference to the closed order",
+        "A separate order that also closes"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Assignment creates a second name for the same object. Both names see its new state.",
+      "misconceptions": [
+        "",
+        "Treats assignment as copying the object",
+        "Assumes mutation removes aliases",
+        "Assumes one method changes two separate copies"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "alias-or-new-order",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-oop-composition-01",
+      "type": "single",
+      "prompt": "A single Crew is assigned to two orders. Each order has its own closing date. Where should the crew's district be stored?",
+      "options": [
+        "In each order's closing field",
+        "In a field on the WorkOrder class",
+        "In the Crew object",
+        "In an argument passed to close"
       ],
       "correct": [
         2
       ],
-      "explanation": "A locked sync creates or updates the environment from the course lockfile.",
+      "explanation": "The district belongs to the shared crew. Each order keeps its reference to the crew and owns its closing date.",
       "misconceptions": [
-        "Installs one package without using the project lock",
-        "Checks the runtime version without installing packages",
+        "Confuses order state with crew details",
+        "Assumes all orders have the same district",
         "",
-        "Creates an environment without syncing the locked dependencies"
+        "Treats a temporary call argument as the owner of crew information"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "order-has-crew",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-oop-state-02",
+      "type": "single",
+      "prompt": "A work order closed on May 6. A second close request is rejected before assignment. Which value is exposed by closed_on after the rejection?",
+      "options": [
+        "The date in the second request",
+        "May 6",
+        "None",
+        "The opening date"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The guard raises without changing the stored date, so the first successful close is still recorded.",
+      "misconceptions": [
+        "Assumes a rejected write replaces existing state",
+        "",
+        "Assumes an exception rolls back earlier successful calls",
+        "Assumes the method repairs a rejected close by changing the date"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "invalid-change-keeps-state",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-oop-record-03",
+      "type": "single",
+      "prompt": "Crew is a frozen data class with fields name and district. Two separately constructed crews get the same values. What does a == b check by default?",
+      "options": [
+        "Whether the field values match",
+        "Whether the two names are spelled the same",
+        "Whether both calls happened in the same scope",
+        "Whether the references point to one object"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The generated equality method compares the fields of two instances of the same data class.",
+      "misconceptions": [
+        "",
+        "Confuses names in code with fields on the record",
+        "Treats lexical scope as part of equality",
+        "Confuses equality with identity"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "dataclass-basics",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-oop-super-01",
+      "type": "single",
+      "prompt": "Base order construction stores order_id and opened. An emergency subclass adds contact. Which initializer keeps all three fields available with one copy of the shared initialization?",
+      "options": [
+        "Assign contact and rely on later method calls to create the other fields",
+        "Assign order_id and contact in the subclass only",
+        "Call super with order_id and opened, then assign contact",
+        "Call super with contact and leave order_id as a local name"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The parent initializer stores the common fields on the same instance. The subclass then stores its extra field.",
+      "misconceptions": [
+        "Assumes an override of the initializer keeps the parent initializer running",
+        "Drops fields the shared behavior relies on",
+        "",
+        "Assumes the parent expects the extra subclass field"
       ],
       "lo": [
         "LO6"
       ],
       "day": "day4",
-      "session": 1,
-      "slide": "uv-commands-in-context",
+      "session": 3,
+      "slide": "super-initializes-the-parent",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-oop-contract-02",
+      "type": "single",
+      "prompt": "A routine subtracts each order's opening date from its due_on result. Which implementation can replace a standard order's deadline rule and still work with that routine?",
+      "options": [
+        "One that prints the new date and returns None",
+        "One that returns the formatted date as text",
+        "One that stores the date and returns the order",
+        "One that returns the computed date"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Both implementations return a date. The caller can still subtract the opening date from the result.",
+      "misconceptions": [
+        "Treats printing as returning a usable value",
+        "Assumes text and a date support the same operations",
+        "Changes the return type to the object itself",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "override-keeps-the-contract",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-oop-dispatch-03",
+      "type": "single",
+      "prompt": "A report stores standard and emergency orders in a variable annotated list[WorkOrder]. In the loop the current order is an EmergencyWorkOrder. Which deadline rule runs when the report calls order.due_on()?",
+      "options": [
+        "The emergency rule",
+        "The standard rule from the type annotation",
+        "The rule used for the first element of the list",
+        "Both rules and the report takes the first result"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Method selection uses the current object's actual class. The annotation describes the shared interface of the list's values.",
+      "misconceptions": [
+        "",
+        "Treats a type hint as runtime method selection",
+        "Treats dispatch as decided once per loop",
+        "Assumes calling an override also calls the parent method"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "one-call-two-implementations",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-oop-regression-01",
+      "type": "single",
+      "prompt": "A test for a reported issue passes immediately on the defective program. What should the developer do before changing the code?",
+      "options": [
+        "Run it on the repaired program and archive the result",
+        "Revise the test until it exposes the observed defect",
+        "Treat the passing test as evidence the report was mistaken",
+        "Increase the input size without recreating the reported behavior"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "To guard against recurrence, the test must first exercise the behavior that is wrong and assert what should happen.",
+      "misconceptions": [
+        "Skips proving the test can detect the defect",
+        "",
+        "Dismisses a reproducible symptom on the strength of an unrelated test",
+        "Treats larger inputs as a substitute for a diagnostic example"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "write-test-that-fails-first",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-oop-regression-02",
+      "type": "single",
+      "prompt": "close is required to reject an invalid date and leave the order open. The test already checks that the error was raised. Which extra assertion verifies the state requirement?",
+      "options": [
+        "Assert the error message contains the order ID",
+        "Assert the invalid date is earlier than opened",
+        "Assert a newly created order is open",
+        "Assert the same order's closed_on is None"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Checking the same instance after the failure detects a method that makes a change and then raises.",
+      "misconceptions": [
+        "Checks diagnostic text rather than the order's state",
+        "Checks the test data rather than what happened",
+        "Checks the initial state of a different object",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "test-invalid-change",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "q-oop-regression-03",
+      "type": "single",
+      "prompt": "Two instances return equal lists of pending inspections after adding one item through the first instance. Which experiment can show the lists are shared?",
+      "options": [
+        "Compare the two lists with ==",
+        "Print both instances' identifiers",
+        "Compare the two lists with is",
+        "Count the items in the first list"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The identity test answers whether both attributes point to the very same list.",
+      "misconceptions": [
+        "Confuses equal contents with identity",
+        "Checks the identities of the owners instead of the lists",
+        "",
+        "Measures only one list and cannot distinguish sharing"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "class-state-can-be-shared",
       "level": "apply",
       "pool": "practice",
       "weight": 1

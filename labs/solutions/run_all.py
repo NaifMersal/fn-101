@@ -4,9 +4,9 @@
 # ///
 """Run the reference solution of every lab, or of the labs named.
 
-    uv run labs/solutions/run_all.py            # all sixteen
-    uv run labs/solutions/run_all.py 2.1 3.4    # these two
-    uv run labs/solutions/run_all.py --keep     # leave the workspace behind and say where it is
+    python labs/solutions/run_all.py            # all sixteen
+    python labs/solutions/run_all.py 2.1 3.4    # these two
+    python labs/solutions/run_all.py --keep     # leave the workspace behind and say where it is
 
 For each lab: build a fresh workspace in a temporary folder, lay the reference files of
 labs/solutions/<lab>/ over the lab's starting folder, run the scripts the lab asks the
@@ -32,9 +32,7 @@ import labtool  # noqa: E402
 RUNS: dict[str, list[list[str]]] = {
     "3.2": [["python", "decode.py"]],
     "3.3": [["python", "intake.py"]],
-    "4.2": [["python", "-m", "miqyas", "report", "--readings", "data/readings_2026_09.csv",
-             "--meters", "data/meters.csv", "--out", "out/report.md"]],
-    "4.4": [["python", "../tutor.py", "--recorded"], ["python", "../tutor.py", "--recorded"]],
+    "4.4": [["python", "work_order.py"], ["python", "-m", "unittest", "test_regression.py"]],
 }
 
 
@@ -57,17 +55,15 @@ def main() -> int:
         overlay = HERE / lab
         if overlay.is_dir():
             shutil.copytree(overlay, folder, dirs_exist_ok=True)
-        if lab in labtool.SEEDED or lab == "4.2":      # the reference answer is the sound package
+        if lab in labtool.SEEDED:      # the reference answer is the sound package
             labtool.package(folder)
         print(f"--- lab {lab}")
-        launcher = ["uv", "run", "--locked", "--python", sys.executable] if lab.startswith("4.") else []
-        python = ["python"] if launcher else [sys.executable]
         runs_ok = True
         for command in RUNS.get(lab, []):
-            status, output = sh([*launcher, *python, *command[1:]], folder)
+            status, output = sh([sys.executable, *command[1:]], folder)
             print("\n".join("    " + line for line in output.splitlines()[-8:]))
             runs_ok &= status == 0
-        status, output = sh([*launcher, *python, "lab.py", "check", lab], root)
+        status, output = sh([sys.executable, "lab.py", "check", lab], root)
         print(output)
         passed += runs_ok and status == 0
     if "--keep" in sys.argv:

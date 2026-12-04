@@ -20,7 +20,7 @@ Replace `python` with `py` or `python3` if you used one of those above. Open the
 
 ## Use the preconfigured fallback
 
-If you cannot install Python locally, open the FN-101 repository on GitHub and choose **Code → Codespaces → Create codespace** when Codespaces is available to you. Open a terminal in the browser editor and run `python labs/prework/readiness.py`. The course dev container prepares Python, the workspace, and the later notebook and test tools. Open `manahil-labs` in the file tree and follow the same exercises as the local installation. If your account or network blocks Codespaces, send the trainer the failed command and its last error line and use a prepared Academy workstation.
+If you cannot install Python locally, open the FN-101 repository on GitHub and choose **Code → Codespaces → Create codespace** when Codespaces is available to you. Open a terminal in the browser editor and run `python labs/prework/readiness.py`. The course dev container prepares Python and the workspace. Open `manahil-labs` in the file tree and follow the same exercises as the local installation. If your account or network blocks Codespaces, send the trainer the failed command and its last error line and use a prepared Academy workstation.
 
 ## Optional practice
 
@@ -33,4 +33,4 @@ Start with the values sheet before Day 1. Conditions and loops are taught on Day
 
 Predict what a snippet prints, then save it in a file and run it with your Python command. When the result differs, mark the first line where your prediction changed. Work without an assistant on the pre-work.
 
-Install project tools when you meet them on [Day 4](../README.md#day-4-project-tools).
+Use this same interpreter for all four days and for the capstone.

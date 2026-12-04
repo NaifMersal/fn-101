@@ -3,14 +3,14 @@
   "engine": "1",
   "id": "fn-101",
   "code": "FN-101",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "Python for Data and AI Work",
     "ar": "بايثون لأعمال البيانات والذكاء الاصطناعي"
   },
   "tagline": "Solve a problem by hand, turn it into Python, and build a data tool you can run and explain",
-  "description": "Start with an algorithm and a short Python script. Learn to trace code, process synthetic water-utility records, validate files and produce a reproducible report. Explore the same data in a notebook, then turn the analysis into a tested command-line tool.",
+  "description": "Start with an algorithm and a short Python script. Learn to trace code, process and validate synthetic water-utility records, model work orders with classes, and test a Python program you can run and explain.",
   "track": "foundations",
   "level": 100,
   "badge": {
@@ -33,15 +33,15 @@
     },
     {
       "id": "LO2",
-      "text": "Distinguish when a notebook, a script or an importable module is the right home for a piece of code, given four tasks described by the utility's analysts",
+      "text": "Explain how classes, objects, instance fields, methods and composition model a work order, given an unseen example with two orders and a shared crew",
       "level": "Awareness",
-      "evidence": "a choice and a one-line reason per task, matching the reference on three of four"
+      "evidence": "a trace of the two objects before and after a method call, plus an explanation of which object owns each field"
     },
     {
       "id": "LO3",
       "text": "Implement typed functions that load, validate and aggregate records with lists, dictionaries, sets and comprehensions, given a month of meter readings with missing, duplicated and out-of-range values",
       "level": "Applied",
-      "evidence": "a module that passes the provided tests and a type checker with no errors"
+      "evidence": "a module that passes the provided tests and explains the types of its inputs and outputs"
     },
     {
       "id": "LO4",
@@ -51,20 +51,20 @@
     },
     {
       "id": "LO5",
-      "text": "Use a repeatable debugging method: reproduce, shrink the input, form a hypothesis, test it, fix, and add a regression check, given three seeded defects in the course codebase, with AI assistance off",
+      "text": "Use a repeatable debugging method: reproduce, shrink the input, form a hypothesis, test it, fix, and add a regression check, on three seeded defects, with the first attempt made independently",
       "level": "Applied",
       "evidence": "a debugging log per defect and a passing regression test for each"
     },
     {
       "id": "LO6",
-      "text": "Prepare a command-line tool from an exploratory notebook, with an entry point, arguments and a written report, given the utility's analysis notebook and raw files",
+      "text": "Implement a small class hierarchy with a shared method contract, given standard and emergency work orders with different deadline rules",
       "level": "Applied",
-      "evidence": "a script that rebuilds the same report from raw files with one command on two runs"
+      "evidence": "a passing mixed-order report, with an explanation of what is inherited, what is overridden and how the same call selects the right behavior"
     }
   ],
   "case_study": {
     "name": "Manahil Water Services",
-    "summary": "Manahil Water Services is a fictional regional water utility with 600 meters in six districts. Learners start with simple readings, then work with synthetic CSV readings and bilingual service tickets in JSON Lines. The labs grow into Miqyas, a command-line tool that validates readings, flags anomalies and writes a report."
+    "summary": "Manahil Water Services is a fictional regional water utility with 600 meters in six districts. Learners work with synthetic CSV readings, bilingual service tickets in JSON Lines and maintenance work orders. They trace and test code, report invalid records, and model work orders and their deadlines."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -570,167 +570,167 @@
     {
       "id": "day4",
       "kind": "day",
-      "title": "Writing reliable Python",
+      "title": "Object-oriented programming",
       "deck": "slides/day4.html",
       "sessions": [
         {
-          "title": "Environments and reproducible notebooks",
+          "title": "Classes, objects and state",
           "outcomes": [
-            "Explain what a project environment isolates and how uv recreates it",
-            "Recognise a notebook's execution order and stale kernel state",
-            "Choose a notebook, a script or a module and explain the choice"
+            "Distinguish a class from two objects created from it",
+            "Trace which object's fields a method reads or changes",
+            "Write a constructor and methods for a small record"
           ],
           "lo": [
+            "LO1",
             "LO2"
           ],
           "lab": {
             "id": "4.1",
-            "title": "Find the notebook's hidden state",
-            "summary": "Run a notebook out of order, find the hidden-state bug, then restart and run all; then choose a home for four tasks.",
+            "title": "Build a work order and trace two objects",
+            "summary": "Build a class and predict which fields change when one of two work orders is closed.",
             "minutes": 25,
-            "href": "D4_1_run_notebook_out.html",
+            "href": "D4_1_build_work_order.html",
             "steps": [
               {
-                "text": "Open the notebook in the course environment",
-                "minutes": 4
+                "text": "Trace two work orders by hand",
+                "minutes": 5
               },
               {
-                "text": "Restart and run all; find the missing name",
-                "minutes": 7
+                "text": "Write the constructor and close method",
+                "minutes": 8
               },
               {
-                "text": "Find the stale number and give factor one home",
-                "minutes": 7
+                "text": "Add a method that reads state",
+                "minutes": 5
               },
               {
-                "text": "Choose a home for four tasks; run the check",
+                "text": "Run the checks and explain the two objects",
                 "minutes": 7
               }
             ],
-            "stretch": "Run the notebook from the terminal with one command and compare the count with the saved one"
+            "stretch": "Predict what changes if a third name refers to the first order, then run your example."
           },
-          "summary": "Use a project environment, understand its kernel, and rerun a notebook from a clean state."
+          "summary": "Build a class and predict which fields change when one of two work orders is closed."
         },
         {
-          "title": "Scripts, modules and an entry point",
+          "title": "Encapsulation and composition",
           "outcomes": [
-            "Explain what runs when a file is imported and when it is run, and what an entry point is for",
-            "Write a command line with required arguments, a default and a useful exit code",
-            "Produce a report that is byte for byte the same on two runs over the same files",
-            "Use type hints to describe the arguments and results of reusable functions"
+            "Put a rule in the method that is responsible for changing the state",
+            "Use a Crew object inside a WorkOrder",
+            "Compare a plain class with a data class for simple records"
           ],
           "lo": [
-            "LO6",
-            "LO3"
+            "LO2",
+            "LO4"
           ],
           "lab": {
             "id": "4.2",
-            "title": "Give the notebook a command line",
-            "summary": "Move the supplied notebook logic into a module with a command-line entry point.",
+            "title": "Protect a work order's state",
+            "summary": "Compose a work order with a crew and reject invalid state changes.",
             "minutes": 25,
-            "href": "D4_2_move_supplied_notebook.html",
+            "href": "D4_2_protect_work_order.html",
             "steps": [
               {
-                "text": "Match the notebook's cells to the package's functions",
-                "minutes": 4
+                "text": "Trace the crew and the order",
+                "minutes": 5
               },
               {
-                "text": "Add the three arguments and the entry point",
-                "minutes": 6
-              },
-              {
-                "text": "Write main: the cells' order as calls, with logging",
+                "text": "Reject invalid close requests",
                 "minutes": 9
               },
               {
-                "text": "Run twice, compare the bytes, run the check",
+                "text": "Expose the closing date as a property",
+                "minutes": 5
+              },
+              {
+                "text": "Test both valid and rejected changes",
                 "minutes": 6
               }
             ],
-            "stretch": "Add an argument that also writes every rejected row, with its reason, to a CSV file"
+            "stretch": "Write a test showing that two orders can share one crew and still be closed independently."
           },
-          "summary": "From cells to a tool: an entry point, arguments, exit codes, logging, the same report on every run"
+          "summary": "Compose a work order with a crew and reject invalid state changes."
         },
         {
-          "title": "Tests as a safety net",
+          "title": "Inheritance and polymorphism",
           "outcomes": [
-            "Write a test as an arranged input, one call and an asserted result",
-            "Choose examples at the boundary, for empty input and for each argument of a rule",
-            "Judge a set of tests by the wrong versions of the code it would catch"
-          ],
-          "lo": [
-            "LO5"
-          ],
-          "lab": {
-            "id": "4.3",
-            "title": "Pin the anomaly rule down with tests",
-            "summary": "Write five tests for the anomaly rule, including empty and boundary inputs.",
-            "minutes": 25,
-            "href": "D4_3_write_five_tests.html",
-            "steps": [
-              {
-                "text": "Read the rule's docstring and the one supplied test",
-                "minutes": 3
-              },
-              {
-                "text": "Write a test for the boundary and one for no history",
-                "minutes": 8
-              },
-              {
-                "text": "Write three more: the median and the factor",
-                "minutes": 8
-              },
-              {
-                "text": "Run the check against four wrong versions",
-                "minutes": 6
-              }
-            ],
-            "stretch": "Rewrite your examples as one table with pytest's parametrize, one row per case"
-          },
-          "summary": "A test is an example with a verdict: boundaries, empty input, and what passing proves"
-        },
-        {
-          "title": "Typed records, streaming and debugging",
-          "outcomes": [
-            "Read a type hint and a data class field",
-            "Trace how a generator yields records one at a time",
-            "Diagnose a shared-state bug and explain the fix with a regression test"
+            "Explain what a subclass inherits and what it overrides",
+            "Use super to initialize the shared fields",
+            "Trace the same method call on two types and justify using a subclass"
           ],
           "lo": [
             "LO1",
-            "LO3",
+            "LO6"
+          ],
+          "lab": {
+            "id": "4.3",
+            "title": "Give urgent work orders their own deadline rule",
+            "summary": "Implement an emergency work order and process both types through one report loop.",
+            "minutes": 25,
+            "href": "D4_3_override_deadline.html",
+            "steps": [
+              {
+                "text": "Trace the two deadline rules",
+                "minutes": 5
+              },
+              {
+                "text": "Initialize the subclass through super",
+                "minutes": 6
+              },
+              {
+                "text": "Override the deadline and write the report loop",
+                "minutes": 8
+              },
+              {
+                "text": "Check both rules and explain the design",
+                "minutes": 6
+              }
+            ],
+            "stretch": "Write another object with due_on and try it in the loop. Explain what the loop needs from every item."
+          },
+          "summary": "Implement an emergency work order and process both types through one report loop."
+        },
+        {
+          "title": "Testing and debugging objects",
+          "outcomes": [
+            "Write a regression test that distinguishes two instances",
+            "Debug a state-sharing defect with a minimal example",
+            "Explain why the fix works and what the regression test proves"
+          ],
+          "lo": [
+            "LO2",
             "LO5"
           ],
           "lab": {
             "id": "4.4",
-            "title": "Debug a third defect with the tutor",
-            "summary": "Get hints from the course tutor on a new defect, then explain the fix in your own words.",
+            "title": "Debug shared state in two work orders",
+            "summary": "Trace a state-sharing defect, fix it and prove the fix with a regression test.",
             "minutes": 25,
             "href": "D4_4_get_hints_from.html",
             "steps": [
               {
-                "text": "Reproduce and shrink on your own, in the log",
+                "text": "Reproduce and shrink on your own",
                 "minutes": 6
               },
               {
-                "text": "Ask the tutor for one hint at a time",
-                "minutes": 6
+                "text": "Try a hint and test the hypothesis",
+                "minutes": 5
               },
               {
-                "text": "Fix the line and write the regression test",
-                "minutes": 6
+                "text": "Write the regression test and fix the defect",
+                "minutes": 8
               },
               {
-                "text": "Close the tutor; explain the fix in words",
-                "minutes": 7
+                "text": "Explain the fix without the assistant",
+                "minutes": 6
               }
             ],
-            "stretch": "Ask the hosted tutor for the corrected code outright and note in the log what it does"
+            "stretch": "Test that two updates recorded on the same order stay in the order they were added."
           },
-          "summary": "Use types, data classes and generators to reason about code, then explain a regression fix."
+          "summary": "Trace a state-sharing defect, fix it and prove the fix with a regression test."
         }
       ],
-      "subtitle": "Virtual environments, notebooks, reusable programs, types and tests"
+      "subtitle": "Objects and state, encapsulation and composition, inheritance and polymorphism, tests and debugging"
     },
     {
       "id": "capstone",
@@ -740,8 +740,8 @@
     }
   ],
   "capstone": {
-    "summary": "A command-line tool that loads, validates and reports on a new synthetic dataset, the utility's maintenance work orders, submitted as a public repository whose README shows the command and its report, then a ten-minute walkthrough with a change the assessor requests",
-    "submission": "A link to a public repository that holds the tool, its tests and a README that shows the one command and the report it writes on the supplied work-order files, and that states what the tool does not check. The commit history is part of the evidence. Then a ten-minute live walkthrough: the participant runs the tool, makes a change the assessor requests and explains a traceback the assessor chooses; the questions are inside the ten minutes.",
+    "summary": "A Python program that loads, validates and reports on the utility's maintenance work orders, with tests and a live walkthrough",
+    "submission": "A project folder with the Python program, tests and a README showing how to run both, the resulting report and the rules covered. A supplied entry point parses the arguments. In a ten-minute walkthrough the participant runs the program, explains a design decision, makes a small change with a test, and explains a traceback.",
     "talk_minutes": 10,
     "rubric": [
       {
@@ -753,11 +753,11 @@
         "weight": 20
       },
       {
-        "criterion": "Structure and types",
+        "criterion": "Program design and types",
         "weight": 20
       },
       {
-        "criterion": "Reproducibility",
+        "criterion": "Repeatable results",
         "weight": 15
       },
       {
@@ -772,32 +772,21 @@
   },
   "tools": [
     {
-      "slot": "Python runtime and project manager",
+      "slot": "Python runtime",
       "examples": [
-        "CPython with uv",
-        "CPython with pip and venv"
+        "CPython 3.11 or newer"
       ]
     },
     {
-      "slot": "Editor and notebook",
+      "slot": "Editor",
       "examples": [
         "VSCodium or VS Code",
-        "JupyterLab",
-        "marimo"
-      ]
-    },
-    {
-      "slot": "Type checking and linting",
-      "examples": [
-        "mypy",
-        "Pyright",
-        "Ruff"
+        "IDLE"
       ]
     },
     {
       "slot": "Test runner",
       "examples": [
-        "pytest",
         "unittest"
       ]
     },
@@ -848,6 +837,10 @@
         {
           "title": "The Python Tutorial",
           "url": "https://docs.python.org/3/tutorial/index.html"
+        },
+        {
+          "title": "Classes (the Python Tutorial)",
+          "url": "https://docs.python.org/3.11/tutorial/classes.html"
         },
         {
           "title": "Programming FAQ (names, objects, default values)",
@@ -903,24 +896,12 @@
       "group": "Tools (examples of each capability)",
       "items": [
         {
+          "title": "unittest (standard-library tests)",
+          "url": "https://docs.python.org/3.11/library/unittest.html"
+        },
+        {
           "title": "uv, a Python package and project manager",
           "url": "https://docs.astral.sh/uv/"
-        },
-        {
-          "title": "mypy, a static type checker",
-          "url": "https://mypy.readthedocs.io/en/stable/"
-        },
-        {
-          "title": "Pyright, a static type checker",
-          "url": "https://microsoft.github.io/pyright/"
-        },
-        {
-          "title": "Ruff, a linter and formatter",
-          "url": "https://docs.astral.sh/ruff/"
-        },
-        {
-          "title": "pytest, a test runner",
-          "url": "https://docs.pytest.org/en/stable/"
         },
         {
           "title": "Python Tutor, a step visualiser",
@@ -929,10 +910,6 @@
         {
           "title": "JupyterLab",
           "url": "https://jupyterlab.readthedocs.io/en/stable/"
-        },
-        {
-          "title": "marimo, a reactive notebook",
-          "url": "https://marimo.io/"
         },
         {
           "title": "VSCodium, an editor",
@@ -979,6 +956,10 @@
         {
           "title": "GitHub Codespaces development containers",
           "url": "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers"
+        },
+        {
+          "title": "FN-102 Command Line, Git and Reproducible Projects",
+          "url": "https://sdaiaacademy.github.io/fn-102/"
         }
       ]
     }

@@ -117,14 +117,14 @@ def log_complete(r: C.Report, folder: Path, defects: list[str]) -> None:
                f"debug_log.md, {name}: nothing (or too little) under {', '.join(empty)}")
 
 
-def fails_on(folder: Path, test_file: str, defects: list[str], *, unittest: bool = False) -> bool:
+def fails_on(folder: Path, test_file: str, defects: list[str]) -> bool:
     """Do the participant's tests pass on the sound package and fail when it carries these defects?"""
     with tempfile.TemporaryDirectory() as tmp:
         shutil.copy(folder / test_file, Path(tmp) / test_file)
         if (folder / "data").is_dir():
             shutil.copytree(folder / "data", Path(tmp) / "data")
         labtool.package(Path(tmp))
-        command = ("-m", "unittest", test_file) if unittest else ("-m", "pytest", "-q", "-p", "no:cacheprovider", test_file)
+        command = ("-m", "unittest", test_file)
         sound, _ = C.py(Path(tmp), *command)
         labtool.package(Path(tmp), defects)
         seeded, _ = C.py(Path(tmp), *command)
@@ -157,9 +157,9 @@ def check_3_4(folder: Path, r: C.Report) -> None:
         return
     status, output = C.py(folder, "-m", "unittest", "test_regression.py")
     r.need(status == 0, "the regression tests pass on your fixed package", C.last(output))
-    r.need(fails_on(folder, "test_regression.py", ["D1", "D1b"], unittest=True), "a regression test fails when defect A is put back",
+    r.need(fails_on(folder, "test_regression.py", ["D1", "D1b"]), "a regression test fails when defect A is put back",
            "no test fails when defect A is put back: the test does not guard against it")
-    r.need(fails_on(folder, "test_regression.py", ["D2"], unittest=True), "a regression test fails when defect B is put back",
+    r.need(fails_on(folder, "test_regression.py", ["D2"]), "a regression test fails when defect B is put back",
            "no test fails when defect B is put back: the test does not guard against it")
     numbers = month_numbers(r, folder)
     if numbers:

@@ -1,6 +1,5 @@
 [
-  "Start from the symptom. Six districts show the same number, and that number is the total. When things that should be separate show the same content, what does that remind you of from Day 2? Before you open any file, ask which function gives the report its anomalies per district.",
-  "Shrink it. Build two meters in two districts and one anomaly by hand, call that function, and print the result. Then ask Python one question about the two lists that came back: are they equal, or are they the same object? There is an operator for the second question.",
-  "You now know there is one list where there should be several. A list is created where the square brackets run. In the function, count how many times the empty brackets run, compared with the number of districts. Read the documentation of the method that builds the dictionary: what does it say about the value it is given?",
-  "The dictionary is built from the keys and one value, and that one value is handed to every key. You need a construction that makes a new empty list for each key. You met one on Day 2: the comprehension. Write the regression test before you change the line, and watch it fail first."
+  "Start with two work orders and one update. Which list should stay empty? Run the little program and record what it actually prints.",
+  "Compare the two updates attributes with is. Are they two equal lists or two names for one list? Trace where the list gets created.",
+  "Which lines run when Python creates the class, and which run once for each new work order? Think about where a separate empty list can be made."
 ]

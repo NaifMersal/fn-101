@@ -4,8 +4,7 @@ One paragraph: what the tool does, for whom, and from which files.
 
 ## Run it
 
-    uv sync
-    uv run python -m workorders report --orders data/work_orders.csv --crews data/crews.jsonl --as-of 2026-10-31 --out out
+    python -m workorders report --orders data/work_orders.csv --crews data/crews.jsonl --as-of 2026-10-31 --out out
 
 What appears in `out/`, in one line per file.
 
@@ -26,13 +25,13 @@ the meter, whether hours are plausible for the kind of work.
 
 ## Tests
 
-    uv run pytest
+    python -m unittest discover -s tests_public
 
-How many tests, what they cover (one line per rule is a good shape), and what they do not.
+Add the command for your own tests and describe the cases they cover.
 
 ## How it is built
 
-The modules and what each is responsible for, in a few lines. One decision you took and why.
+The classes and functions, what they own, and one decision you made about where a rule belongs.
 
 ## Use of AI tools
 
