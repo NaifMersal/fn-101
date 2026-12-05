@@ -1,53 +1,53 @@
 <article class="lab" data-lab="3.4">
   <div class="box goal">
     <h3>Goal</h3>
-    <p>Two colleagues report that Miqyas gives wrong results. With no assistant, find each defect by the six-step method, fix it, and leave behind a test that would catch it if it ever came back.</p>
+    <p>Two colleagues report that Miqyas gives wrong results. In class, use the six-step method on the first report with AI off. Finish with a test that fails on the defect and passes on the repair. Work through the second report in Day 3 guided practice.</p>
   </div>
 
   <h2>What you need</h2>
   <ul>
     <li>The folder <code>3.4</code> of the workspace: the package <code>miqyas/</code> (four modules and a command line, about 320 lines), <code>symptoms.md</code>, <code>two_runs.py</code>, <code>debug_log.md</code>, <code>test_regression.py</code>, and the data</li>
-    <li>AI policy: off for the whole first attempt. If you are still stuck on a defect after the lab, ask the tutor for a hint tomorrow, in lab 4.4's way</li>
+    <li>Keep AI off during class and on your first attempt at the second report. If you are still stuck after that attempt, use Lab 4.4's hint method.</li>
   </ul>
 
   <div class="step">
-    <h3>Reproduce both reports and write what you see <span class="min">5 min</span></h3>
+    <h3>Reproduce the first report and write what you see <span class="min">5 min</span></h3>
     <pre class="code" data-file="terminal"><code class="language-bash">cd ../3.4
-python two_runs.py
-python -m miqyas report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md</code></pre>
-    <p>Read <code>symptoms.md</code>, run both commands, and write under <b>Reproduce</b> in <code>debug_log.md</code>, for each defect, the command and the wrong output. Neither command crashes: both give a wrong answer quietly. Do not open the package yet.</p>
+uv run two_runs.py</code></pre>
+    <p>Read Report A in <code>symptoms.md</code>. Under <b>Reproduce</b> for Defect A in <code>debug_log.md</code>, write the command, what you expected from the two runs and what you saw. Open the package after you have recorded the symptom.</p>
   </div>
 
   <div class="step">
-    <h3>Defect A: shrink, hypothesis, test, fix <span class="min">8 min</span></h3>
+    <h3>Shrink the case and test a hypothesis <span class="min">7 min</span></h3>
     <p><b>Shrink.</b> Does it need 17,690 rows? Try <code>data/tiny.csv</code>, two rows. Does it need two calls? Write down the smallest case that still fails.</p>
     <p><b>Hypothesis.</b> Read <code>load_readings</code> in <code>miqyas/readings.py</code> with the small case in mind and write one sentence: "I think … because …", with the line.</p>
-    <p><b>Test.</b> Prove it before you change anything: a <code>print</code> on the first line of the function, or <code>breakpoint()</code> there and <code>p</code> to print a name. What does the function start with on the second call?</p>
-    <p><b>Fix.</b> Change the one line, run <code>two_runs.py</code> again, and note the before and after in the log.</p>
+    <p><b>Test.</b> Check your hypothesis with a <code>print</code> inside the function or with <code>breakpoint()</code> and the debugger's <code>p</code> command. What does the function start with on the second call? Record what the experiment showed and remove the probe.</p>
   </div>
 
   <div class="step">
-    <h3>Defect B: shrink, hypothesis, test, fix <span class="min">7 min</span></h3>
-    <p>The report's number for M-0012 is wrong, and Salma has given you the right one. Which function produces that number? Shrink until no file is needed at all: three values you can check in your head. Then the same four steps, in the log.</p>
-    <pre class="code" data-file="at a prompt"><code class="language-python">>>> from miqyas.anomalies import median
->>> median([1.0, 2.0, 3.0])</code></pre>
+    <h3>Write a failing regression test and fix the defect <span class="min">8 min</span></h3>
+    <p>In <code>test_regression.py</code>, replace the placeholder in <code>test_first_report</code> with an assertion about the smallest failing case. Run the command and check that the assertion fails for the reason you predicted. Then repair the function and record the change under <b>Fix</b>.</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run python -m unittest test_regression.py</code></pre>
   </div>
 
   <div class="step">
-    <h3>Write a regression test for each; run the check <span class="min">5 min</span></h3>
-    <p>In <code>test_regression.py</code>, write one test per defect from your shrunk case. A good regression test is small, needs no explanation, and fails for the right reason.</p>
-    <pre class="code" data-file="test_regression.py"><code class="language-python">class RegressionTests(unittest.TestCase):
-    def test_example(self):
-        self.assertEqual(actual_result, expected_result)</code></pre>
-    <pre class="code" data-file="terminal"><code class="language-bash">python -m unittest test_regression.py
-python ../lab.py check 3.4</code></pre>
-    <p>The check puts each defect back into a copy of the package and runs your tests against it: a test that still passes there guards nothing.</p>
+    <h3>Rerun the test and check the first repair <span class="min">5 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run python -m unittest test_regression.py
+uv run two_runs.py
+uv run ../lab.py check 3.4 --first</code></pre>
+    <p>Record the failing and passing test results under <b>Regression</b>. The first-repair check puts Defect A back into a copy of the package to verify that your test catches it. The second test is skipped until guided practice.</p>
   </div>
 
   <div class="step stretch">
     <h3>✱ Stretch</h3>
-    <p>Put defect A back and step through it with the debugger: add <code>breakpoint()</code> as the first line of <code>load_readings</code>, run <code>two_runs.py</code>, and at each stop type <code>p len(seen)</code>, then <code>c</code> to continue.</p>
+    <p>With your repair in place, step through the same function twice with the debugger. Compare what you see on the second call with what you observed before the repair. Remove the breakpoint when done.</p>
   </div>
+
+  <h2>Day 3 guided practice · 15 min</h2>
+  <p>Before Day 4, open Report B in <code>symptoms.md</code> and use its command to reproduce the wrong value. Shrink the case to three values you can check by hand. Try the same values in a different order. Record all six steps for Defect B in the same log.</p>
+  <p>Remove the skip decorator above <code>test_second_report</code>. Replace the placeholder with your regression test and run it before you make the fix. After the repair, rerun the tests and use the full lab check.</p>
+  <pre class="code" data-file="terminal"><code class="language-bash">uv run python -m unittest test_regression.py
+uv run ../lab.py check 3.4</code></pre>
 
   <h2>Check yourself</h2>
   <ol class="checks">

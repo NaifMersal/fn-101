@@ -2,10 +2,11 @@
 
 Used through lab.py in the workspace:
 
-    python lab.py list
-    python lab.py start 2.1            # a fresh folder 2.1 from the supplied state
-    python lab.py start 2.1 --discard  # throw the folder away and start again
-    python lab.py check 2.1            # is the evidence of the lab there?
+    uv run lab.py list
+    uv run lab.py start 2.1            # a fresh folder 2.1 from the supplied state
+    uv run lab.py start 2.1 --discard  # throw the folder away and start again
+    uv run lab.py check 2.1            # is the evidence of the lab there?
+    uv run lab.py check 3.4 --first    # check the in-class milestone
 
 Standard library only. A check reads files and runs your code; it tells you what is missing.
 It cannot judge an explanation or a debugging log: your trainer and your neighbour do that.
@@ -101,8 +102,12 @@ def main(root: Path, argv: list[str]) -> int:
         dest = start(root, lab, "--discard" in argv)
         print(f"lab {lab} starts in the folder {dest.name}: cd {dest.name}")
         return 0
+    first = "--first" in argv[2:]
+    if first and lab != "3.4":
+        print("--first is only available for lab 3.4")
+        return 2
     if not (root / lab).is_dir():
-        print(f"lab {lab} is not started: python lab.py start {lab}")
+        print(f"lab {lab} is not started: uv run lab.py start {lab}")
         return 2
     import checks
-    return checks.run(lab, root / lab)
+    return checks.run(lab, root / lab, first=first)

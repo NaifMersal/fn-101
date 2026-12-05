@@ -1,8 +1,8 @@
 """Dalil, the course tutor: it gives hints, never the code.
 
-    python ../tutor.py --recorded                          # the next recorded hint for this lab
-    python ../tutor.py "why do two keys show the same list?"   # a free hosted model answers
-    python ../tutor.py --file miqyas/report.py "where would you look first?"
+    uv run ../tutor.py --recorded                           # the next recorded hint for this lab
+    uv run ../tutor.py "why do two keys show the same list?"  # a free hosted model answers
+    uv run ../tutor.py --file miqyas/report.py "where would you look first?"
 
 Run it from inside a lab folder. Every question and every answer is added to tutor_log.md in
 that folder: the log is part of the lab's evidence, and it is what you reread before you

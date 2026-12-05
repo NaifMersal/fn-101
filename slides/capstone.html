@@ -32,12 +32,13 @@
       <li><b>Out:</b> a report for a person, a summary for a program, a rejection log</li>
       <li><b>Always:</b> accepted plus rejected equals the rows; two runs, the same bytes; nothing from the notes in any output</li>
     </ul>
-    <pre class="code" data-file="terminal"><code class="language-bash">python -m workorders report \
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run --python 3.11 python \
+  -m workorders report \
   --orders data/work_orders.csv \
   --crews data/crews.jsonl \
   --as-of 2026-10-31 --out out</code></pre>
   </div>
-  <aside class="notes"><p>The brief is labs/capstone/README.md and was handed out at the end of Day 4. Every part of it was practised: the rules are Day 1 and Day 3, the aggregation Day 2, object design and tests Day 4. The entry point and error status for missing inputs are supplied. Any assistant is allowed for the building.</p></aside>
+  <aside class="notes"><p>The brief is labs/capstone/README.md and includes the three-order rehearsal from Day 4. Open it for the single-line command that also works in PowerShell. The entry point and error status for missing inputs are supplied. Any assistant is allowed for the building.</p></aside>
 </section>
 
 <section class="slide" id="rubric" data-label="The rubric">

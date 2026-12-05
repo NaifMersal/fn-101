@@ -4,7 +4,7 @@ One paragraph: what the tool does, for whom, and from which files.
 
 ## Run it
 
-    python -m workorders report --orders data/work_orders.csv --crews data/crews.jsonl --as-of 2026-10-31 --out out
+    uv run --python 3.11 python -m workorders report --orders data/work_orders.csv --crews data/crews.jsonl --as-of 2026-10-31 --out out
 
 What appears in `out/`, in one line per file.
 
@@ -25,7 +25,7 @@ the meter, whether hours are plausible for the kind of work.
 
 ## Tests
 
-    python -m unittest discover -s tests_public
+    uv run --python 3.11 python -m unittest discover -s tests_public
 
 Add the command for your own tests and describe the cases they cover.
 

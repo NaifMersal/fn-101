@@ -13,7 +13,7 @@
   <div class="step">
     <h3>Run the intake and read the first crash <span class="min">4 min</span></h3>
     <pre class="code" data-file="terminal"><code class="language-bash">cd ../3.3
-python intake.py</code></pre>
+uv run intake.py</code></pre>
     <p>Read the docstring at the top of <code>intake.py</code>: eight reason codes, in the order in which they are checked. Two are already written in <code>parse_ticket</code>. Read how they raise <code>Rejected</code>: a code for the machine, a detail for a person.</p>
   </div>
 
@@ -41,8 +41,8 @@ for field in REQUIRED:
   <div class="step">
     <h3>Write the rejection log; run the lab check <span class="min">7 min</span></h3>
     <p>Write <code>write_rejections</code> with <code>csv.writer</code>: a header row, then one row per rejection. Run the intake. Its last lines count the reasons, and an <code>assert</code> in <code>main</code> stops the run if accepted plus rejected is not the number of lines.</p>
-    <pre class="code" data-file="terminal"><code class="language-bash">python intake.py
-python ../lab.py check 3.3</code></pre>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run intake.py
+uv run ../lab.py check 3.3</code></pre>
     <p>Open <code>out/rejections.csv</code>. Pick one line number, find that line in the input, and decide whether the detail would let Badr's team repair it.</p>
   </div>
 

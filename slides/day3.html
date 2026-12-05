@@ -28,19 +28,27 @@
 
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" id="function-call-arguments" data-lo="LO1">
-  <h2>A function call gives names to the arguments</h2>
-  <pre class="code"><code class="language-python">def usage(start, end):
-    return end - start
-
-litres = usage(120, 127)</code></pre>
-  <aside class="notes"><p>Trace the two arguments into the local names. Call it again with end=130 as a keyword argument.</p></aside>
+<section class="slide" id="function-call-arguments" data-lo="LO1 LO3" data-minutes="4">
+  <h2>Turn yesterday's running total into a function</h2>
+  <div class="cols cols-2">
+    <pre class="code"><code class="language-python">total = 0
+for litres in [7, -1, 20]:
+    if litres &gt;= 0:
+        total += litres
+print(total)</code></pre>
+    <ol class="bullets">
+      <li>Predict the result.</li>
+      <li>Put the loop in <code>total_litres(values)</code> and return its total.</li>
+      <li>Trace the list into <code>values</code> and say what comes back.</li>
+    </ol>
+  </div>
+  <aside class="notes"><p>Use the Day 2 running-total checkpoint. Model the def line if needed, then give pairs time to indent the loop, use values in it and replace print with return. Ask what total_litres([7, -1, 20]) returns and how they can check that by hand. Save file input for later.</p></aside>
 </section>
 
 <section class="slide" id="function-returns-result" data-lo="LO1">
   <h2>Return sends a value back to the caller</h2>
-  <div class="flow"><div class="step c-teal"><b>Call</b><small>usage(120, 127)</small></div><div class="arrow">→</div><div class="step c-teal"><b>Inside</b><small>return 7</small></div><div class="arrow">→</div><div class="step c-teal"><b>Caller</b><small>litres now names 7</small></div></div>
-  <aside class="notes"><p>Draw the call as a temporary box. Ask where print would send its output.</p></aside>
+  <div class="flow"><div class="step c-teal"><b>Call</b><small>total_litres([7, -1, 20])</small></div><div class="arrow">→</div><div class="step c-teal"><b>Inside</b><small>return total</small></div><div class="arrow">→</div><div class="step c-teal"><b>Caller</b><small>receives 27</small></div></div>
+  <aside class="notes"><p>Draw a temporary box for the call and trace the running total as 0, 7, 7, 27. Ask how to save the returned 27 in the caller and where print would send its output.</p></aside>
 </section>
 
 <section class="slide" id="scope-local-names" data-lo="LO1 LO3" data-label="Scope">
@@ -611,7 +619,7 @@ breakpoint()                 # or stop here, then:
       <li>The skill is the six steps: you need them for the defect no assistant has seen</li>
       <li>The supervised check has one debugging task, in a locked editor</li>
     </ul>
-    <div class="card c-purple"><h4>After the attempt</h4><p class="small mb0">Still stuck? Tomorrow's last lab uses the course tutor for hints, which you turn into your own explanation.</p></div>
+    <div class="card c-purple"><h4>After the attempt</h4><p class="small mb0">Finish the first report in class. Give the second report its own independent attempt in guided practice.</p></div>
   </div>
   <div class="callout note mt"><b>Try it tomorrow.</b> Day 4 starts with your own hypothesis and offers a hint after your first attempt.</div>
   <aside class="notes"><p>Say it plainly and without moralising: this is practice for a skill that is assessed, and delegating the practice skips it. The catalog's policy for the course is AI-off for the first attempt at each debugging lab.</p></aside>
@@ -634,7 +642,7 @@ breakpoint()                 # or stop here, then:
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
-  <aside class="notes"><p>AI off: no assistant, editors' completion assistants switched off. Give no hints about the causes for the first fifteen minutes; ask "which step are you on?" instead. Defect A: a mutable default argument in load_readings. Defect B: median does not sort. The check wants all six headings filled for both, the tests failing when each defect is put back, 17,561 rows on both runs and 18 anomalies. Typical problems: repairing the caller (passing seen=set()) and not the function; a test of median on an already sorted list. Anyone who finishes neither: they may continue at home and use the tutor's hints after tomorrow.</p></aside>
+  <aside class="notes"><p>Keep assistants and editor completion assistants off for the class attempt. Ask which step learners are on. Have them show the same assertion failing before the fix and passing afterward. The first-repair check verifies that the test catches the restored defect and that both runs accept 17,561 rows. In Day 3 guided practice, give 15 minutes to Report B and have learners use the full check afterward. At the start of Day 4, ask for both logs and tests.</p></aside>
 </section>
 
 <section class="slide" id="wrap-up">
@@ -650,7 +658,7 @@ breakpoint()                 # or stop here, then:
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
-  <h2>Day 4: Objects, behavior and design</h2>
-  <p class="lead">Tomorrow you will model work orders as objects, explain how a deadline rule is inherited or overridden, and write a test for a shared-state defect.</p>
-  <aside class="notes"><p>The Day 4 labs use the same Python workspace. Rehearse the two-object examples before class.</p></aside>
+  <h2>Finish the second report before Day 4</h2>
+  <p class="lead">Use 15 minutes of Day 3 guided practice for Report B in <a href="../labs/D3_4_ai_off_find.html">Lab 3.4</a>. Start with AI off, then use the full lab check when both repairs are ready.</p>
+  <aside class="notes"><p>Ask for the two logs and regression tests before Day 4 starts. Tomorrow's labs use the same workspace and apply the same debugging method to objects.</p></aside>
 </section>

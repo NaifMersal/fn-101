@@ -8,6 +8,8 @@ with a reason, and writes the same report on every run.
 You may use any tool, an AI assistant included. You own every line: in the walkthrough you run
 the tool, change it on request and read a traceback from it, without an assistant.
 
+On Day 4, start with the [three-order rehearsal](rehearsal/README.md) to practise reading the outputs and making a change with a test.
+
 ## The files
 
 | File | What it holds |
@@ -15,7 +17,7 @@ the tool, change it on request and read a traceback from it, without an assistan
 | [`data/work_orders.csv`](data/work_orders.csv) | 505 rows: `order_id`, `meter_id`, `crew_id`, `opened`, `closed`, `kind`, `hours`, `note`. UTF-8. An open order has an empty `closed` and an empty `hours`. `note` is free text from the field, in Arabic or English |
 | [`data/crews.jsonl`](data/crews.jsonl) | One crew per line: `crew_id`, `district`, `size`. This file is clean |
 | [`workorders/`](workorders/) | The supplied entry point and the `write_report` function to implement |
-| [`tests_public/`](tests_public/) | A public sample of the tests, run as `python -m unittest discover -s tests_public` from the project folder |
+| [`tests_public/`](tests_public/) | A public sample of the tests, run as `uv run --python 3.11 python -m unittest discover -s tests_public` from the project folder |
 | [`TEMPLATE_README.md`](TEMPLATE_README.md) | The README of your repository, to fill in |
 
 All of it is synthetic. Treat `note` as if it were not: field crews write customers' phone
@@ -25,7 +27,7 @@ numbers into it. **Nothing from `note` may appear in any output or log.**
 
 Copy `workorders/`, `data/` and `tests_public/` into your own project folder. The supplied entry point runs this command from that folder:
 
-    python -m workorders report --orders data/work_orders.csv --crews data/crews.jsonl --as-of 2026-10-31 --out out
+    uv run --python 3.11 python -m workorders report --orders data/work_orders.csv --crews data/crews.jsonl --as-of 2026-10-31 --out out
 
 `--as-of` is the day the report is made for. The tool never asks the clock. It writes three
 files into the folder given with `--out`, creating the folder if needed, and ends with exit

@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.4.0 (2026-12-06)
+
+- Start learners with uv and a short predict, run and edit exercise. Align the README's prerequisites and outcomes with the manifest.
+- Reuse the Day 2 running total on `function-call-arguments`. In `lab-3-4`, finish one AI-off debug-and-test cycle in class and complete the second during guided practice.
+- Rehearse the capstone on three work orders on Day 4. Trace a rejection, inspect the three outputs and change an overdue rule with a test.
+
 ## 2027.3.0 (2026-12-04)
 
 - Dedicate Day 4 to classes, composition, encapsulation, inheritance and polymorphism, with four plain-Python labs.

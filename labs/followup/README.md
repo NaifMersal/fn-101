@@ -13,4 +13,4 @@ Add a rejection reason `FUTURE_OPENED`. Reject an order with a valid opening dat
 
 ## For the trainer
 
-Record the program change, the test output from `python -m unittest discover -s tests` or the participant's documented test command, and the completed peer review.
+Record the program change, the test output from `uv run --python 3.11 python -m unittest discover -s tests` or the participant's documented test command, and the completed peer review.

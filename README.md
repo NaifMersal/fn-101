@@ -19,11 +19,11 @@ Start with an algorithm and a short Python script. Learn to trace code, process 
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
 | LO1 | Explain what a short program prints, step by step, including name binding, shared mutable lists and dictionaries, and scope, given ten unseen snippets on paper, without a computer or assistant | Awareness | a trace sheet with at least eight of ten outputs correct |
-| LO2 | Distinguish when a notebook, a script or an importable module is the right home for a piece of code, given four tasks described by the utility's analysts | Awareness | a choice and a one-line reason per task, matching the reference on three of four |
-| LO3 | Implement typed functions that load, validate and aggregate records with lists, dictionaries, sets and comprehensions, given a month of meter readings with missing, duplicated and out-of-range values | Applied | a module that passes the provided tests and a type checker with no errors |
+| LO2 | Explain how classes, objects, instance fields, methods and composition model a work order, given an unseen example with two orders and a shared crew | Awareness | a trace of the two objects before and after a method call, plus an explanation of which object owns each field |
+| LO3 | Implement typed functions that load, validate and aggregate records with lists, dictionaries, sets and comprehensions, given a month of meter readings with missing, duplicated and out-of-range values | Applied | a module that passes the provided tests and explains the types of its inputs and outputs |
 | LO4 | Apply exception handling and input validation so that each bad record is reported with a reason instead of crashing or passing silently, given a ticket file with malformed lines, mixed Arabic and English text and a wrong encoding | Applied | a rejection log that accounts for every input line |
-| LO5 | Use a repeatable debugging method: reproduce, shrink the input, form a hypothesis, test it, fix, and add a regression check, given three seeded defects in the course codebase, with AI assistance off | Applied | a debugging log per defect and a passing regression test for each |
-| LO6 | Prepare a command-line tool from an exploratory notebook, with an entry point, arguments and a written report, given the utility's analysis notebook and raw files | Applied | a script that rebuilds the same report from raw files with one command on two runs |
+| LO5 | Use a repeatable debugging method: reproduce, shrink the input, form a hypothesis, test it, fix, and add a regression check, on three seeded defects, with the first attempt made independently | Applied | a debugging log per defect and a passing regression test for each |
+| LO6 | Implement a small class hierarchy with a shared method contract, given standard and emergency work orders with different deadline rules | Applied | a passing mixed-order report, with an explanation of what is inherited, what is overridden and how the same call selects the right behavior |
 
 <!-- academy:units -->
 ## Units
@@ -43,7 +43,7 @@ Start with an algorithm and a short Python script. Learn to trace code, process 
 
 ## How the course is organised
 
-- **Before Day 1:** [install and verify Python](labs/prework/README.md). The guide includes a preconfigured browser fallback and optional practice.
+- **Before Day 1:** [Install uv and run the readiness check](labs/prework/README.md). The guide includes a browser fallback and [a short first program](labs/prework/README.md#predict-run-and-edit-a-first-program).
 - **Each day** opens with a ten-minute drill done on paper with AI off (`labs/drills/`), then four sessions of about 25 minutes of concepts and a 25-minute lab.
 - **Labs** start from independent folders and have runnable checks. Use plain Python throughout. Day 4 adds object-oriented design and standard-library tests. [Lab instructions](labs/README.md)
 - **Reference coverage:** [Find the AAI Week 1 lessons and examples](labs/reference/README.md).
@@ -71,7 +71,7 @@ Every lab is a page in `labs/`, opened from the course page and from the lab sli
 | 3.1 | Day 3 · Session 1 | Clean a CSV file and write a summary | [`D3_1_csv_summary.html`](labs/D3_1_csv_summary.html) |
 | 3.2 | Day 3 · Session 2 | Decode a ticket file that fails | [`D3_2_open_ticket_file.html`](labs/D3_2_open_ticket_file.html) |
 | 3.3 | Day 3 · Session 3 | Reject malformed lines with a reason | [`D3_3_reject_malformed_lines.html`](labs/D3_3_reject_malformed_lines.html) |
-| 3.4 | Day 3 · Session 4 | Find and fix two seeded defects | [`D3_4_ai_off_find.html`](labs/D3_4_ai_off_find.html) |
+| 3.4 | Day 3 · Session 4 | Fix a defect and prove the repair | [`D3_4_ai_off_find.html`](labs/D3_4_ai_off_find.html) |
 | 4.1 | Day 4 · Session 1 | Build a work order and trace two objects | [`D4_1_build_work_order.html`](labs/D4_1_build_work_order.html) |
 | 4.2 | Day 4 · Session 2 | Protect a work order's state | [`D4_2_protect_work_order.html`](labs/D4_2_protect_work_order.html) |
 | 4.3 | Day 4 · Session 3 | Give urgent work orders their own deadline rule | [`D4_3_override_deadline.html`](labs/D4_3_override_deadline.html) |
@@ -82,16 +82,18 @@ Every lab is a page in `labs/`, opened from the course page and from the lab sli
 
 Build a Python program that loads, validates and reports on the utility's maintenance work orders. Hand in a project folder with the program, tests and a README that shows how to run both. In the ten-minute walkthrough, run the program, explain a design choice, make a small change with a test and explain a traceback. [Capstone brief and starter files](labs/capstone/README.md)
 
+Practise the walkthrough on Day 4 with [three work orders and a test](labs/capstone/rehearsal/README.md).
+
 ## Prerequisites
 
-- Has written and run a short program in any language, or completed the guided pre-work on values, conditions and loops
+- Complete the [Python readiness check with uv](labs/prework/README.md) before class. If you are new to programming, start with the [predict, run and edit exercise](labs/prework/README.md#predict-run-and-edit-a-first-program).
 
 <!-- academy:tools -->
 ## Tools
 
 Each line is a capability; the examples are interchangeable.
 
-- **Python runtime:** CPython 3.11 or newer
+- **Python runtime:** CPython 3.11, installed and run with uv
 - **Editor:** VSCodium or VS Code, IDLE
 - **Test runner:** unittest
 - **Tracing and step debugging:** Python Tutor, pdb or the editor's debugger

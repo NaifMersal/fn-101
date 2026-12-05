@@ -1,11 +1,10 @@
 <article class="lab" data-lab="2.1">
   <div class="box goal"><h3>Goal</h3><p>Print whether one meter reading is invalid, high, or normal.</p></div>
   <p>Open folder <code>2.1</code> in the <code>manahil-labs</code> workspace. Try the task yourself first. Use the course tutor for a hint when you get stuck.</p>
-  <p>Commands use <code>python</code>. Use <code>py</code> on Windows or <code>python3</code> on macOS and Linux if that is the command from your readiness check.</p>
 <div class="step"><h3>Write a decision table <span class="min">5 min</span></h3><p>Below 0 is <code>invalid</code>. At least 20 is <code>high</code>. Every other reading is <code>normal</code>. Predict results for -1, 0, 19 and 20.</p></div>
 <div class="step"><h3>Write the branch <span class="min">10 min</span></h3><p>Read <code>classify.py</code>. Keep its input, then use <code>if</code>, <code>elif</code>, and <code>else</code> to print one category.</p></div>
-<div class="step"><h3>Run the boundary values <span class="min">5 min</span></h3><p>Run the file for each value in your table and compare.</p><pre class="code"><code class="language-bash">python classify.py</code></pre></div>
-<div class="step"><h3>Run the lab check and explain one result <span class="min">5 min</span></h3><p>Run the check from this lab folder. If it fails, compare the first line of feedback with your own prediction.</p><pre class="code"><code class="language-bash">python ../lab.py check 2.1</code></pre></div>
+<div class="step"><h3>Run the boundary values <span class="min">5 min</span></h3><p>Run the file for each value in your table and compare.</p><pre class="code"><code class="language-bash">uv run classify.py</code></pre></div>
+<div class="step"><h3>Run the lab check and explain one result <span class="min">5 min</span></h3><p>Run the check from this lab folder. If it fails, compare the first line of feedback with your own prediction.</p><pre class="code"><code class="language-bash">uv run ../lab.py check 2.1</code></pre></div>
   <div class="step stretch"><h3>Stretch</h3><p>Add a second condition to flag a high reading only when the meter is active.</p></div>
   <details class="instructor"><summary>For the trainer</summary><p>Have learners explain a prediction, a change they made, and one test input. A reference submission is in <code>labs/solutions/2.1/</code>.</p></details>
 </article>

@@ -160,18 +160,22 @@ CHECKS = {"1.1": check_1_1, "1.2": check_1_2, "1.3": check_1_3, "1.4": check_1_4
           "2.1": check_2_1, "2.2": check_2_2, "2.3": check_2_3, "2.4": check_2_4}
 
 
-def run(lab: str, folder: Path) -> int:
+def run(lab: str, folder: Path, *, first: bool = False) -> int:
     if lab not in CHECKS:
         print(f"lab {lab} has no check")
         return 2
     report = Report()
-    CHECKS[lab](folder, report)
+    if first:
+        checks3.check_3_4(folder, report, first=True)
+    else:
+        CHECKS[lab](folder, report)
+    label = f"{lab} first repair" if first else lab
     for ok, line in report.lines:
         print(("  ok   " if ok else "  TODO ") + line)
     if report.failed:
-        print(f"lab {lab}: {report.failed} to do")
+        print(f"lab {label}: {report.failed} to do")
         return 1
-    print(f"PASS lab {lab}")
+    print(f"PASS lab {label}")
     return 0
 
 

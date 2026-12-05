@@ -131,41 +131,43 @@ def fails_on(folder: Path, test_file: str, defects: list[str]) -> bool:
     return sound == 0 and seeded == 1
 
 
-MONTH = ("from pathlib import Path\n"
-         "from miqyas.readings import load_meters, load_readings\n"
-         "from miqyas.anomalies import find_anomalies\n"
-         "from miqyas.report import anomalies_by_district\n"
-         "meters = load_meters(Path('data/meters.csv'))\n"
-         "a1, r1 = load_readings(Path('data/readings_2026_09.csv'), set(meters))\n"
-         "a2, r2 = load_readings(Path('data/readings_2026_09.csv'), set(meters))\n"
-         "found = find_anomalies(a1)\n"
-         "per = {d: len(v) for d, v in anomalies_by_district(found, meters).items()}\n"
-         "print(json.dumps([len(a1), len(a2), len(found), per]))")
+MONTH_RUNS = ("from pathlib import Path\n"
+              "from miqyas.readings import load_meters, load_readings\n"
+              "meters = load_meters(Path('data/meters.csv'))\n"
+              "a1, r1 = load_readings(Path('data/readings_2026_09.csv'), set(meters))\n"
+              "a2, r2 = load_readings(Path('data/readings_2026_09.csv'), set(meters))\n"
+              "counts = [len(a1), len(a2)]\n")
 
 
-def month_numbers(r: C.Report, folder: Path) -> list[object] | None:
-    found, why = C.probe(folder, MONTH)
+def month_numbers(r: C.Report, folder: Path, *, first: bool) -> list[object] | None:
+    source = MONTH_RUNS
+    if not first:
+        source += ("from miqyas.anomalies import find_anomalies\n"
+                   "counts.append(len(find_anomalies(a1)))\n")
+    found, why = C.probe(folder, source + "print(json.dumps(counts))")
     if not r.need(isinstance(found, list), "the package loads the month", f"the package does not run: {why}"):
         return None
     assert isinstance(found, list)
     return found
 
 
-def check_3_4(folder: Path, r: C.Report) -> None:
-    log_complete(r, folder, ["Defect A", "Defect B"])
+def check_3_4(folder: Path, r: C.Report, *, first: bool = False) -> None:
+    log_complete(r, folder, ["Defect A"] if first else ["Defect A", "Defect B"])
     if not r.need((folder / "test_regression.py").is_file(), "test_regression.py is there"):
         return
     status, output = C.py(folder, "-m", "unittest", "test_regression.py")
     r.need(status == 0, "the regression tests pass on your fixed package", C.last(output))
     r.need(fails_on(folder, "test_regression.py", ["D1", "D1b"]), "a regression test fails when defect A is put back",
            "no test fails when defect A is put back: the test does not guard against it")
-    r.need(fails_on(folder, "test_regression.py", ["D2"]), "a regression test fails when defect B is put back",
-           "no test fails when defect B is put back: the test does not guard against it")
-    numbers = month_numbers(r, folder)
+    if not first:
+        r.need(fails_on(folder, "test_regression.py", ["D2"]), "a regression test fails when defect B is put back",
+               "no test fails when defect B is put back: the test does not guard against it")
+    numbers = month_numbers(r, folder, first=first)
     if numbers:
         r.need(numbers[0] == numbers[1] == 17561, "two runs over the month both accept 17561 rows",
                f"two runs accept {numbers[0]} and {numbers[1]} rows; both should be 17561")
-        r.need(numbers[2] == 18, "the month has 18 anomalies", f"the month has {numbers[2]} anomalies; expected 18")
+        if not first:
+            r.need(numbers[2] == 18, "the month has 18 anomalies", f"the month has {numbers[2]} anomalies; expected 18")
 
 
 C.CHECKS.update({"3.1": check_3_1, "3.2": check_3_2, "3.3": check_3_3, "3.4": check_3_4})

@@ -1,11 +1,10 @@
 <article class="lab" data-lab="2.2">
   <div class="box goal"><h3>Goal</h3><p>Loop over a list of meter-reading pairs and total the valid readings.</p></div>
   <p>Open folder <code>2.2</code> in the <code>manahil-labs</code> workspace. Try the task yourself first. Use the course tutor for a hint when you get stuck.</p>
-  <p>Commands use <code>python</code>. Use <code>py</code> on Windows or <code>python3</code> on macOS and Linux if that is the command from your readiness check.</p>
 <div class="step"><h3>Trace a list of pairs <span class="min">5 min</span></h3><p>Open <code>total.py</code>. Identify the ID and usage in each tuple and predict which readings count.</p></div>
 <div class="step"><h3>Write the running total <span class="min">9 min</span></h3><p>Use a <code>for</code> loop with tuple unpacking. Skip readings below zero. Print the count and total as two separate numbers.</p></div>
-<div class="step"><h3>Test an empty and a mixed list <span class="min">6 min</span></h3><p>The supplied case prints <code>3</code> and <code>27</code>. Try an empty list, then restore the supplied data access.</p><pre class="code"><code class="language-bash">python total.py</code></pre></div>
-<div class="step"><h3>Run the lab check and explain one result <span class="min">5 min</span></h3><p>Run the check from this lab folder. If it fails, compare the first line of feedback with your own prediction.</p><pre class="code"><code class="language-bash">python ../lab.py check 2.2</code></pre></div>
+<div class="step"><h3>Test an empty and a mixed list <span class="min">6 min</span></h3><p>The supplied case prints <code>3</code> and <code>27</code>. Try an empty list, then restore the supplied data access.</p><pre class="code"><code class="language-bash">uv run total.py</code></pre></div>
+<div class="step"><h3>Run the lab check and explain one result <span class="min">5 min</span></h3><p>Run the check from this lab folder. If it fails, compare the first line of feedback with your own prediction.</p><pre class="code"><code class="language-bash">uv run ../lab.py check 2.2</code></pre></div>
   <div class="step stretch"><h3>Stretch</h3><p>Write the same loop with while and a position that advances after each reading.</p></div>
   <details class="instructor"><summary>For the trainer</summary><p>Have learners explain a prediction, a change they made, and one test input. A reference submission is in <code>labs/solutions/2.2/</code>.</p></details>
 </article>

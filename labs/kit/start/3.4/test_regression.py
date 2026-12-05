@@ -1,6 +1,6 @@
 """A small regression test checks an example that used to fail.
 
-    python -m unittest test_regression.py
+    uv run python -m unittest test_regression.py
 """
 
 import unittest
@@ -17,6 +17,7 @@ class RegressionTests(unittest.TestCase):
         # Run a small example that reproduces the first report.
         self.fail("add the first regression check")
 
+    @unittest.skip("Day 3 guided practice")
     def test_second_report(self):
         # Run a small example that reproduces the second report.
         self.fail("add the second regression check")

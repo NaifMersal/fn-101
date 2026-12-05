@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 def main() -> int:
     print(f"Python {sys.version.split()[0]}")
     if sys.version_info < (3, 11):
-        print("Install Python 3.11 or newer, then run this check again.")
+        print("Run uv python install 3.11, then rerun the check with uv run --python 3.11.")
         return 1
 
     sample = "قراءة 7"

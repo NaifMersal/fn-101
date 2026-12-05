@@ -1,7 +1,9 @@
 {
   "name": "FN-101 Python lab workspace",
-  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
-  "postCreateCommand": "python labs/prework/readiness.py && python labs/kit/setup.py --to manahil-labs",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "postCreateCommand": "uv run --python 3.11 labs/prework/readiness.py && uv run --python 3.11 labs/kit/setup.py --to manahil-labs",
   "customizations": {
     "vscode": {
       "extensions": [

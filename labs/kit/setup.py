@@ -4,12 +4,12 @@
 # ///
 """Build the lab workspace of the course, beside the course folder.
 
-    python labs/kit/setup.py                 # writes ../manahil-labs with all sixteen labs
-    python labs/kit/setup.py --to <folder>   # somewhere else
-    python labs/kit/setup.py --force         # replace the kit of an existing workspace
+    uv run --python 3.11 labs/kit/setup.py                 # writes ../manahil-labs with all sixteen labs
+    uv run --python 3.11 labs/kit/setup.py --to <folder>   # somewhere else
+    uv run --python 3.11 labs/kit/setup.py --force         # replace the kit of an existing workspace
 
 Your lab folders are never touched by a second run: only what is missing is written. To start
-one lab again, use `python lab.py start <lab> --discard` inside the workspace.
+one lab again, use `uv run lab.py start <lab> --discard` inside the workspace.
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ def main() -> int:
             labtool.build(lab, root / lab)
             built.append(lab)
     print(f"workspace: {root.name} ({len(built)} lab folders written, {len(labtool.LABS) - len(built)} kept)")
-    print(f"next: cd into {root.name}, then: python lab.py list")
+    print(f"next: cd into {root.name}, then: uv run lab.py list")
     return 0
 
 

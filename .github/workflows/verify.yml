@@ -19,22 +19,24 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Check readiness and build a learner workspace
-        run: |
-          python labs/prework/readiness.py
-          python labs/kit/setup.py --to manahil-labs
-          python manahil-labs/lab.py list
-      - name: Run all labs with plain Python
-        run: python labs/solutions/run_all.py
       - uses: astral-sh/setup-uv@v9
         with:
           version: "0.12.16"
+          python-version: "3.11"
           enable-cache: false
+      - name: Check readiness and build a learner workspace
+        run: |
+          uv run --python 3.11 labs/prework/readiness.py
+          uv run --python 3.11 labs/kit/setup.py --to manahil-labs
+          cd manahil-labs
+          uv run lab.py list
+      - name: Run all lab solutions
+        run: uv run --python 3.11 labs/solutions/run_all.py
       - name: Verify the reference examples and capstone data
-        run: python labs/_tools/verify_release.py
+        run: uv run --python 3.11 labs/_tools/verify_release.py
+      - name: Run the capstone rehearsal tests
+        working-directory: labs/capstone/rehearsal
+        run: uv run --python 3.11 python -m unittest test_overdue
       - name: Run the optional package examples
         working-directory: labs/reference
         run: |
@@ -50,7 +52,8 @@ jobs:
         with:
           push: never
           runCmd: |
-            python labs/prework/readiness.py
-            python manahil-labs/lab.py list
-            cd manahil-labs/4.4
-            python work_order.py
+            uv run --python 3.11 labs/prework/readiness.py
+            cd manahil-labs
+            uv run lab.py list
+            cd 4.4
+            uv run work_order.py

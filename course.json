@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "fn-101",
   "code": "FN-101",
-  "version": "2027.3.0",
+  "version": "2027.4.0",
   "lang": "en",
   "title": {
     "en": "Python for Data and AI Work",
@@ -18,7 +18,7 @@
   },
   "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
   "prerequisites": [
-    "Complete the Python readiness check before class. The values, conditions and loops exercises offer extra practice."
+    "Complete the Python readiness check with uv before class. If you are new to programming, start with the predict, run and edit exercise in the values sheet."
   ],
   "site": {
     "url": "https://sdaiaacademy.github.io/fn-101/",
@@ -538,29 +538,29 @@
           ],
           "lab": {
             "id": "3.4",
-            "title": "Find and fix two seeded defects",
-            "summary": "With AI off, find and fix two seeded defects and write a regression test for each.",
+            "title": "Fix a defect and prove the repair",
+            "summary": "With AI off, complete one debugging cycle and prove the repair with a regression test. Tackle the second report in Day 3 guided practice.",
             "minutes": 25,
             "href": "D3_4_ai_off_find.html",
             "steps": [
               {
-                "text": "Reproduce both reports and write what you see",
+                "text": "Reproduce the first report and write what you see",
                 "minutes": 5
               },
               {
-                "text": "Defect A: shrink, hypothesis, test, fix",
-                "minutes": 8
-              },
-              {
-                "text": "Defect B: shrink, hypothesis, test, fix",
+                "text": "Shrink the case and test a hypothesis",
                 "minutes": 7
               },
               {
-                "text": "Write a regression test for each; run the check",
+                "text": "Write a failing regression test and fix the defect",
+                "minutes": 8
+              },
+              {
+                "text": "Rerun the test and check the first repair",
                 "minutes": 5
               }
             ],
-            "stretch": "Step through defect A with the debugger: stop on the first line of the function in each call and print what it starts with"
+            "stretch": "Step through the repaired function twice with the debugger and compare the second call with the original symptom"
           },
           "summary": "Six steps that turn a symptom into a fix that stays fixed: reproduce, shrink, hypothesis, test, fix, regression"
         }
@@ -774,7 +774,7 @@
     {
       "slot": "Python runtime",
       "examples": [
-        "CPython 3.11 or newer"
+        "CPython 3.11, installed and run with uv"
       ]
     },
     {

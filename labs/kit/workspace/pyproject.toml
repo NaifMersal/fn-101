@@ -1,6 +1,6 @@
 [project]
 name = "manahil-labs"
-version = "2027.3.0"
+version = "2027.4.0"
 description = "The lab workspace of FN-101 Python for Data and AI Work"
 requires-python = ">=3.11"
 dependencies = []
