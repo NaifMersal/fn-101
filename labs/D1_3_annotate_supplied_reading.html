@@ -3,12 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=D3_1_csv_summary.html">
   <title>Annotate the reading parser | FN-101</title>
 </head>
 <body>
   <h1>Annotate the reading parser</h1>
-  <p><a href="D3_1_csv_summary.html">Open the current lab</a></p>
+  <p><a id="current-lab" href="D3_1_csv_summary.html">Open the current lab</a></p>
   <p><a href="https://github.com/SDAIAAcademy/fn-101/blob/04388efc1475f114f078a59654461f17262e9aa2/labs/D1_3_annotate_supplied_reading.md">Read the original 2027.1.0 instructions</a></p>
+  <script>
+    if (location.protocol === 'https:' || location.protocol === 'http:') {
+      location.replace(document.getElementById('current-lab').href);
+    }
+  </script>
 </body>
 </html>
