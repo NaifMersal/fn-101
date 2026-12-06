@@ -41,7 +41,7 @@ The shell searches the directories in PATH in order when you give it a command n
 
 ## Environment walkthrough
 
-The core labs use plain Python. To explore the reference commands independently, create a separate scratch directory and open a terminal there. FN-102 teaches how to lock a project environment.
+The core labs use plain Python. To explore the reference commands independently, create a separate scratch directory and open a terminal there.
 
 ```text
 uv venv -p 3.11

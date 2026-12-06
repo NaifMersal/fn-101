@@ -16,7 +16,7 @@ From inside a lab folder, the script is one level up. For example, in folder `4.
 
 Day 4 uses the standard library, including `unittest`. In lab 4.4, run `uv run python -m unittest test_regression.py` from the lab folder. The optional recorded tutor runs with `uv run ../tutor.py --recorded`. It works offline. A hosted model is optional and uses `TUTOR_API_KEY` or `OPENROUTER_API_KEY`. The tutor sends the question and any allowed source files named with `--file`. The workspace instructions describe when AI is off and when hint-only help is available.
 
-The [Week 1 coverage map](reference/README.md) links to further Python examples. Environment and project tooling are covered in FN-102.
+The [Week 1 coverage map](reference/README.md) links to further Python examples.
 
 ## For trainers
 

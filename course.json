@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "fn-101",
   "code": "FN-101",
-  "version": "2027.5.0",
+  "version": "2027.5.1",
   "lang": "en",
   "title": {
     "en": "Python for Data and AI Work",
@@ -962,10 +962,6 @@
         {
           "title": "GitHub Codespaces development containers",
           "url": "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers"
-        },
-        {
-          "title": "FN-102 Command Line, Git and Reproducible Projects",
-          "url": "https://sdaiaacademy.github.io/fn-102/"
         }
       ]
     }

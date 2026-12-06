@@ -49,9 +49,8 @@ Start with an algorithm and a short Python script. Learn to trace code, process 
 - **Reference coverage:** [Find the AAI Week 1 lessons and examples](labs/reference/README.md).
 - **AI policy.** AI off for the daily drills, the first attempt at each debugging lab and the supervised check. AI tutor in the other labs: the repository's agent instructions tell an assistant to give hints, not code. AI full in the capstone, which the participant walks through and changes live.
 - **Assessment.** A supervised AI-off check (tracing, a Parsons problem and one debugging task in a locked editor) for 30%, the capstone project for 50% and the live walkthrough for 20%. Passing needs 70% overall and at least 60% on the AI-off check.
-- **Curriculum handoff:** [FN-102 transfer plan](reviews/FN-102-HANDOFF.md).
 - **Follow-up** (`labs/followup/`): one new validation rule with tests, reviewed by a peer.
-- **Left to other courses:** Arabic text normalisation and SQL (FN-104), shell scripting, project environments and lockfiles, command-line packaging, version control and CI (FN-102).
+- **Course focus:** Implement, test and explain your own Python data program. The course supplies the data, starter files and run commands for the labs and capstone.
 
 <!-- academy:labs -->
 ## Labs
@@ -149,7 +148,6 @@ Each line is a capability; the examples are interchangeable.
 - [Python downloads](https://www.python.org/downloads/)
 - [uv installation](https://docs.astral.sh/uv/getting-started/installation/)
 - [GitHub Codespaces development containers](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers)
-- [FN-102 Command Line, Git and Reproducible Projects](https://sdaiaacademy.github.io/fn-102/)
 <!-- /academy:sources -->
 
 ### National references

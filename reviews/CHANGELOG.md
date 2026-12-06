@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.5.1 (2026-12-06)
+
+- Present the Python capstone as the course's final project and retire the cross-course handoff plan.
+
 ## 2027.5.0 (2026-12-06)
 
 - Add a Start here link to the course menu and use the same uv commands in the setup and lab guides.
