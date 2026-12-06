@@ -23,7 +23,7 @@ Start with an algorithm and a short Python script. Learn to trace code, process 
 | LO3 | Implement typed functions that load, validate and aggregate records with lists, dictionaries, sets and comprehensions, given a month of meter readings with missing, duplicated and out-of-range values | Applied | a module that passes the provided tests and explains the types of its inputs and outputs |
 | LO4 | Apply exception handling and input validation so that each bad record is reported with a reason instead of crashing or passing silently, given a ticket file with malformed lines, mixed Arabic and English text and a wrong encoding | Applied | a rejection log that accounts for every input line |
 | LO5 | Use a repeatable debugging method: reproduce, shrink the input, form a hypothesis, test it, fix, and add a regression check, on three seeded defects, with the first attempt made independently | Applied | a debugging log per defect and a passing regression test for each |
-| LO6 | Implement a small class hierarchy with a shared method contract, given standard and emergency work orders with different deadline rules | Applied | a passing mixed-order report, with an explanation of what is inherited, what is overridden and how the same call selects the right behavior |
+| LO6 | Implement a small class hierarchy with a shared method contract, given standard and emergency work orders with different deadline rules | Applied | a passing mixed-order report in Lab 4.3, with an explanation of what is inherited, what is overridden and how the same call selects the right behavior |
 
 <!-- academy:units -->
 ## Units
@@ -43,7 +43,7 @@ Start with an algorithm and a short Python script. Learn to trace code, process 
 
 ## How the course is organised
 
-- **Before Day 1:** [Install uv and run the readiness check](labs/prework/README.md). The guide includes a browser fallback and [a short first program](labs/prework/README.md#predict-run-and-edit-a-first-program).
+- **Before Day 1:** [Install uv and run the readiness check](labs/prework/start.html). The guide includes a browser fallback and [a short first program](labs/prework/start.html#predict-run-and-edit-a-first-program).
 - **Each day** opens with a ten-minute drill done on paper with AI off (`labs/drills/`), then four sessions of about 25 minutes of concepts and a 25-minute lab.
 - **Labs** start from independent folders and have runnable checks. Use plain Python throughout. Day 4 adds object-oriented design and standard-library tests. [Lab instructions](labs/README.md)
 - **Reference coverage:** [Find the AAI Week 1 lessons and examples](labs/reference/README.md).
@@ -86,7 +86,7 @@ Practise the walkthrough on Day 4 with [three work orders and a test](labs/capst
 
 ## Prerequisites
 
-- Complete the [Python readiness check with uv](labs/prework/README.md) before class. If you are new to programming, start with the [predict, run and edit exercise](labs/prework/README.md#predict-run-and-edit-a-first-program).
+- Complete the [Python readiness check with uv](labs/prework/start.html) before class. If you are new to programming, start with the [predict, run and edit exercise](labs/prework/start.html#predict-run-and-edit-a-first-program).
 
 <!-- academy:tools -->
 ## Tools

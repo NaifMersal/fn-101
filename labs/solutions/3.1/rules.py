@@ -1,4 +1,4 @@
-def parse_litres(text):
+def parse_litres(text: str | None) -> int | None:
     if text is None:
         return None
     try:

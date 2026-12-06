@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-ax="page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start here · FN-101</title>
+  <link rel="stylesheet" href="../../_engine/academy.css">
+  <style>pre { white-space: pre-wrap; overflow-wrap: anywhere; }</style>
+</head>
+<body>
+  <header><div class="wrap">
+    <nav><a href="../../index.html">Course home</a></nav>
+    <h1>Start here</h1>
+    <p>Set up Python and your lab workspace before Day 1.</p>
+  </div></header>
+  <main class="wrap">
+    <h2>Install uv and check your setup</h2>
+    <p><a href="https://github.com/SDAIAAcademy/fn-101">Open the course repository</a> and use <strong>Code → Download ZIP</strong>, or use a course checkout you already have. Extract the ZIP. Open a terminal in the course folder containing <code>labs/</code> and use a plain-text editor such as VS Code or VSCodium.</p>
+    <p>Follow the <a href="https://docs.astral.sh/uv/getting-started/installation/">official uv installation instructions</a> for Windows, macOS or Linux. Open a new terminal in the course folder and run each line in order.</p>
+    <pre><code>uv --version
+uv python install 3.11
+uv run --python 3.11 labs/prework/readiness.py</code></pre>
+    <p>Look for <code>FN-101 ready</code>. Then build your lab workspace.</p>
+    <pre><code>uv run --python 3.11 labs/kit/setup.py --to manahil-labs</code></pre>
+    <p>Open <code>manahil-labs</code> in your editor. Run these commands from the course folder to confirm the workspace is ready.</p>
+    <pre><code>cd manahil-labs
+uv run lab.py list</code></pre>
+    <p>If you used an older edition, choose a fresh workspace folder with <code>--to</code> to keep your previous work.</p>
+
+    <h2>Use the preconfigured fallback</h2>
+    <p>If you cannot install uv or Python locally, choose <strong>Code → Codespaces → Create codespace</strong> in the course repository when Codespaces is available. The dev container installs uv and Python and creates your workspace. In the browser terminal, run <code>uv run --python 3.11 labs/prework/readiness.py</code> and open <code>manahil-labs</code> in the file tree. If your account or network blocks Codespaces, send the trainer the failed command and its last error line and use a prepared Academy workstation.</p>
+
+    <h2 id="predict-run-and-edit-a-first-program">Predict, run and edit a first program</h2>
+    <p>If you are new to programming, do this before Day 1. Work without an assistant.</p>
+    <ol>
+      <li>Open the <a href="1_values.md">first example on the values sheet</a> and predict what it prints.</li>
+      <li>Save its three lines as <code>first_values.py</code> in the course folder. From that folder, run <code>uv run --python 3.11 first_values.py</code> and compare the result with your prediction.</li>
+      <li>Change <code>1500</code> to <code>2300</code>, save the file, predict the new result and run it again.</li>
+    </ol>
+
+    <h2>Optional practice</h2>
+    <p>Try more examples on the values sheet. Conditions and loops are taught on Day 2. The entry quiz helps you identify topics to practise.</p>
+    <ul>
+      <li><a href="1_values.md">Values and arithmetic</a></li>
+      <li><a href="2_conditions.md">Conditions</a></li>
+      <li><a href="3_loops.md">Loops</a></li>
+      <li><a href="entry_quiz.md">Entry quiz</a></li>
+    </ul>
+    <p>When an output differs from your prediction, mark the first line where your trace changed.</p>
+  </main>
+</body>
+</html>

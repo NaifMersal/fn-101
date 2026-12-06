@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "fn-101",
   "code": "FN-101",
-  "version": "2027.4.0",
+  "version": "2027.5.0",
   "lang": "en",
   "title": {
     "en": "Python for Data and AI Work",
@@ -18,7 +18,7 @@
   },
   "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
   "prerequisites": [
-    "Complete the Python readiness check with uv before class. If you are new to programming, start with the predict, run and edit exercise in the values sheet."
+    "Open Start here and complete the Python readiness check with uv before class. If you are new to programming, try the predict, run and edit exercise in the setup guide."
   ],
   "site": {
     "url": "https://sdaiaacademy.github.io/fn-101/",
@@ -59,7 +59,7 @@
       "id": "LO6",
       "text": "Implement a small class hierarchy with a shared method contract, given standard and emergency work orders with different deadline rules",
       "level": "Applied",
-      "evidence": "a passing mixed-order report, with an explanation of what is inherited, what is overridden and how the same call selects the right behavior"
+      "evidence": "a passing mixed-order report in Lab 4.3, with an explanation of what is inherited, what is overridden and how the same call selects the right behavior"
     }
   ],
   "case_study": {
@@ -413,7 +413,7 @@
         {
           "title": "Functions, modules and data files",
           "outcomes": [
-            "Trace a call, its arguments and its return value",
+            "Trace a call and explain its input and return type hints",
             "Import a reusable function from another file",
             "Read CSV and write plain JSON with explicit encoding"
           ],
@@ -425,7 +425,7 @@
           "lab": {
             "id": "3.1",
             "title": "Clean a CSV file and write a summary",
-            "summary": "Use functions to load a short CSV export, validate the readings, and write a plain JSON summary.",
+            "summary": "Use a typed function to validate readings from a short CSV export and write a plain JSON summary.",
             "minutes": 25,
             "href": "D3_1_csv_summary.html",
             "steps": [
@@ -434,7 +434,7 @@
                 "minutes": 5
               },
               {
-                "text": "Write the validation function",
+                "text": "Annotate and write the validation function",
                 "minutes": 7
               },
               {
@@ -442,7 +442,7 @@
                 "minutes": 8
               },
               {
-                "text": "Run the lab check and explain one result",
+                "text": "Run the lab check and explain the type hints",
                 "minutes": 5
               }
             ],
@@ -769,6 +769,12 @@
   "labs": {
     "kind": "pages",
     "base": "labs/"
+  },
+  "extensions": {
+    "js": ["assets/course.js"]
+  },
+  "publish": {
+    "audience": "trainee"
   },
   "tools": [
     {

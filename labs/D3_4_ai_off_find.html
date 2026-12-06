@@ -56,8 +56,4 @@ uv run ../lab.py check 3.4</code></pre>
     <li>Your fix works. What does the regression test add?</li>
   </ol>
 
-  <details class="instructor">
-    <summary>For the trainer</summary>
-    <p>Defect A: <code>load_readings</code> has a mutable default argument, <code>seen = set()</code>, so the pairs accepted by the first call are still "seen" in the second. Run 1: 17,561 accepted and 129 rejected; run 2: 0 accepted and 17,690 rejected, every valid row as DUPLICATE. Fix: default <code>None</code>, and a new set inside the function. Defect B: <code>median</code> does not sort (<code>ordered = values</code>). The report gives 0.653 for M-0012, the true median is 0.696; the count of anomalies stays 18 this month. Smallest case: <code>median([3.0, 1.0, 2.0])</code> returns 1.0. Fix: <code>sorted(values)</code>.</p>
-  </details>
 </article>

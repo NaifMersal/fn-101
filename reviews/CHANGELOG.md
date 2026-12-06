@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.5.0 (2026-12-06)
+
+- Add a Start here link to the course menu and use the same uv commands in the setup and lab guides.
+- Shorten the live introduction to functions and files on Day 3. Add a type-hint example and check the same skill in Lab 3.1. Name Lab 4.3 as the practical evidence for inheritance.
+- Preserve the twelve previous lab URLs with links to current equivalents or archived instructions.
+- Use the trainee view for the public build. Keep the lab 3.4 answers in the trainer answer key.
+
 ## 2027.4.0 (2026-12-06)
 
 - Start learners with uv and a short predict, run and edit exercise. Align the README's prerequisites and outcomes with the manifest.

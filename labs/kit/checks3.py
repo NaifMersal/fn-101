@@ -15,6 +15,12 @@ import data
 import labtool
 
 def check_3_1(folder: Path, r: C.Report) -> None:
+    hints, reason = C.probe(folder, "from rules import parse_litres\n"
+                           "from typing import get_type_hints\n"
+                           "hints = get_type_hints(parse_litres)\n"
+                           "print(json.dumps(hints == {'text': str | None, 'return': int | None}))")
+    r.need(hints is True, "parse_litres declares its input and return types",
+           f"Add str | None for text and int | None for the return value. {reason}".strip())
     cases, reason = C.probe(folder, "from rules import parse_litres as parse\n"
                            "print(json.dumps([parse(x) for x in [' 9 ', '0', '-2', '', 'broken', None]]))")
     r.need(cases == [9, 0, None, None, None, None], "the rule handles valid, zero and invalid readings",

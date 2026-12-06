@@ -34,7 +34,7 @@ files into the folder given with `--out`, creating the folder if needed, and end
 code 0. If an input file is missing it writes one line to the error stream and ends with exit
 code 2, without a traceback. The entry point supplies this behavior.
 
-Implement `write_report(orders, crews, as_of, out)` in `workorders/report.py`. It receives three `Path` values and a `date`. Use the standard library. Choose a class or data class for an accepted work order, and put a rule it can answer using its fields on that type, such as whether it is overdue. Use functions to load the files and assemble the report. In the walkthrough, explain why the rule belongs where you put it.
+Implement `write_report(orders, crews, as_of, out)` in `workorders/report.py`. It receives three `Path` values and a `date`. Use the standard library. Choose a class or data class for an accepted work order, and put a rule it can answer using its fields on that type, such as whether it is overdue. Use functions to load the files and assemble the report. In the walkthrough, explain why the rule belongs where you put it. A single work-order type is sufficient here. [Lab 4.3](../D4_3_override_deadline.html) is where you demonstrate inheritance and method overrides.
 
 ## The rules
 

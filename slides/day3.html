@@ -26,9 +26,11 @@
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
-<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+<section class="slide section" id="s1" data-auto="section" data-session="1">
+  <aside class="notes"><p>Plan 25 minutes before the lab. Give pairs 6 minutes for the running total, then 4 for return and scope, 5 for the import and type hints, 7 to follow a CSV row to JSON, and 3 for the checkpoint. Save defaults and file-opening details for the runnable reference. JSON Lines and the call stack come up in session 3.</p></aside>
+</section>
 
-<section class="slide" id="function-call-arguments" data-lo="LO1 LO3" data-minutes="4">
+<section class="slide" id="function-call-arguments" data-lo="LO1 LO3" data-minutes="6">
   <h2>Turn yesterday's running total into a function</h2>
   <div class="cols cols-2">
     <pre class="code"><code class="language-python">total = 0
@@ -73,36 +75,6 @@ print(total, add(7))     # 0 7</code></pre>
   <aside class="notes"><p>Snippet 5. There is a <code>global</code> statement; mention it only to say the course never needs it. The useful consequence: a function cannot quietly change your variables by assignment. It can change your lists by mutation, as snippet 4 showed.</p></aside>
 </section>
 
-<section class="slide" id="call-stack" data-lo="LO1" data-label="Call stack">
-  <div class="kicker">The call stack</div>
-  <h2>Every call gets its own frame of names, stacked on the caller's</h2>
-  <div class="cols cols-2">
-    <div class="flow v">
-      <div class="step c-coral"><b>bill(17.211)</b>total_m3, amount</div>
-      <div class="arrow">↓</div>
-      <div class="step c-cyan"><b>main()</b>rows, values, skipped</div>
-      <div class="arrow">↓</div>
-      <div class="step c-navy"><b>the module</b>load_rows, clean, bill, main</div>
-    </div>
-    <ul class="bullets">
-      <li>The top frame is the function running now</li>
-      <li>When it returns, its frame and its local names are gone</li>
-      <li>A <b>traceback</b> is this stack printed at the moment of an error, the top frame last</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>The stack is read from the bottom of the slide up: the module called main, main called bill. Tie it forward: on Day 3 they read tracebacks from the last line upward, which is this picture. A debugger's "step into" and "step out" move along it.</p></aside>
-</section>
-
-<section class="slide" id="function-parameters-defaults" data-lo="LO3">
-  <h2>A default is used when the caller omits an argument</h2>
-  <pre class="code"><code class="language-python">def cost(litres, rate=0.5):
-    return litres * rate
-
-print(cost(7))
-print(cost(7, rate=0.25))</code></pre>
-  <aside class="notes"><p>Distinguish the parameter name in the definition from an argument at the call site.</p></aside>
-</section>
-
 <section class="slide" id="custom-module-import" data-lo="LO3">
   <h2>Import gives a second file access to a named function</h2>
   <pre class="code"><code class="language-python"># summary.py
@@ -112,13 +84,16 @@ print(parse_litres(' 7 '))</code></pre>
   <aside class="notes"><p>Open rules.py alongside summary.py. Show where the function name comes from.</p></aside>
 </section>
 
-<section class="slide" id="relative-path-to-data" data-lo="LO3">
-  <h2>A relative path starts at the working directory</h2>
-  <pre class="code"><code class="language-python">from pathlib import Path
-
-path = Path('data') / 'readings.csv'
-print(path.is_file())</code></pre>
-  <aside class="notes"><p>Run from inside the lab and from the workspace parent so the class sees which one finds the file.</p></aside>
+<section class="slide" id="validator-type-hints" data-lo="LO3">
+  <h2>Type hints show what a function accepts and returns</h2>
+  <pre class="code"><code class="language-python">def parse_count(raw: str | None) -&gt; int | None:
+    ...</code></pre>
+  <ul class="bullets">
+    <li><code>raw: str | None</code> says the input may be text or <code>None</code>.</li>
+    <li><code>-&gt; int | None</code> says the result may be an integer or <code>None</code>.</li>
+    <li>The function still needs code to check the input and convert it.</li>
+  </ul>
+  <aside class="notes"><p>Read both hints aloud. Ask what goes in and what comes out for "7", "0", "broken", and a missing field. In the lab, the analogous meter-reading rule returns None when it rejects a value.</p></aside>
 </section>
 
 <section class="slide" id="csv-everything-is-text" data-lo="LO3" data-label="CSV">
@@ -127,30 +102,22 @@ print(path.is_file())</code></pre>
   <div class="cols cols-2">
     <pre class="code" data-file="at a prompt"><code class="language-python">>>> row = rows[0]
 >>> row
-{'meter_id': 'M-0001', 'date': '2026-09-01',
- 'consumption_m3': '5.399'}
->>> row["consumption_m3"] * 2
-'5.3995.399'</code></pre>
+{'meter_id': 'M-01', 'district': 'Al-Malaz', 'litres': ' 7'}
+>>> row["litres"].strip() * 2
+'77'</code></pre>
     <ul class="bullets">
       <li><code>csv.DictReader</code> uses the header line as keys: one <code>dict[str, str]</code> per row</li>
-      <li>CSV has no types. <code>'5.399'</code> is five characters until you call <code>float</code></li>
+      <li>Use <code>int</code> to convert the litres field before adding it.</li>
       <li>Convert in one place, at the door, and reject there what will not convert</li>
     </ul>
   </div>
-  <aside class="notes"><p>The doubled text is the classic first surprise; a type checker catches the next one, text plus number. The row is the first data row of the month file. "At the door" is Miqyas's parse_row: text in, a typed Reading or a rejection out.</p></aside>
-</section>
-
-<section class="slide" id="csv-with-context" data-lo="LO3">
-  <h2>A with block closes the file when the block ends</h2>
-  <pre class="code"><code class="language-python">with path.open(encoding="utf-8", newline="") as source:
-    rows = list(csv.DictReader(source))</code></pre>
-  <aside class="notes"><p>Show which object is open and when it closes. Use the csv module for quoted fields and preserve its handling of newlines.</p></aside>
+  <aside class="notes"><p>This is the first row of the Lab 3.1 CSV. Predict what doubling the text does, then compare it with int(row["litres"]) * 2.</p></aside>
 </section>
 
 <section class="slide" id="file-record-report" data-lo="LO3 LO4">
   <h2>Follow one row from CSV to JSON</h2>
   <div class="flow"><div class="step c-teal"><b>Read</b><small>CSV gives text "7"</small></div><div class="arrow">→</div><div class="step c-teal"><b>Validate</b><small>Convert to integer 7</small></div><div class="arrow">→</div><div class="step c-teal"><b>Aggregate</b><small>Add 7 to total</small></div><div class="arrow">→</div><div class="step c-teal"><b>Write</b><small>Dump the summary as JSON</small></div></div>
-  <aside class="notes"><p>Load the plain JSON output with json.load, then compare a JSON Lines file with one value on each line.</p></aside>
+  <aside class="notes"><p>Point to the report file and explain how the same accepted rows contribute to both the count and the total.</p></aside>
 </section>
 
 <section class="slide" id="plain-json-summary" data-lo="LO3">
@@ -158,33 +125,7 @@ print(path.is_file())</code></pre>
   <pre class="code"><code class="language-python">summary = {"accepted": 3, "total_litres": 27}
 with path.open("w", encoding="utf-8") as output:
     json.dump(summary, output)</code></pre>
-  <aside class="notes"><p>Read the report back with json.load. Each value is a number. The next format uses one value per line.</p></aside>
-</section>
-
-<section class="slide" id="json-lines" data-lo="LO3" data-label="JSON Lines">
-  <div class="kicker">JSON Lines</div>
-  <h2>JSON Lines is one JSON value per line: a file you can read one record at a time</h2>
-  <div class="cols cols-2">
-    <pre class="code" data-file="load.py"><code class="language-python">with open(path, encoding="utf-8") as file:
-    for line in file:
-        ticket = json.loads(line)</code></pre>
-    <ul class="bullets">
-      <li>Each line stands alone: a broken line spoils one record, not the file</li>
-      <li>Records can be appended, and streamed with a generator</li>
-      <li>Unlike CSV, a value has a type: text, number, true or false, null, list, object</li>
-    </ul>
-  </div>
-  <div class="card c-teal mt"><h4>At Manahil</h4><p class="small mb0">Each of the 400 tickets is one line with ten fields. The free text is Arabic, English or both in one sentence.</p></div>
-  <aside class="notes"><p>JSON Lines is also the usual format for logs, for model inputs and outputs and for evaluation sets, which is why the tracks ahead use it everywhere. json.loads returns "anything": a dictionary if the line is an object, and a list or a number if it is not; session 3 checks for that.</p></aside>
-</section>
-
-<section class="slide" id="catch-bad-reading" data-lo="LO4">
-  <h2>A conversion can fail on one field</h2>
-  <pre class="code"><code class="language-python">try:
-    litres = int(text)
-except ValueError:
-    litres = None</code></pre>
-  <aside class="notes"><p>Try a reading and an empty string. In this lab None is an explicit rejected value. Later the ticket loader records a specific reason.</p></aside>
+  <aside class="notes"><p>Read the report back with json.load and inspect the two numbers. Save the second file format for the ticket exercise.</p></aside>
 </section>
 
 <section class="slide" id="check-file-types" data-lo="LO3 LO4">
@@ -330,6 +271,23 @@ for line_no, raw in enumerate(
 
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
+<section class="slide" id="json-lines" data-lo="LO3" data-label="JSON Lines">
+  <div class="kicker">JSON Lines</div>
+  <h2>JSON Lines is one JSON value per line: a file you can read one record at a time</h2>
+  <div class="cols cols-2">
+    <pre class="code" data-file="load.py"><code class="language-python">with open(path, encoding="utf-8") as file:
+    for line in file:
+        ticket = json.loads(line)</code></pre>
+    <ul class="bullets">
+      <li>Each line stands alone: a broken line spoils one record, not the file</li>
+      <li>Records can be appended, and streamed with a generator</li>
+      <li>Unlike CSV, a value has a type: text, number, true or false, null, list, object</li>
+    </ul>
+  </div>
+  <div class="card c-teal mt"><h4>At Manahil</h4><p class="small mb0">Each of the 400 tickets is one line with ten fields. The free text is Arabic, English or both in one sentence.</p></div>
+  <aside class="notes"><p>JSON Lines is also the usual format for logs, for model inputs and outputs and for evaluation sets, which is why the tracks ahead use it everywhere. json.loads returns "anything": a dictionary if the line is an object, and a list or a number if it is not; session 3 checks for that.</p></aside>
+</section>
+
 <section class="slide" id="three-ways-to-meet-bad-data" data-lo="LO4" data-label="Three ways">
   <div class="kicker">Bad input</div>
   <h2>A program can meet a bad record in three ways. Only one is acceptable.</h2>
@@ -340,6 +298,26 @@ for line_no, raw in enumerate(
   </div>
   <div class="callout tip mt"><b>The rule of the house.</b> Accepted plus rejected equals the lines of the input. Always, and checked by the program itself.</div>
   <aside class="notes"><p>Ask for an example of the middle card from the room's own experience: a total that was quietly missing a branch, a month. Silent loss is the expensive one because nobody goes looking.</p></aside>
+</section>
+
+<section class="slide" id="call-stack" data-lo="LO1" data-label="Call stack">
+  <div class="kicker">The call stack</div>
+  <h2>Every call gets its own frame of names, stacked on the caller's</h2>
+  <div class="cols cols-2">
+    <div class="flow v">
+      <div class="step c-coral"><b>bill(17.211)</b>total_m3, amount</div>
+      <div class="arrow">↓</div>
+      <div class="step c-cyan"><b>main()</b>rows, values, skipped</div>
+      <div class="arrow">↓</div>
+      <div class="step c-navy"><b>the module</b>load_rows, clean, bill, main</div>
+    </div>
+    <ul class="bullets">
+      <li>The top frame is the function running now</li>
+      <li>When it returns, its frame and its local names are gone</li>
+      <li>A <b>traceback</b> is this stack printed at the moment of an error, the top frame last</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The stack is read from the bottom of the slide up: the module called main, main called bill. Tie it forward: on Day 3 they read tracebacks from the last line upward, which is this picture. A debugger's "step into" and "step out" move along it.</p></aside>
 </section>
 
 <section class="slide" id="exceptions-travel" data-lo="LO4" data-label="Travel">
@@ -360,7 +338,7 @@ for line_no, raw in enumerate(
       <li>So the place that <b>detects</b> a problem need not be the place that <b>decides</b> what to do</li>
     </ul>
   </div>
-  <aside class="notes"><p>Return to today's call-stack picture and follow an error through it. The loop decides whether to record the bad row and continue.</p></aside>
+  <aside class="notes"><p>Reuse the preceding call-stack picture and follow an error through it. The loop decides whether to record the bad row and continue.</p></aside>
 </section>
 
 <section class="slide" id="catch-specific" data-lo="LO4" data-label="Specific">
@@ -660,5 +638,6 @@ breakpoint()                 # or stop here, then:
   <div class="kicker">Next</div>
   <h2>Finish the second report before Day 4</h2>
   <p class="lead">Use 15 minutes of Day 3 guided practice for Report B in <a href="../labs/D3_4_ai_off_find.html">Lab 3.4</a>. Start with AI off, then use the full lab check when both repairs are ready.</p>
+  <p>For more practice with default arguments and opening files, use the <a href="../labs/reference/README.md">runnable Python reference</a>.</p>
   <aside class="notes"><p>Ask for the two logs and regression tests before Day 4 starts. Tomorrow's labs use the same workspace and apply the same debugging method to objects.</p></aside>
 </section>
