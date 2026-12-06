@@ -98,11 +98,13 @@ print(parse_litres(' 7 '))</code></pre>
 
 <section class="slide" id="csv-everything-is-text" data-lo="LO3" data-label="CSV">
   <div class="kicker">CSV</div>
-  <h2>A CSV reader hands you text for every cell. Numbers and dates are your job.</h2>
+  <h2>CSV gives you text. Convert it before doing arithmetic.</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="at a prompt"><code class="language-python">>>> row = rows[0]
 >>> row
-{'meter_id': 'M-01', 'district': 'Al-Malaz', 'litres': ' 7'}
+{'meter_id': 'M-01',
+ 'district': 'Al-Malaz',
+ 'litres': ' 7'}
 >>> row["litres"].strip() * 2
 '77'</code></pre>
     <ul class="bullets">
